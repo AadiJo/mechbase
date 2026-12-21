@@ -4,17 +4,36 @@ on:
   push:
     branches:
       - main
+  pull_request:
   workflow_dispatch:
 
-concurrency:
-  group: deploy-backend-vps
-  cancel-in-progress: false
-
 jobs:
-  deploy:
-    name: Pull and restart backend
+  test:
+    name: Lint and test
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e '.[dev]'
+      - run: ruff check app tests
+      # The end-to-end test skips without VOYAGE_API_KEY and ANTHROPIC_API_KEY secrets.
+      - run: pytest -q
+        env:
+          VOYAGE_API_KEY: ${{ secrets.VOYAGE_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+
+  deploy:
+    name: Pull and restart backend
+    needs: test
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: deploy-backend-vps
+      cancel-in-progress: false
 
     steps:
       - name: Deploy over SSH
