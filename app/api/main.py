@@ -21,7 +21,6 @@ from app.rag.models import (
 from app.rag.retrieval import Retriever
 from app.rag.voyage import MissingVoyageApiKey
 
-
 IMAGE_SUFFIXES = (".png", ".jpg", ".jpeg")
 
 
