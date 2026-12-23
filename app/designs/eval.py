@@ -33,7 +33,8 @@ import anthropic
 import pymupdf
 from pydantic import BaseModel, Field, model_validator
 
-from app.designs.models import DesignRecord
+from app.designs.respond import DesignResponder, ResponseItem
+from app.designs.search import DesignSearchRequest
 from app.rag.cache import DiskCache, cache_key
 from app.rag.config import Settings, get_settings
 from app.rag.models import SearchRequest, SearchResult
@@ -61,6 +62,8 @@ IMAGE_ONLY_SOURCE = "254-2023"
 TOKEN_BUDGETS = (1000, 2000, 6000)
 # More hits than fit in a budget, so the budget decides what a caller sees, not the result count.
 TOP_K = 20
+# Only used to ask design search for enough text. English is well under this.
+MAX_CHARACTERS_PER_TOKEN = 6
 JUDGE_MODEL = "claude-opus-5-6"
 JUDGE_DOLLARS_PER_TOKEN = (4e-6, 20e-6)
 MAX_JUDGE_DOLLARS = 3.0
@@ -201,32 +204,32 @@ def page_system(
 
 
 def record_system(settings: Settings, sources: list[str] | None = None) -> System:
-    """Design records, limited to the pilot binders. Imported here so pages run without it."""
-    try:
-        from app.designs.search import DesignRetriever, DesignSearchRequest
-    except ModuleNotFoundError as error:
-        raise SystemExit(f"Design record search is not in this checkout yet: {error}") from error
-    retriever = DesignRetriever(settings)
+    """The response callers of design search receive, limited to the pilot binders.
+
+    A response to a smaller budget is the start of a larger one, so one response covers every token
+    budget. It only has to be long enough for the largest."""
+    responder = DesignResponder(settings)
 
     def search(question: Question, use_filters: bool) -> Answer:
-        response = retriever.search(
+        response = responder.respond(
             DesignSearchRequest(
                 query=question.question,
                 top_k=TOP_K,
                 source_ids=sources or PILOT_SOURCES,
                 team_numbers=question.teams if use_filters else [],
                 seasons=question.seasons if use_filters else [],
-            )
+            ),
+            max_characters=TOKEN_BUDGETS[-1] * MAX_CHARACTERS_PER_TOKEN,
         )
         return Answer(
-            hits=[record_hit(hit.record) for hit in response.hits],
+            hits=[response_hit(item) for item in response.items],
             abstained=response.abstention_reason is not None,
         )
 
     return search
 
 
-# Both writers below keep every field that carries meaning and drop ids, scores, hashes, and URLs.
+# Page text below keeps every field that carries meaning and drops ids, scores, hashes, and URLs.
 
 
 def page_hit(result: SearchResult) -> Hit:
@@ -247,53 +250,13 @@ def page_hit(result: SearchResult) -> Hit:
     )
 
 
-def record_hit(record: DesignRecord) -> Hit:
-    """Prose cites all of the record's pages, and a prototype cites its own pages. A spec, lesson,
-    or figure cites its own page."""
-    robot = f"Team {record.team} {record.credit.team_name} · {record.season} {record.game or ''}"
-    prose = [
-        f"{robot} · {record.mechanism}: {record.name}",
-        _line("Binder", record.credit.title),
-        _line("Pages", ", ".join(map(str, record.pages))),
-        _line("Summary", record.summary),
-        _line("How it works", record.how_it_works),
-        _line("Game pieces", ", ".join(record.game_pieces)),
-        _line("Components", ", ".join(record.components)),
-        _line("Materials", ", ".join(record.materials)),
-        _line("CAD", ", ".join(link.label for link in record.cad)),
-    ]
-    claims = [
-        (f"{spec.name}: {spec.value} {spec.unit or ''}", spec.evidence) for spec in record.specs
-    ]
-    claims += [(f"Lesson: {lesson.text}", lesson.evidence) for lesson in record.lessons]
-    claims += [
-        (f"Prototype {prototype.name}, {spec.name}: {spec.value} {spec.unit or ''}", spec.evidence)
-        for prototype in record.prototypes
-        for spec in prototype.specs
-    ]
-    cited = [
-        (f'{claim} (page {evidence.page}: "{evidence.quote}")', evidence.page)
-        for claim, evidence in claims
-    ]
-    cited += [
-        (f"Figure ({figure.kind}, page {figure.page}): {figure.caption}", figure.page)
-        for figure in record.figures
-    ]
+def response_hit(item: ResponseItem) -> Hit:
+    """An item of the design response, word for word."""
     return Hit(
-        source_id=record.source_id,
-        team=record.team,
-        season=record.season,
-        passages=[
-            Passage(text="\n".join(filter(None, prose)), pages=record.pages),
-            *(
-                Passage(
-                    text=f"Prototype, not on the final robot: {item.name}. {item.summary}",
-                    pages=item.pages,
-                )
-                for item in record.prototypes
-            ),
-            *(Passage(text=text, pages=[page]) for text, page in cited),
-        ],
+        source_id=item.source_id,
+        team=item.team,
+        season=item.season,
+        passages=[Passage(text=part.text, pages=part.pages) for part in item.passages],
     )
 
 

@@ -97,6 +97,33 @@ text embedding, and BM25 vector of those 87 pages were corrected, plus one searc
 told the season was 2056, and a few keep small mistakes, such as "over the bumper intake" as a
 search term on the 2024 under-bumper intake.
 
+## Result
+
+The one held-out run for design records, scored with the rule above, is `runs/records-held-out.json`.
+**Verdict: undecided, so pages stay.** One condition also failed.
+
+| Held-out, 51 questions | Pages | Records | Pages with filters |
+| --- | --- | --- | --- |
+| Score | 0.881 | 0.896 | 0.94 |
+| Answerable questions | 0.952 | 0.900 | |
+| Unanswerable questions | 0.50 | 0.875 | 0.88 |
+| Wrong context | 0.244 | 0.003 | 0 |
+| Citation | 1.00 | 0.93 | |
+| Median latency | 261 ms | 572 ms | |
+
+The difference is 0.015, with a 95% interval of -0.062 to 0.088. Records gained only by declining
+questions the binders cannot answer, and were worse on the ones they can. Their development score
+of 0.94 did not carry over. Page search that is given the team and season a question names gets the
+same benefit without writing records, so that is the cheaper change.
+
+These held-out questions are now used up for design records.
+
+Page search that reads the team and season from the question itself (#15) then had its own single
+run, `runs/grounded-held-out.json`: 0.940, against 0.881 for plain page search, with a 95% interval
+of 0.020 to 0.118 for the difference. Three questions improved and none got worse. Answerable
+questions stayed at 0.952, unanswerable ones went from 0.50 to 0.875, and wrong context went from
+0.244 to 0. The whole gain is in declining, and it rests on 3 of 8 unanswerable questions.
+
 ## Running it
 
 ```bash
