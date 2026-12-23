@@ -13,10 +13,21 @@ Failure modes covered:
   neighbors, browse cannot find a section
 - re-ingestion: ids from a replaced binder still resolve, renders of stale assets succeed,
   collections or artifacts older than the previous build are not pruned
+- design records, grouping: a mechanism on two pages becomes two records, a page with two
+  mechanisms feeds only one, prototype details are mixed into the final design
+- design records, evidence: a spec survives although its quote is not on the page, is on another
+  page, is part of a longer number, or does not contain the value; a label read from an image is
+  dropped although it is right, kept although a digit is wrong, or passed off as page text; an
+  unsupported number stays in the prose; drops are not counted
+- design search: a match on a figure alone does not return its record, an unindexed season or
+  team returns other robots instead of abstaining, one robot fills the results with one mechanism
+- design index: building it disturbs page search, or page re-ingestion deletes figures it uses
 """
 
 import io
+import json
 import os
+import shutil
 from pathlib import Path
 
 import anyio
@@ -27,14 +38,18 @@ from fastapi.testclient import TestClient
 from mcp.client.session import ClientSession
 from mcp.client.streamable_http import streamable_http_client
 from mcp.server.auth.provider import AccessToken
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 from qdrant_client import QdrantClient
 
 from app.api import auth
 from app.api.auth import ApiKeyContext
 from app.api.main import create_app
+from app.designs.ingest import build_design_index
+from app.designs.models import DesignRecord
+from app.designs.search import DesignRetriever, DesignSearchRequest
 from app.rag.config import Settings
 from app.rag.ingest import build_index
+from app.rag.qdrant import FIGURE_VECTOR
 from app.rag.retrieval import Retriever
 
 pytestmark = pytest.mark.skipif(
@@ -103,7 +118,9 @@ def write_binder(path: Path, pages: list[tuple[str, str, str | None]]) -> None:
             page = pdf.new_page()
             page.insert_text((72, 90), heading, fontsize=28)
             page.insert_textbox(pymupdf.Rect(72, 120, 540, 400), body, fontsize=13)
-            if figure_color:
+            if figure_color == "winch":
+                page.insert_image(pymupdf.Rect(72, 420, 522, 720), stream=draw_winch())
+            elif figure_color:
                 picture = Image.new("RGB", (480, 320), "white")
                 ImageDraw.Draw(picture).rectangle((60, 40, 420, 280), fill=figure_color)
                 stream = io.BytesIO()
@@ -281,3 +298,252 @@ def test_reingesting_a_changed_binder_retires_old_ids(env) -> None:
     assert env["http"].get(f"/similar?result_id={old['id']}", headers=HEADERS).status_code == 404
     assert not (settings.artifact_dir / "9999-2025" / old["source_version"]).exists()
     assert env["http"].get(new["artifact_url"]).status_code == 200
+
+
+DESIGN_BINDERS = {
+    # A low team number, and two different climbing mechanisms on one robot.
+    "1-2024.pdf": [
+        (
+            "Climber Hooks",
+            (
+                "Two spring loaded hooks on the climber grab the chain and lift our own robot. One "
+                "NEO motor drives the hook winch through a 48:1 gearbox."
+            ),
+            None,
+        ),
+        (
+            "Partner Lift Forks",
+            (
+                "A separate buddy climb mechanism. Two carbon fiber forks fold down so a partner "
+                "robot can drive onto them and be lifted. A pneumatic cylinder deploys the forks."
+            ),
+            None,
+        ),
+    ],
+    "9998-2025.pdf": [
+        (
+            "Elevator",
+            (
+                "Two-stage cascade elevator driven by two Kraken X60 motors through a 15:1 "
+                "gearbox. HTD 5mm belts rig both stages. The stages are 2x1 aluminum tube."
+            ),
+            None,
+        ),
+        (
+            "Elevator Testing",
+            (
+                "The elevator travels 54 inches in 0.6 seconds. Belts slipped at our first event, "
+                "so we doubled the belt clamps. Our week one prototype elevator was a single "
+                "stage lifted by surgical tubing. We dropped it because it sagged under load."
+            ),
+            None,
+        ),
+        (
+            "Intake and Climber",
+            (
+                "Ground intake: 3 inch compliant wheels on hex shafts pull coral over the bumper. "
+                "One NEO Vortex drives the rollers.\n\n"
+                "Climber: a winch spools Dyneema rope to lift the robot on the deep cage. A "
+                "ratchet holds the robot after the match ends."
+            ),
+            None,
+        ),
+        ("Climber Winch", "The winch gearbox bolts to the frame.", "winch"),
+    ],
+    "2098-2024.pdf": [
+        (
+            "Shooter",
+            (
+                "Dual flywheel shooter for notes. Two Falcon 500 motors spin 4 inch stealth "
+                "wheels at 5000 RPM to score in the speaker."
+            ),
+            "red",
+        ),
+    ],
+}
+
+
+def draw_winch() -> bytes:
+    """A figure whose star and gear ratio exist only in the image, never in the text layer."""
+    picture = Image.new("RGB", (900, 600), "white")
+    draw = ImageDraw.Draw(picture)
+    draw.rectangle((80, 120, 520, 480), fill="gray", outline="black", width=6)
+    draw.ellipse((180, 180, 420, 420), fill="silver", outline="black", width=6)
+    points = [(700, 60), (735, 160), (840, 160), (755, 225), (790, 330)]
+    points += [(700, 265), (610, 330), (645, 225), (560, 160), (665, 160)]
+    draw.polygon(points, fill="yellow", outline="black")
+    draw.text((560, 420), "WINCH 45:1", fill="black", font=ImageFont.load_default(size=52))
+    stream = io.BytesIO()
+    picture.save(stream, "PNG")
+    return stream.getvalue()
+
+
+@pytest.fixture(scope="module")
+def designs(tmp_path_factory: pytest.TempPathFactory):
+    root = tmp_path_factory.mktemp("designs")
+    data_dir = root / "data"
+    data_dir.mkdir()
+    for name, pages in DESIGN_BINDERS.items():
+        write_binder(data_dir / name, pages)
+    settings = Settings(
+        DATA_DIR=data_dir,
+        ARTIFACT_DIR=root / "artifacts",
+        RAG_STATE_DIR=STATE_DIR,
+        QDRANT_URL=str(root / "qdrant"),
+        COLLECTION_ALIAS="test_pages",
+        DESIGN_COLLECTION_ALIAS="test_designs",
+    )
+    client = QdrantClient(path=str(root / "qdrant"))
+    build_index(settings, client)
+    build_design_index(settings, client=client)
+    yield {
+        "settings": settings,
+        "client": client,
+        "retriever": DesignRetriever(settings, client=client),
+        "root": root,
+    }
+    client.close()
+
+
+def saved_records(settings: Settings, source_id: str) -> tuple[list[DesignRecord], list[dict]]:
+    """The JSON a person can open after a run: every record, and everything that was dropped."""
+    report = json.loads((settings.rag_state_dir / "records" / f"{source_id}.json").read_text())
+    return [DesignRecord.model_validate(item) for item in report["records"]], report["dropped"]
+
+
+def one(records: list[DesignRecord], mechanism: str) -> DesignRecord:
+    matching = [record for record in records if record.mechanism == mechanism]
+    assert len(matching) == 1, [record.id for record in records]
+    return matching[0]
+
+
+def test_binder_pages_become_one_record_per_mechanism(designs) -> None:
+    records, _ = saved_records(designs["settings"], "9998-2025")
+    elevator = one(records, "elevator")
+    assert elevator.pages == [1, 2]
+    assert {spec.evidence.page for spec in elevator.specs} == {1, 2}
+    assert {"15:1", "54"} <= {spec.value for spec in elevator.specs}
+    assert elevator.lessons
+    assert elevator.credit.team == "9998"
+    # The page with two mechanisms feeds both records.
+    assert one(records, "intake").pages == [3]
+    climber = one(records, "climber")
+    assert climber.pages == [3, 4]
+    assert not any("vortex" in part.lower() for part in climber.components)
+    # The prototype stays with the elevator but out of its final design.
+    assert [prototype.pages for prototype in elevator.prototypes] == [[2]]
+    final = " ".join([elevator.summary, elevator.how_it_works, *elevator.components]).lower()
+    assert "surgical" not in final
+
+
+def test_image_labels_are_checked_by_ocr_and_marked(designs) -> None:
+    records, _ = saved_records(designs["settings"], "9998-2025")
+    ratio = next(spec for spec in one(records, "climber").specs if spec.value == "45:1")
+    assert (ratio.evidence.page, ratio.evidence.verified_by) == (4, "ocr")
+    assert {spec.evidence.verified_by for spec in one(records, "elevator").specs} == {"text_layer"}
+
+
+def test_specs_without_real_evidence_are_dropped(designs, tmp_path) -> None:
+    """Replays the build with invented specs added to the cached model output."""
+    settings: Settings = designs["settings"].model_copy(update={"rag_state_dir": tmp_path})
+    for namespace in ("describe", "embeddings", "ocr", "design-plan", "design-record"):
+        shutil.copytree(STATE_DIR / "cache" / namespace, tmp_path / "cache" / namespace)
+
+    def spec(name: str, value: str, unit: str | None, page: int, quote: str) -> dict:
+        return {"name": name, "value": value, "unit": unit, "page": page, "quote": quote}
+
+    invented = {
+        "Two-stage": [
+            spec("not in binder", "80", "pounds", 1, "The carriage lifts 80 pounds"),
+            spec("wrong page", "54", "inches", 1, "The elevator travels 54 inches"),
+            spec("part of a number", "5:1", None, 1, "5:1 gearbox"),
+            spec("value not in quote", "9:1", None, 1, "through a 15:1 gearbox"),
+            spec("unit not in quote", "54", "mm", 2, "The elevator travels 54 inches"),
+        ],
+        "45:1": [spec("misread label", "46:1", None, 4, "WINCH 46:1")],
+    }
+    tampered = set()
+    for path in (tmp_path / "cache" / "design-record").rglob("*.json"):
+        output = json.loads(path.read_text())
+        for marker, specs in invented.items():
+            if any(marker in item["quote"] for item in output["specs"]):
+                output["specs"] += specs
+                output["summary"] += " It weighs 987 pounds."
+                tampered.add(marker)
+        path.write_text(json.dumps(output))
+    assert tampered == set(invented)
+
+    client = QdrantClient(":memory:")
+    build_design_index(settings, client=client)
+    records, dropped = saved_records(settings, "9998-2025")
+    names = {spec.name for record in records for spec in record.specs}
+    bad = {item["name"] for specs in invented.values() for item in specs}
+    assert not names & bad
+    assert bad <= {item["text"] for item in dropped}
+    assert "987" not in json.dumps([record.model_dump(mode="json") for record in records])
+    assert {"15:1", "45:1"} <= {spec.value for record in records for spec in record.specs}
+
+
+def test_figure_only_match_returns_the_parent_record(designs) -> None:
+    query = "yellow five-pointed star"
+    retriever: DesignRetriever = designs["retriever"]
+    nearest = retriever.client.query_points(
+        "test_designs",
+        query=[retriever.voyage.embed_image_query(query)],
+        using=FIGURE_VECTOR,
+        limit=1,
+    ).points[0]
+    parent = DesignRecord.model_validate(nearest.payload)
+    assert parent.mechanism == "climber"
+    assert "star" not in parent.document().lower()
+    hits = retriever.search(DesignSearchRequest(query=query)).hits
+    assert [hit.record.id for hit in hits[:1]] == [parent.id]
+
+
+def test_design_search_filters_by_query_and_abstains(designs) -> None:
+    retriever: DesignRetriever = designs["retriever"]
+    found = retriever.search(DesignSearchRequest(query="how did 9998 build their elevator?"))
+    assert [(hit.record.team, hit.record.mechanism) for hit in found.hits] == [("9998", "elevator")]
+    assert retriever.get(found.hits[0].record.id) == found.hits[0].record
+    assert found.coverage.designs == 1
+
+    for query, missing in (
+        ("best elevator from the 2019 season", "2019"),
+        ("team 6328 elevator", "6328"),
+    ):
+        response = retriever.search(DesignSearchRequest(query=query))
+        assert response.hits == []
+        assert missing in response.abstention_reason
+    off_domain = retriever.search(DesignSearchRequest(query="sourdough starter schedule"))
+    assert off_domain.hits == [] and off_domain.abstention_reason
+
+    # A count is not a team, even when that team is indexed. Naming the team still works.
+    counted = retriever.search(DesignSearchRequest(query="elevator driven by 1 Kraken X60"))
+    assert "9998" in {hit.record.team for hit in counted.hits}
+    named = retriever.search(DesignSearchRequest(query="team 1 climber"))
+    assert {hit.record.team for hit in named.hits} == {"1"}
+
+    # A robot's second design is returned, but only after every other robot's best one.
+    lifts = retriever.search(DesignSearchRequest(query="climber that lifts the robot", top_k=20))
+    keys = [(hit.record.team, hit.record.season, hit.record.mechanism) for hit in lifts.hits]
+    assert keys.count(("1", 2024, "climber")) == 2
+    assert set(keys[: len(set(keys))]) == set(keys)
+    coverage = retriever.coverage([], [], [])
+    assert (coverage.robots, coverage.teams, coverage.seasons) == (
+        3,
+        ["1", "2098", "9998"],
+        [2024, 2025],
+    )
+
+
+def test_page_and_design_indexes_do_not_disturb_each_other(designs) -> None:
+    settings: Settings = designs["settings"]
+    client: QdrantClient = designs["client"]
+    record = designs["retriever"].search(DesignSearchRequest(query="climber winch")).hits[0].record
+    write_binder(settings.data_dir / "9998-2025.pdf", DESIGN_BINDERS["9998-2025.pdf"][:3])
+    for _ in range(3):
+        build_index(settings, client)
+    assert designs["retriever"].get(record.id) == record
+    for figure in record.figures:
+        assert (settings.artifact_dir / figure.path).is_file()
+    assert len(Retriever(settings, client=client).source_pages("9998-2025")) == 3

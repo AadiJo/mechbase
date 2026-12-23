@@ -44,11 +44,15 @@ PAYLOAD_INDEXES = {
 }
 
 
-def build_pages(settings: Settings, describer: Describer) -> list[Page]:
-    """Extract and describe every page of every binder in DATA_DIR."""
+def build_pages(
+    settings: Settings, describer: Describer, source_ids: list[str] | None = None
+) -> list[Page]:
+    """Extract and describe every page of every binder in DATA_DIR, or of the named ones."""
     indexed_at = datetime.now(UTC).isoformat()
     pages: list[Page] = []
     for source in iter_pdfs(settings.data_dir):
+        if source_ids and source.source_id not in source_ids:
+            continue
         print(f"extracting {source.path.name}", file=sys.stderr)
         game = GAME_NAMES.get(source.year) if source.year else None
         for extracted in extract_source(source, settings.artifact_dir, settings.render_dpi):
@@ -137,25 +141,41 @@ def build_index(settings: Settings, client: QdrantClient | None = None) -> str:
         client.delete_collection(collection)
         raise RuntimeError(f"Indexed {count} points but expected {len(pages)}; alias unchanged.")
 
-    previous = _alias_target(client, settings.collection_alias)
+    kept = swap_alias(client, settings.collection_alias, collection)
+    print(f"alias {settings.collection_alias} -> {collection} ({count} pages)", file=sys.stderr)
+    _prune_artifacts(client, settings, kept)
+    return collection
+
+
+def swap_alias(client: QdrantClient, alias: str, collection: str) -> set[str]:
+    """Point the alias at a finished collection and drop all but it and the one it replaces.
+
+    Returns the collections that were kept. Shared by page and design ingestion.
+    """
+    previous = _alias_target(client, alias)
     operations: list[models.AliasOperations] = []
     if previous:
         operations.append(
-            models.DeleteAliasOperation(
-                delete_alias=models.DeleteAlias(alias_name=settings.collection_alias)
-            )
+            models.DeleteAliasOperation(delete_alias=models.DeleteAlias(alias_name=alias))
         )
     operations.append(
         models.CreateAliasOperation(
-            create_alias=models.CreateAlias(
-                collection_name=collection, alias_name=settings.collection_alias
-            )
+            create_alias=models.CreateAlias(collection_name=collection, alias_name=alias)
         )
     )
     client.update_collection_aliases(operations)
-    print(f"alias {settings.collection_alias} -> {collection} ({count} pages)", file=sys.stderr)
-    _prune(client, settings, keep={collection, previous} - {None})
-    return collection
+    kept = {name for name in (collection, previous) if name}
+    for name in _collections(client, alias) - kept:
+        client.delete_collection(name)
+    return kept
+
+
+def _collections(client: QdrantClient, alias: str) -> set[str]:
+    """Every collection built for an alias. Names are `<alias>_<timestamp>`."""
+    built = re.compile(rf"{re.escape(alias)}_\d+")
+    return {
+        item.name for item in client.get_collections().collections if built.fullmatch(item.name)
+    }
 
 
 def _alias_target(client: QdrantClient, alias: str) -> str | None:
@@ -165,14 +185,10 @@ def _alias_target(client: QdrantClient, alias: str) -> str | None:
     )
 
 
-def _prune(client: QdrantClient, settings: Settings, keep: set[str]) -> None:
-    """Drop collections older than the previous one, then artifacts no kept collection uses."""
-    prefix = f"{settings.collection_alias}_"
-    for collection in client.get_collections().collections:
-        if collection.name.startswith(prefix) and collection.name not in keep:
-            client.delete_collection(collection.name)
+def _prune_artifacts(client: QdrantClient, settings: Settings, kept: set[str]) -> None:
+    """Delete artifacts that no kept page collection and no design collection uses."""
     used: set[tuple[str, str]] = set()
-    for collection in keep:
+    for collection in kept | _collections(client, settings.design_collection_alias):
         offset = None
         while True:
             records, offset = client.scroll(
