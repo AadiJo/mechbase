@@ -97,6 +97,27 @@ text embedding, and BM25 vector of those 87 pages were corrected, plus one searc
 told the season was 2056, and a few keep small mistakes, such as "over the bumper intake" as a
 search term on the 2024 under-bumper intake.
 
+## Result
+
+The one held-out run for design records, scored with the rule above, is `runs/records-held-out.json`.
+**Verdict: undecided, so pages stay.** One condition also failed.
+
+| Held-out, 51 questions | Pages | Records | Pages with filters |
+| --- | --- | --- | --- |
+| Score | 0.881 | 0.896 | 0.94 |
+| Answerable questions | 0.952 | 0.900 | |
+| Unanswerable questions | 0.50 | 0.875 | 0.88 |
+| Wrong context | 0.244 | 0.003 | 0 |
+| Citation | 1.00 | 0.93 | |
+| Median latency | 261 ms | 572 ms | |
+
+The difference is 0.015, with a 95% interval of -0.062 to 0.088. Records gained only by declining
+questions the binders cannot answer, and were worse on the ones they can. Their development score
+of 0.94 did not carry over. Page search that is given the team and season a question names gets the
+same benefit without writing records, so that is the cheaper change.
+
+These held-out questions are now used up for design records.
+
 ## Running it
 
 ```bash
