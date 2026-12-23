@@ -301,6 +301,25 @@ def test_reingesting_a_changed_binder_retires_old_ids(env) -> None:
 
 
 DESIGN_BINDERS = {
+    # A low team number, and two different climbing mechanisms on one robot.
+    "1-2024.pdf": [
+        (
+            "Climber Hooks",
+            (
+                "Two spring loaded hooks on the climber grab the chain and lift our own robot. One "
+                "NEO motor drives the hook winch through a 48:1 gearbox."
+            ),
+            None,
+        ),
+        (
+            "Partner Lift Forks",
+            (
+                "A separate buddy climb mechanism. Two carbon fiber forks fold down so a partner "
+                "robot can drive onto them and be lifted. A pneumatic cylinder deploys the forks."
+            ),
+            None,
+        ),
+    ],
     "9998-2025.pdf": [
         (
             "Elevator",
@@ -498,13 +517,21 @@ def test_design_search_filters_by_query_and_abstains(designs) -> None:
     off_domain = retriever.search(DesignSearchRequest(query="sourdough starter schedule"))
     assert off_domain.hits == [] and off_domain.abstention_reason
 
-    every = retriever.search(DesignSearchRequest(query="robot mechanism with motors", top_k=20))
-    keys = [(hit.record.team, hit.record.season, hit.record.mechanism) for hit in every.hits]
-    assert len(keys) == len(set(keys))
+    # A count is not a team, even when that team is indexed. Naming the team still works.
+    counted = retriever.search(DesignSearchRequest(query="elevator driven by 1 Kraken X60"))
+    assert "9998" in {hit.record.team for hit in counted.hits}
+    named = retriever.search(DesignSearchRequest(query="team 1 climber"))
+    assert {hit.record.team for hit in named.hits} == {"1"}
+
+    # A robot's second design is returned, but only after every other robot's best one.
+    lifts = retriever.search(DesignSearchRequest(query="climber that lifts the robot", top_k=20))
+    keys = [(hit.record.team, hit.record.season, hit.record.mechanism) for hit in lifts.hits]
+    assert keys.count(("1", 2024, "climber")) == 2
+    assert set(keys[: len(set(keys))]) == set(keys)
     coverage = retriever.coverage([], [], [])
     assert (coverage.robots, coverage.teams, coverage.seasons) == (
-        2,
-        ["2098", "9998"],
+        3,
+        ["1", "2098", "9998"],
         [2024, 2025],
     )
 

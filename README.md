@@ -94,8 +94,8 @@ python -m app.designs.ingest --data-dir data --source-id 254-2023   # an index o
 dropped, with the reason.
 
 **Search** (`app/designs/search.py`) turns clear teams, seasons, and mechanisms in the query into
-filters, fuses dense, BM25, and figure retrieval, reranks with `DESIGN_RERANK_MODEL`, and returns at
-most one record per robot and mechanism. It abstains with a reason when the query names a team or
+filters, fuses dense, BM25, and figure retrieval, reranks with `DESIGN_RERANK_MODEL`, and
+lists a robot's second record of a mechanism after every other robot's best one. It abstains with a reason when the query names a team or
 season that is not indexed, or when nothing scores above `DESIGN_SEARCH_MIN_SCORE`.
 
 ```python

@@ -1,8 +1,8 @@
 """Read teams, seasons, and mechanisms out of a search query, but only when they are unambiguous.
 
 A wrong filter hides the right answer, while a missed one only leaves the ranking to do the work.
-So "254", "2024", and "elevator" become filters, and "775 motor", "since 2022", "2024 aluminum",
-and "arm" do not.
+So "254", "2024", and "elevator" become filters, and "775 motor", "1 Kraken", "since 2022",
+"2024 aluminum", and "arm" do not.
 """
 
 import re
@@ -103,9 +103,11 @@ def read_filters(query: str, indexed_teams: Collection[str], last_season: int) -
         if is_season and (not named or (joined and number not in indexed_teams)):
             filters.seasons.append(int(number))
             continue
+        # One or two digits are nearly always a count, ratio, or size, even when that team is
+        # indexed, so a low-numbered team has to be named: "team 1", "48's elevator".
         if (
             named
-            or number in indexed_teams
+            or (number in indexed_teams and (len(number) >= 3 or POSSESSIVE.match(after)))
             or (len(number) >= 3 and (ACTOR_BEFORE.search(before) or POSSESSIVE.match(after)))
             or (len(number) >= 3 and number not in PART_NUMBERS and _beside_name(before, after))
         ):

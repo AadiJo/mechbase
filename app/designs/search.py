@@ -4,8 +4,8 @@
     retriever.search(DesignSearchRequest(query="254 elevator gear ratio"))
 
 Clear teams, seasons, and mechanisms in the query become filters. Dense text, BM25, and figure
-retrieval run in one Qdrant call and are fused by rank, a cross-encoder scores the result, and each
-robot keeps only its best record per mechanism.
+retrieval run in one Qdrant call and are fused by rank, and a cross-encoder scores the result. A
+robot's second record of a mechanism comes after every other robot's best one.
 """
 
 from collections.abc import Sequence
@@ -122,7 +122,7 @@ class DesignRetriever:
             return abstain("No indexed design was relevant enough to this query.")
         return DesignSearchResponse(
             query=request.query,
-            hits=_best_per_robot_mechanism(relevant)[: request.top_k],
+            hits=_robots_first(relevant)[: request.top_k],
             coverage=coverage,
         )
 
@@ -188,11 +188,17 @@ class DesignRetriever:
                 return found
 
 
-def _best_per_robot_mechanism(ranked: list[DesignHit]) -> list[DesignHit]:
+def _robots_first(ranked: list[DesignHit]) -> list[DesignHit]:
+    """Move a robot's further records of one mechanism to the end, so one binder cannot fill the
+    top. They stay in the results because they can be different designs, such as climbing hooks and
+    a separate partner lift."""
     best: dict[tuple[str, int, MechanismType], DesignHit] = {}
+    further: list[DesignHit] = []
     for hit in ranked:
-        best.setdefault((hit.record.team, hit.record.season, hit.record.mechanism), hit)
-    return list(best.values())
+        key = (hit.record.team, hit.record.season, hit.record.mechanism)
+        if best.setdefault(key, hit) is not hit:
+            further.append(hit)
+    return [*best.values(), *further]
 
 
 def _coverage(items: list[_Robot]) -> Coverage:
