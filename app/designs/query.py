@@ -1,8 +1,10 @@
-"""Read teams, seasons, and mechanisms out of a search query, but only when they are unambiguous.
+"""Read teams and seasons out of a search query, but only when they are unambiguous.
 
 A wrong filter hides the right answer, while a missed one only leaves the ranking to do the work.
-So "254", "2024", and "elevator" become filters, and "775 motor", "1 Kraken", "since 2022",
-"2024 aluminum", and "arm" do not.
+So "254" and "2024" become filters, and "775 motor", "1 Kraken", "since 2022", and "2024 aluminum"
+do not. Mechanism words never do: a query can ask about a part under any name ("chassis", "lift"),
+so a filter built from the names this module knows would hide the parts it does not know. They are
+only used to notice that no record has any mechanism the query names.
 """
 
 import re
@@ -16,7 +18,11 @@ FIRST_SEASON = 1992
 # "Power Up", "Breakaway", and "Rebuilt" are also ordinary words in a robot question.
 AMBIGUOUS_GAMES = {"power up", "breakaway", "rebuilt"}
 
-NUMBER = re.compile(r"(?<![\w.:/#\-])\d{1,5}(?![\w:/%°\"″”]|\.\d|-\d)")
+# A whole number: not part of a ratio, fraction, decimal, or part name. Ordinary punctuation after
+# it is fine, as in "in 2023 and 2024: motors".
+NUMBER = re.compile(r"(?<![\w.:/#\-])\d{1,5}(?!\w|\s*[:/]\s*\d|\.\d|-\d)")
+# "2023/2024"
+SEASON_SLASH = re.compile(r"\b(20\d\d)\s*/\s*(?=20\d\d\b)")
 SEASON_RANGE = re.compile(r"\b(20\d\d)\s*(?:-|–|to|through)\s*(20\d\d)\b")
 TEAM_BEFORE = re.compile(r"\b(?:teams?|frc)\s*#?\s*$", re.IGNORECASE)
 # "teams 254 and 1323": the cue carries over to the next number.
@@ -28,8 +34,8 @@ ACTOR_BEFORE = re.compile(r"\b(?:did|does|do|by|from|like|has|is|was)\s+$", re.I
 POSSESSIVE = re.compile(r"['’]s?\b")
 # Words that turn any number into a measurement or part, even one that is also a team or season.
 MEASURED = re.compile(
-    r"\s*-?(?:rpm|volts?|amps?|watts?|mm|cm|inch(?:es)?|ft|feet|foot|lbs?|pounds?|kg|sec(?:onds?)?|"
-    r"ms|deg(?:rees?)?|percent|teeth|tooth|dp|fps|nm|psi|motors?|aluminum|aluminium|alloy|series|"
+    r"\s*[%°\"″”]|\s*-?(?:rpm|volts?|amps?|watts?|mm|cm|inch(?:es)?|ft|feet|foot|lbs?|pounds?|"
+    r"kg|sec(?:onds?)?|ms|deg(?:rees?)?|percent|teeth|tooth|dp|fps|nm|psi|motors?|aluminum|aluminium|alloy|series|"
     r"bearings?|chain|belts?)\b",
     re.IGNORECASE,
 )
@@ -46,11 +52,11 @@ NOT_EXACT = re.compile(
     re.IGNORECASE,
 )
 
-# Teams and binders file the same part under different types, so a term filters on every type its
-# record could have. Terms with an everyday or shared meaning ("arm", "claw", "winch") are left out.
+# Binders file the same part under different types, so each term lists every type its record could
+# have. Terms with an everyday or shared meaning ("arm", "claw", "over the bumper") are left out.
 MECHANISM_TERMS: list[tuple[str, tuple[MechanismType, ...]]] = [
     (r"elevators?", ("elevator",)),
-    (r"swerve|drive\s?trains?|drive\s?bases?|tank drive|west coast drive", ("drivetrain",)),
+    (r"swerve|drive\s?trains?|drive\s?bases?", ("drivetrain",)),
     (r"intakes?", ("intake", "end_effector")),
     (r"shooters?|flywheels?", ("shooter",)),
     (r"hoods?", ("hood", "shooter")),
@@ -59,23 +65,20 @@ MECHANISM_TERMS: list[tuple[str, tuple[MechanismType, ...]]] = [
     (r"wrists?", ("wrist", "arm", "end_effector")),
     (r"end[\s-]effectors?", ("end_effector", "intake")),
     (r"indexers?|spindexers?|hoppers?|serializers?", ("indexer", "hopper")),
-    (r"bumpers?", ("bumpers",)),
 ]
-# "over the bumper intake" is about the intake.
-PASSING_MENTION = re.compile(
-    r"\b(?:over|under|through|behind|inside)[\s-]the[\s-]bumpers?\b", re.IGNORECASE
-)
 
 
 @dataclass
 class QueryFilters:
     teams: list[str] = field(default_factory=list)
     seasons: list[int] = field(default_factory=list)
+    # Types the named mechanisms could be filed under. Not a filter, see above.
     mechanisms: list[MechanismType] = field(default_factory=list)
 
 
 def read_filters(query: str, indexed_teams: Collection[str], last_season: int) -> QueryFilters:
     """Filters the query clearly asks for. `last_season` bounds which numbers can be years."""
+    query = SEASON_SLASH.sub(r"\1 and ", query)
     query = GLUED_TEAM.sub(r"\1 ", BINDER_ID.sub(_split_binder_id, query))
     filters = QueryFilters(mechanisms=_mechanisms(query))
     for year, game in GAME_NAMES.items():
@@ -135,11 +138,8 @@ def _beside_name(before: str, after: str) -> bool:
 
 
 def _mechanisms(query: str) -> list[MechanismType]:
-    """Every type the named mechanisms could be filed under. A query about how two mechanisms
-    work together keeps records of both."""
-    text = PASSING_MENTION.sub(" ", query)
     found: dict[MechanismType, None] = {}
     for term, types in MECHANISM_TERMS:
-        if re.search(rf"\b(?:{term})\b", text, re.IGNORECASE):
+        if re.search(rf"\b(?:{term})\b", query, re.IGNORECASE):
             found |= dict.fromkeys(types)
     return list(found)

@@ -25,12 +25,20 @@ Failure modes covered:
   unsupported number stays in the prose; drops are not counted
 - design search: a match on a figure alone does not return its record, an unindexed season or
   team returns other robots instead of abstaining, one robot fills the results with one mechanism
+- design response: a season next to punctuation is not read, a robot that lacks the mechanism is
+  answered with its other mechanisms, a mechanism word in the query hides
+  records of another mechanism it asks about, an explicit mechanism filter stops being exact, a
+  small budget holds only one design or loses the spec that was asked for, a spec appears without
+  its page and quote, a larger budget reorders what a smaller one returned, the text runs over the
+  budget, a page that answers what no record covers is missing or looks like a design, a page
+  already quoted is repeated, pages are returned when design search abstains
 - design index: building it disturbs page search, or page re-ingestion deletes figures it uses
 """
 
 import io
 import json
 import os
+import re
 import shutil
 from pathlib import Path
 
@@ -51,14 +59,16 @@ from app.api.main import create_app
 from app.designs.eval import (
     Answer,
     Fact,
+    Hit,
+    Passage,
     Question,
     Scorer,
     decide,
     page_system,
-    record_hit,
 )
 from app.designs.ingest import build_design_index
-from app.designs.models import Credit, DesignRecord, Evidence, Spec
+from app.designs.models import DesignRecord
+from app.designs.respond import DesignResponder, DesignResponse
 from app.designs.search import DesignRetriever, DesignSearchRequest
 from app.rag.config import Settings
 from app.rag.ingest import build_index
@@ -287,40 +297,20 @@ def test_mcp_search_inspect_render_fetch_and_browse(env) -> None:
     anyio.run(run)
 
 
-def elevator_record(ratio: str, source_id: str = "9999-2025") -> DesignRecord:
-    return DesignRecord(
-        id=f"{source_id}:0:elevator:1",
+def elevator_hit(ratio: str, source_id: str = "9999-2025") -> Hit:
+    """A design response item as the scorer sees it. The prose cites two pages, the spec one."""
+    team, season = source_id.split("-")
+    return Hit(
         source_id=source_id,
-        source_version="0",
-        team="9999",
-        season=2025,
-        game="Reefscape",
-        mechanism="elevator",
-        name="Cascade elevator",
-        summary="Two-stage cascade elevator.",
-        how_it_works="Two Kraken X60 motors drive belts that rig both stages.",
-        game_pieces=["coral"],
-        specs=[
-            Spec(
-                name="Gear ratio",
-                value=ratio,
-                unit=None,
-                evidence=Evidence(
-                    page=2,
-                    quote=f"through a {ratio} MAXPlanetary gearbox",
-                    verified_by="text_layer",
-                ),
-            )
+        team=team,
+        season=int(season),
+        passages=[
+            Passage(text="Design: elevator. A two-stage cascade elevator.", pages=[2, 3]),
+            Passage(
+                text=f'- Reduction: {ratio} (page 2: "through a {ratio} MAXPlanetary gearbox")',
+                pages=[2],
+            ),
         ],
-        components=["MAXPlanetary gearbox"],
-        materials=["carbon fiber tube"],
-        lessons=[],
-        pages=[2, 3],
-        figures=[],
-        cad=[],
-        credit=Credit(
-            team="9999", team_name="Test", title="Binder", published_at=None, pdf_url=None
-        ),
     )
 
 
@@ -348,25 +338,23 @@ def test_design_eval_scores_both_systems_and_can_decide_either_way(env) -> None:
     assert [row.score for row in from_pages] == [1, 1]
     assert [fact.citation for fact in from_pages[0].facts] == [1, 1]
 
-    def answer(*records: DesignRecord) -> Answer:
-        return Answer(hits=[record_hit(record) for record in records])
+    def answer(*hits: Hit) -> Answer:
+        return Answer(hits=list(hits))
 
-    good = scorer.score(elevator, answer(elevator_record("5:1")))
+    good = scorer.score(elevator, answer(elevator_hit("5:1")))
     assert good.score == 1
     # The spec cites page 2 alone. The prose cites the record's two pages, so half credit.
     assert [fact.citation for fact in good.facts] == [1, 0.5]
-    assert not scorer.score(elevator, answer(elevator_record("15:1"))).facts[0].found
-    other_binder = scorer.score(elevator, answer(elevator_record("5:1", "2099-2024")))
+    assert not scorer.score(elevator, answer(elevator_hit("15:1"))).facts[0].found
+    other_binder = scorer.score(elevator, answer(elevator_hit("5:1", "2099-2024")))
     assert not any(fact.found for fact in other_binder.facts)
-    assert (
-        Scorer(settings, budgets=(10,)).score(elevator, answer(elevator_record("5:1"))).score == 0
-    )
-    stale = elevator_record("5:1").model_copy(update={"season": 2024})
+    assert Scorer(settings, budgets=(10,)).score(elevator, answer(elevator_hit("5:1"))).score == 0
+    stale = elevator_hit("5:1").model_copy(update={"season": 2024})
     assert scorer.score(elevator, answer(stale)).wrong_context == 1
-    no_abstention = scorer.score(bread, answer(elevator_record("5:1")))
+    no_abstention = scorer.score(bread, answer(elevator_hit("5:1")))
     assert no_abstention.score == 0
 
-    bad = [scorer.score(elevator, answer(elevator_record("15:1", "2099-2024"))), no_abstention]
+    bad = [scorer.score(elevator, answer(elevator_hit("15:1", "2099-2024"))), no_abstention]
     assert decide(pages=bad, records=from_pages)["verdict"] == "records"
     assert decide(pages=from_pages, records=bad)["verdict"] == "pages"
 
@@ -446,6 +434,14 @@ DESIGN_BINDERS = {
             None,
         ),
         ("Climber Winch", "The winch gearbox bolts to the frame.", "winch"),
+        (
+            "Match Strategy",
+            (
+                "The drive team aims for eleven scoring cycles in every match. Defense slowed us "
+                "down in the quarterfinals, so we now drive through the middle lane of the field."
+            ),
+            None,
+        ),
     ],
     "2098-2024.pdf": [
         (
@@ -455,6 +451,17 @@ DESIGN_BINDERS = {
                 "wheels at 5000 RPM to score in the speaker."
             ),
             "red",
+        ),
+    ],
+    # The same team a year later, for questions that compare seasons.
+    "2098-2025.pdf": [
+        (
+            "Coral Shooter",
+            (
+                "Flywheel shooter that launches coral onto the reef. One Kraken X44 motor spins "
+                "3 inch compliant wheels at 1200 RPM."
+            ),
+            None,
         ),
     ],
 }
@@ -600,9 +607,10 @@ def test_figure_only_match_returns_the_parent_record(designs) -> None:
 def test_design_search_filters_by_query_and_abstains(designs) -> None:
     retriever: DesignRetriever = designs["retriever"]
     found = retriever.search(DesignSearchRequest(query="how did 9998 build their elevator?"))
-    assert [(hit.record.team, hit.record.mechanism) for hit in found.hits] == [("9998", "elevator")]
+    assert found.hits[0].record.mechanism == "elevator"
+    assert {hit.record.team for hit in found.hits} == {"9998"}
     assert retriever.get(found.hits[0].record.id) == found.hits[0].record
-    assert found.coverage.designs == 1
+    assert found.coverage.designs == 3
 
     for query, missing in (
         ("best elevator from the 2019 season", "2019"),
@@ -627,10 +635,71 @@ def test_design_search_filters_by_query_and_abstains(designs) -> None:
     assert set(keys[: len(set(keys))]) == set(keys)
     coverage = retriever.coverage([], [], [])
     assert (coverage.robots, coverage.teams, coverage.seasons) == (
-        3,
+        4,
         ["1", "2098", "9998"],
         [2024, 2025],
     )
+
+
+def respond(designs, query: str, max_characters: int = 12_000, **filters) -> DesignResponse:
+    responder = DesignResponder(designs["settings"], designs["retriever"])
+    return responder.respond(DesignSearchRequest(query=query, **filters), max_characters)
+
+
+def test_response_reads_both_seasons_and_every_mechanism_asked_about(designs) -> None:
+    seasons = respond(designs, "compare 2098's shooter in 2024 and 2025: motors and wheel size")
+    assert {item.season for item in seasons.items if item.kind == "design"} == {2024, 2025}
+
+    # A robot without the one mechanism asked about is not answered with its other mechanisms.
+    absent = respond(designs, "team 9998 shooter")
+    assert absent.items == [] and "shooter" in absent.abstention_reason
+    assert "elevator" in absent.abstention_reason  # what it does have
+    assert respond(designs, "team 9998 shooter or elevator").items
+
+    # "lift" is not a mechanism term anyone listed, and "intake" must not hide its record.
+    both = respond(designs, "9998 tube size of the lift, and wheel size of the intake")
+    text = both.text()
+    assert "2x1" in text and "3 inch" in text
+
+    exact = respond(designs, "9998 lift and intake", mechanisms=["intake"])
+    assert {item.mechanism for item in exact.items if item.kind == "design"} == {"intake"}
+
+
+def test_small_budget_keeps_the_asked_spec_with_its_quote(designs) -> None:
+    query = "gear ratio of an elevator or climber gearbox"
+    small, large = respond(designs, query, 2_500), respond(designs, query, 40_000)
+    assert len(small.text()) <= 2_500 and small.omitted
+    assert len({item.id for item in small.items if item.kind == "design"}) >= 3
+    passages = [passage for item in small.items for passage in item.passages]
+    ratio = next(p for p in passages if p.text.startswith("- ") and "15:1" in p.text)
+    assert ratio.pages == [1]
+    assert re.search(r'page 1: "[^"]*15:1[^"]*"', ratio.text)
+    # A caller that asks for more gets the same start and then more of it.
+    assert large.text().startswith(small.text())
+
+    # Every verified claim of every returned design is there, each with its page and quote.
+    record = designs["retriever"].get(large.items[0].id)
+    everything = [passage for item in large.items for passage in item.passages]
+    for claim in [*record.specs, *record.lessons]:
+        holder = [passage for passage in everything if claim.evidence.quote in passage.text]
+        assert any(passage.pages == [claim.evidence.page] for passage in holder)
+
+
+def test_supporting_pages_fill_gaps_but_never_replace_an_abstention(designs) -> None:
+    query = "9998's coral intake, and how many scoring cycles the drive team aims for per match"
+    response = respond(designs, query)
+    pages = [item for item in response.items if item.kind == "page"]
+    assert [(item.source_id, item.passages[0].pages) for item in pages][:1] == [("9998-2025", [5])]
+    assert "eleven scoring cycles" in " ".join(passage.text for passage in pages[0].passages)
+    assert pages[0].passages[0].text.startswith("Binder page")
+    records = [designs["retriever"].get(item.id) for item in response.items if item.kind != "page"]
+    quoted = {(record.source_id, spec.evidence.page) for record in records for spec in record.specs}
+    assert not quoted & {(item.source_id, item.passages[0].pages[0]) for item in pages}
+
+    for unanswerable in ("team 6328 algae intake", "sourdough starter schedule"):
+        refused = respond(designs, unanswerable)
+        assert refused.items == [] and refused.abstention_reason
+        assert refused.text() == refused.abstention_reason
 
 
 def test_page_and_design_indexes_do_not_disturb_each_other(designs) -> None:

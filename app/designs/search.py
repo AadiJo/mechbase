@@ -3,7 +3,9 @@
     retriever = DesignRetriever(get_settings())
     retriever.search(DesignSearchRequest(query="254 elevator gear ratio"))
 
-Clear teams, seasons, and mechanisms in the query become filters. Dense text, BM25, and figure
+Clear teams and seasons in the query become filters. A mechanism is only a filter when the caller
+passes `mechanisms`; in the query it is left to ranking, except that search abstains when no
+matching record has any mechanism the query names. Dense text, BM25, and figure
 retrieval run in one Qdrant call and are fused by rank, and a cross-encoder scores the result. A
 robot's second record of a mechanism comes after every other robot's best one.
 """
@@ -29,7 +31,7 @@ SCROLL_PAGE = 256
 
 
 class DesignSearchRequest(BaseModel):
-    """A filter given here replaces whatever the query says about that field."""
+    """Teams and seasons given here replace the ones the query names."""
 
     query: str = Field(max_length=8000)
     top_k: int = Field(default=10, ge=1, le=100)
@@ -91,10 +93,10 @@ class DesignRetriever:
             update={
                 "team_numbers": request.team_numbers or named.teams,
                 "seasons": request.seasons or named.seasons,
-                "mechanisms": request.mechanisms or named.mechanisms,
             }
         )
-        coverage = _coverage([item for item in indexed if _matches(item, wanted)])
+        matching = [item for item in indexed if _matches(item, wanted)]
+        coverage = _coverage(matching)
 
         def abstain(reason: str) -> DesignSearchResponse:
             return DesignSearchResponse(
@@ -115,6 +117,15 @@ class DesignRetriever:
             )
         if not coverage.designs:
             return abstain(f"No indexed design matches {_filter_text(wanted)}.")
+        # Ranking alone would answer "6459 climber" with that robot's elevator, because the team
+        # matches. One named mechanism that does exist is enough to leave everything to ranking.
+        present = {item.mechanism for item in matching}
+        if not request.mechanisms and named.mechanisms and not present & set(named.mechanisms):
+            asked = wanted.model_copy(update={"mechanisms": named.mechanisms})
+            return abstain(
+                f"No indexed design matches {_filter_text(asked)}. Mechanisms indexed there: "
+                f"{', '.join(sorted(item.replace('_', ' ') for item in present))}."
+            )
 
         ranked = self._rank(query, _filter(wanted))
         relevant = [hit for hit in ranked if hit.score >= self.settings.design_search_min_score]

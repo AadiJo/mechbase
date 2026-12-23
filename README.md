@@ -93,16 +93,33 @@ python -m app.designs.ingest --data-dir data --source-id 254-2023   # an index o
 `RAG_STATE_DIR/records/<source_id>.json` holds each binder's records and everything that was
 dropped, with the reason.
 
-**Search** (`app/designs/search.py`) turns clear teams, seasons, and mechanisms in the query into
-filters, fuses dense, BM25, and figure retrieval, reranks with `DESIGN_RERANK_MODEL`, and
-lists a robot's second record of a mechanism after every other robot's best one. It abstains with a reason when the query names a team or
-season that is not indexed, or when nothing scores above `DESIGN_SEARCH_MIN_SCORE`.
+**Search** (`app/designs/search.py`) turns clear teams and seasons in the query into filters, fuses
+dense, BM25, and figure retrieval, and reranks with `DESIGN_RERANK_MODEL`. A robot's second record
+of a mechanism comes after every other robot's best one. Mechanism words in the query only affect
+ranking; pass `mechanisms` for an exact filter. Search abstains with a reason when the query names a
+team or season that is not indexed, when no matching robot has any mechanism the query names, or
+when nothing scores above `DESIGN_SEARCH_MIN_SCORE`.
+
+**Responses** (`app/designs/respond.py`) are what callers receive, as text within a character budget
+(about three characters per token):
+
+1. Each design, best first, with a summary and the specs, lessons, prototypes, and figures most
+   relevant to the question. Specs and lessons always come with their page and quote.
+2. Up to three binder pages that answer something the returned records do not quote, from the same
+   teams and seasons, marked as pages and placed by relevance. There are none when search abstains.
+3. The rest of each design.
+
+A smaller budget returns the start of what a larger one returns.
 
 ```python
-from app.designs.search import DesignRetriever, DesignSearchRequest
+from app.designs.respond import DesignResponder
+from app.designs.search import DesignSearchRequest
 from app.rag.config import get_settings
 
-response = DesignRetriever(get_settings()).search(DesignSearchRequest(query="254 elevator 2023"))
+responder = DesignResponder(get_settings())  # needs both the design and the page index
+response = responder.respond(DesignSearchRequest(query="254 elevator 2023"), max_characters=6000)
+print(response.text())
+responder.get(response.items[0].id)  # the full record
 ```
 
 ## Hosted MCP
