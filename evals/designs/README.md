@@ -118,6 +118,12 @@ same benefit without writing records, so that is the cheaper change.
 
 These held-out questions are now used up for design records.
 
+Page search that reads the team and season from the question itself (#15) then had its own single
+run, `runs/grounded-held-out.json`: 0.940, against 0.881 for plain page search, with a 95% interval
+of 0.020 to 0.118 for the difference. Three questions improved and none got worse. Answerable
+questions stayed at 0.952, unanswerable ones went from 0.50 to 0.875, and wrong context went from
+0.244 to 0. The whole gain is in declining, and it rests on 3 of 8 unanswerable questions.
+
 ## Running it
 
 ```bash
