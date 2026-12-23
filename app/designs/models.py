@@ -11,12 +11,16 @@ from pydantic import BaseModel, Field
 from app.catalog.models import CadLink
 from app.rag.models import MechanismType
 
+# How code confirmed a quote: found in the PDF's own text, or read again from the page image by OCR.
+# OCR never sees the model's answer, but it is still a reading of pixels, so callers can tell.
+Verification = Literal["text_layer", "ocr"]
 FigureKind = Literal["cad_render", "photo", "drawing", "chart", "diagram", "other"]
 
 
 class Evidence(BaseModel):
     page: Annotated[int, Field(ge=1)]
     quote: str = Field(description="Exact text from the page, or from a label in its image.")
+    verified_by: Verification
 
 
 class Spec(BaseModel):
@@ -40,6 +44,15 @@ class DesignFigure(BaseModel):
     path: str = Field(description="Path relative to ARTIFACT_DIR.")
     kind: FigureKind
     caption: str
+
+
+class Prototype(BaseModel):
+    """An earlier or rejected version of a mechanism. None of this is on the final robot."""
+
+    name: str
+    summary: str
+    specs: list[Spec]
+    pages: Annotated[list[int], Field(min_length=1)]
 
 
 class Credit(BaseModel):
@@ -83,10 +96,49 @@ class DesignRecord(BaseModel):
     components: list[str]
     materials: list[str]
     lessons: list[Lesson]
+    prototypes: list[Prototype] = Field(default_factory=list)
     pages: Annotated[list[int], Field(min_length=1)]
     figures: list[DesignFigure]
     cad: list[CadLink]
     credit: Credit
+
+    def document(self, *, captions: bool = False) -> str:
+        """The text that dense embedding and BM25 see for this record.
+
+        Figure captions stay out, because figures have their own vectors. The reranker asks for
+        them, so a record found through a figure is judged on what that figure shows.
+        """
+        season = " ".join(str(part) for part in (self.season, self.game) if part)
+        lines = [
+            f"Team {self.team} · {season} · {self.mechanism.replace('_', ' ')}",
+            f"Name: {self.name}",
+            f"Summary: {self.summary}",
+            f"How it works: {self.how_it_works}",
+        ]
+        if self.specs:
+            lines.append(f"Specs: {_spec_list(self.specs)}")
+        for label, values in (
+            ("Components", self.components),
+            ("Materials", self.materials),
+            ("Game pieces", self.game_pieces),
+            ("Lessons", [lesson.text for lesson in self.lessons]),
+        ):
+            if values:
+                lines.append(f"{label}: {'; '.join(values)}")
+        for prototype in self.prototypes:
+            line = f"Prototype, not on the final robot: {prototype.name}. {prototype.summary}"
+            if prototype.specs:
+                line += f" Specs: {_spec_list(prototype.specs)}"
+            lines.append(line)
+        if captions and self.figures:
+            lines.append(f"Figures: {' '.join(figure.caption for figure in self.figures)}")
+        return "\n".join(lines)
+
+
+def _spec_list(specs: list[Spec]) -> str:
+    return "; ".join(
+        f"{spec.name}: {spec.value}{f' {spec.unit}' if spec.unit else ''}" for spec in specs
+    )
 
 
 class Coverage(BaseModel):

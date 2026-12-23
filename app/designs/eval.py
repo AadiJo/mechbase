@@ -248,7 +248,8 @@ def page_hit(result: SearchResult) -> Hit:
 
 
 def record_hit(record: DesignRecord) -> Hit:
-    """Prose cites all of the record's pages. A spec, lesson, or figure cites its own page."""
+    """Prose cites all of the record's pages, and a prototype cites its own pages. A spec, lesson,
+    or figure cites its own page."""
     robot = f"Team {record.team} {record.credit.team_name} · {record.season} {record.game or ''}"
     prose = [
         f"{robot} · {record.mechanism}: {record.name}",
@@ -265,6 +266,11 @@ def record_hit(record: DesignRecord) -> Hit:
         (f"{spec.name}: {spec.value} {spec.unit or ''}", spec.evidence) for spec in record.specs
     ]
     claims += [(f"Lesson: {lesson.text}", lesson.evidence) for lesson in record.lessons]
+    claims += [
+        (f"Prototype {prototype.name}, {spec.name}: {spec.value} {spec.unit or ''}", spec.evidence)
+        for prototype in record.prototypes
+        for spec in prototype.specs
+    ]
     cited = [
         (f'{claim} (page {evidence.page}: "{evidence.quote}")', evidence.page)
         for claim, evidence in claims
@@ -279,6 +285,13 @@ def record_hit(record: DesignRecord) -> Hit:
         season=record.season,
         passages=[
             Passage(text="\n".join(filter(None, prose)), pages=record.pages),
+            *(
+                Passage(
+                    text=f"Prototype, not on the final robot: {item.name}. {item.summary}",
+                    pages=item.pages,
+                )
+                for item in record.prototypes
+            ),
             *(Passage(text=text, pages=[page]) for text, page in cited),
         ],
     )
