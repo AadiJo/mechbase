@@ -1,0 +1,250 @@
+[
+ {
+  "id": "lookup-01",
+  "type": "lookup",
+  "question": "under the bumper intake for Crescendo notes",
+  "seasons": [2024],
+  "facts": [
+   {"source_id": "254-2024", "pages": [11], "fact": "254's front roller uses 2 in mecanum wheels to funnel notes in from the sides", "check": "text", "match": [["mecanum"]]},
+   {"source_id": "2056-2024", "pages": [6, 8], "fact": "2056 mounts kicker wheels on a custom front swerve module", "check": "text", "match": [["kicker wheel"]]}
+  ]
+ },
+ {
+  "id": "lookup-02",
+  "type": "lookup",
+  "question": "arm that uses gas springs or gas shocks as a counterbalance so the motor isn't fighting gravity",
+  "facts": [
+   {"source_id": "2056-2023", "pages": [9], "fact": "Two 50 lb nitrogen gas shocks counterbalance the shoulder", "check": "text", "match": [["50 pound", "50 lb", "50lb", "50 lbf"], ["gas"]]}
+  ]
+ },
+ {
+  "id": "lookup-03",
+  "type": "lookup",
+  "question": "linear extension that reaches out sideways instead of up, like a horizontal elevator",
+  "facts": [
+   {"source_id": "254-2023", "pages": [13], "fact": "The laterator is a cascading lateral elevator", "check": "text", "match": [["laterator", "lateral elevator"], ["cascade", "cascading"]]},
+   {"source_id": "254-2023", "pages": [13], "fact": "It covers 49.875 in of travel", "check": "text", "match": [["49.875"]]}
+  ]
+ },
+ {
+  "id": "visual-01",
+  "type": "visual",
+  "question": "triangular white tower with a two-part folding arm, big sprockets at the joints, and blue wheels on the gripper",
+  "facts": [
+   {"source_id": "2056-2023", "pages": [1, 3, 9, 14, 19], "fact": "2056's 2023 robot Uppercut", "check": "page"}
+  ]
+ },
+ {
+  "id": "visual-02",
+  "type": "visual",
+  "question": "T-shaped arm made of round white tubes with a sprocket on each side",
+  "facts": [
+   {"source_id": "6459-2025", "pages": [13], "fact": "6459's welded T-shaped arm", "check": "page"}
+  ]
+ },
+ {
+  "id": "visual-03",
+  "type": "visual",
+  "question": "slanted elevator leaning forward, with two black rollers between clear plastic side plates at the end",
+  "facts": [
+   {"source_id": "972-2023", "pages": [1, 7, 9], "fact": "972's 2023 angled elevator and roller manipulator", "check": "page"}
+  ]
+ },
+ {
+  "id": "spec-01",
+  "type": "spec",
+  "question": "How fast was team 2056's 2023 swerve drive and which modules did they use?",
+  "teams": ["2056"],
+  "seasons": [2023],
+  "facts": [
+   {"source_id": "2056-2023", "pages": [5], "fact": "15 ft/s", "check": "text", "match": [["15 ft/s"]]},
+   {"source_id": "2056-2023", "pages": [5], "fact": "SDS MK4i modules with L2 gearing", "check": "text", "match": [["mk4i"], ["l2"]]}
+  ]
+ },
+ {
+  "id": "spec-02",
+  "type": "spec",
+  "question": "travel and mounting angle of team 972's 2023 elevator",
+  "teams": ["972"],
+  "seasons": [2023],
+  "facts": [
+   {"source_id": "972-2023", "pages": [7], "fact": "52 in of travel", "check": "text", "match": [["52"], ["travel"]]},
+   {"source_id": "972-2023", "pages": [7], "fact": "Mounted at 55 degrees", "check": "text", "match": [["55 degree", "55°", "55 deg"]]}
+  ]
+ },
+ {
+  "id": "spec-03",
+  "type": "spec",
+  "question": "What reduction and output torque does team 6459 list for their 2025 arm gearbox?",
+  "teams": ["6459"],
+  "seasons": [2025],
+  "facts": [
+   {"source_id": "6459-2025", "pages": [12], "fact": "51.54:1 reduction", "check": "text", "match": [["51.54"]]},
+   {"source_id": "6459-2025", "pages": [12], "fact": "365.41 N/m as printed", "check": "text", "match": [["365,41"]]}
+  ]
+ },
+ {
+  "id": "spec-04",
+  "type": "spec",
+  "question": "low gear and high gear speeds of 254's 2018 drive gearbox",
+  "teams": ["254"],
+  "seasons": [2018],
+  "facts": [
+   {"source_id": "254-2018", "pages": [11], "fact": "Low gear: 13.89 ft/s", "check": "text", "match": [["13.89"]]},
+   {"source_id": "254-2018", "pages": [11], "fact": "High gear: 18.34 ft/s", "check": "text", "match": [["18.34"]]}
+  ]
+ },
+ {
+  "id": "best-01",
+  "type": "best",
+  "question": "best 2023 robots for scoring cones on the high nodes",
+  "seasons": [2023],
+  "facts": [
+   {"source_id": "254-2023", "pages": [8, 9, 12, 13], "fact": "254's elevator and laterator", "check": "page"},
+   {"source_id": "2056-2023", "pages": [3, 9, 11, 13], "fact": "2056's double jointed arm", "check": "page"},
+   {"source_id": "972-2023", "pages": [1, 7], "fact": "972's angled elevator", "check": "page"}
+  ]
+ },
+ {
+  "id": "best-02",
+  "type": "best",
+  "question": "who had the best power cube intake in 2018 and how did it work",
+  "seasons": [2018],
+  "facts": [
+   {"source_id": "254-2018", "pages": [14], "fact": "254's wristed intake", "check": "page"},
+   {"source_id": "254-2018", "pages": [14], "fact": "Compliant wheels at 32 ft/s surface speed", "check": "text", "match": [["32 ft/s"]]},
+   {"source_id": "254-2018", "pages": [14], "fact": "Two 775 Pros with a 5:1 reduction", "check": "text", "match": [["5:1"]]}
+  ]
+ },
+ {
+  "id": "comparison-01",
+  "type": "comparison",
+  "question": "compare 254's swerve drivebase in 2023 and 2024: motors and frame size",
+  "teams": ["254"],
+  "seasons": [2023, 2024],
+  "facts": [
+   {"source_id": "254-2023", "pages": [11], "fact": "2023: Falcon 500 motors", "check": "text", "match": [["falcon"], ["mk4i"]]},
+   {"source_id": "254-2023", "pages": [11], "fact": "2023: 26 x 26 in frame", "check": "text", "match": [["26 x 26"]]},
+   {"source_id": "254-2024", "pages": [10], "fact": "2024: Kraken motors", "check": "text", "match": [["kraken"], ["mk4i"]]},
+   {"source_id": "254-2024", "pages": [10], "fact": "2024: 27 x 27 in frame", "check": "text", "match": [["27 x 27"]]}
+  ]
+ },
+ {
+  "id": "comparison-02",
+  "type": "comparison",
+  "question": "254 vs 2056 note intakes: what rollers and speeds did each use?",
+  "teams": ["254", "2056"],
+  "seasons": [2024],
+  "facts": [
+   {"source_id": "254-2024", "pages": [11], "fact": "254: about 15 ft/s surface speed", "check": "text", "match": [["15 ft/s"]]},
+   {"source_id": "254-2024", "pages": [11], "fact": "254: 1.125 in OD silicone covered kicker and upper rollers", "check": "text", "match": [["1.125"]]},
+   {"source_id": "2056-2024", "pages": [8], "fact": "2056: 1 in polyurethane tube over hex shafts", "check": "text", "match": [["polyurethane"]]}
+  ]
+ },
+ {
+  "id": "comparison-03",
+  "type": "comparison",
+  "question": "compare the pivot reductions on 2056's shoulder and elbow with 972's wrist in 2023",
+  "teams": ["2056", "972"],
+  "seasons": [2023],
+  "facts": [
+   {"source_id": "2056-2023", "pages": [11], "fact": "2056 shoulder: 133:1", "check": "text", "match": [["133:1"]]},
+   {"source_id": "2056-2023", "pages": [13], "fact": "2056 elbow: 138:1", "check": "text", "match": [["138:1"]]},
+   {"source_id": "972-2023", "pages": [8], "fact": "972 wrist: 97.25:1", "check": "text", "match": [["97.25"]]}
+  ]
+ },
+ {
+  "id": "iteration-01",
+  "type": "iteration",
+  "question": "what intake prototypes did 254 try in 2023?",
+  "teams": ["254"],
+  "seasons": [2023],
+  "facts": [
+   {"source_id": "254-2023", "pages": [14], "fact": "2-roller claw", "check": "text", "match": [["2 roller claw", "two roller claw"]]},
+   {"source_id": "254-2023", "pages": [14], "fact": "Pinchy claw", "check": "text", "match": [["pinchy claw"]]},
+   {"source_id": "254-2023", "pages": [14], "fact": "Articulating roller claw", "check": "text", "match": [["articulating roller claw"]]},
+   {"source_id": "254-2023", "pages": [14], "fact": "2-roller floor intake", "check": "text", "match": [["2 roller floor intake", "two roller floor intake"]]}
+  ]
+ },
+ {
+  "id": "iteration-02",
+  "type": "iteration",
+  "question": "which 2023 robots had to add steel down low to stay stable?",
+  "seasons": [2023],
+  "facts": [
+   {"source_id": "254-2023", "pages": [11], "fact": "254 added two 15.5 lb steel bellypans", "check": "text", "match": [["15.5"], ["steel"]]},
+   {"source_id": "2056-2023", "pages": [5], "fact": "2056 later added a steel bar at the rear of the chassis", "check": "text", "match": [["steel"]]}
+  ]
+ },
+ {
+  "id": "iteration-03",
+  "type": "iteration",
+  "question": "did 254 decide against picking up tipped over cones in 2023, and why?",
+  "teams": ["254"],
+  "seasons": [2023],
+  "facts": [
+   {"source_id": "254-2023", "pages": [8], "fact": "254 chose not to pick up sideways cones from the ground.", "check": "meaning"},
+   {"source_id": "254-2023", "pages": [8], "fact": "254 considered picking up sideways cones mechanically difficult.", "check": "meaning"}
+  ]
+ },
+ {
+  "id": "cad-01",
+  "type": "cad",
+  "question": "I'm modeling rollers like team 972's 2023 game piece manipulator. Tube size, reduction, and intake width?",
+  "teams": ["972"],
+  "seasons": [2023],
+  "facts": [
+   {"source_id": "972-2023", "pages": [9], "fact": "2 in OD, 1/8 in wall polycarbonate rollers", "check": "text", "match": [["2 od", "2 outer diameter"], ["1/8"]]},
+   {"source_id": "972-2023", "pages": [9], "fact": "3:1 reduction", "check": "text", "match": [["3:1"]]},
+   {"source_id": "972-2023", "pages": [9], "fact": "22 in wide intake area", "check": "text", "match": [["22"]]}
+  ]
+ },
+ {
+  "id": "cad-02",
+  "type": "cad",
+  "question": "tube sizes, pivot axle diameter and chain for a double jointed arm like 2056's 2023 robot",
+  "teams": ["2056"],
+  "seasons": [2023],
+  "facts": [
+   {"source_id": "2056-2023", "pages": [7, 9], "fact": "2 x 2 x 1/8 in aluminum tube", "check": "text", "match": [["2 x 2 x 1/8"]]},
+   {"source_id": "2056-2023", "pages": [7], "fact": "7/8 in dead axle", "check": "text", "match": [["7/8"]]},
+   {"source_id": "2056-2023", "pages": [9, 11], "fact": "#35 chain final stage", "check": "text", "match": [["35"], ["chain"]]}
+  ]
+ },
+ {
+  "id": "cad-03",
+  "type": "cad",
+  "question": "material thicknesses in mm for team 6459's 2025 chassis and intake plates",
+  "teams": ["6459"],
+  "seasons": [2025],
+  "facts": [
+   {"source_id": "6459-2025", "pages": [6], "fact": "25 x 50 x 2 mm 6061-T6 chassis tube", "check": "text", "match": [["25 x 50 x 2"]]},
+   {"source_id": "6459-2025", "pages": [6, 8], "fact": "5 mm 6061-T6 aluminum plates", "check": "text", "match": [["5mm"], ["6061"]]},
+   {"source_id": "6459-2025", "pages": [7], "fact": "6 mm polycarbonate intake plates", "check": "text", "match": [["6mm"], ["polycarbonate"]]}
+  ]
+ },
+ {
+  "id": "unanswerable-01",
+  "type": "unanswerable",
+  "question": "Rapid React cargo shooter with an adjustable hood",
+  "seasons": [2022]
+ },
+ {
+  "id": "unanswerable-02",
+  "type": "unanswerable",
+  "question": "show me team 118's 2023 intake",
+  "teams": ["118"],
+  "seasons": [2023]
+ },
+ {
+  "id": "unanswerable-03",
+  "type": "unanswerable",
+  "question": "which robot had the highest OPR in 2023?",
+  "seasons": [2023]
+ },
+ {
+  "id": "unanswerable-04",
+  "type": "unanswerable",
+  "question": "what hydration should I use for neapolitan pizza dough?"
+ }
+]

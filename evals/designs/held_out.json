@@ -1,0 +1,518 @@
+[
+ {
+  "id": "lookup-04",
+  "type": "lookup",
+  "question": "turret that can spin more than one full turn without tearing its wires",
+  "facts": [
+   {"source_id": "254-2024", "pages": [12], "fact": "The turret has 720 degrees of motion", "check": "text", "match": [["720"]]},
+   {"source_id": "254-2024", "pages": [12], "fact": "A bidirectional energy chain (BIGUS) manages the wires", "check": "text", "match": [["bigus", "bidirectional"]]}
+  ]
+ },
+ {
+  "id": "lookup-05",
+  "type": "lookup",
+  "question": "differential wrist that can pitch and roll the end effector",
+  "facts": [
+   {"source_id": "1323-2025", "pages": [12], "fact": "3D printed bevel gears drive a differential gearbox", "check": "text", "match": [["differential"], ["bevel"]]},
+   {"source_id": "1323-2025", "pages": [12], "fact": "Each bevel gear is driven through a 61.6:1 gearbox", "check": "text", "match": [["61.6"]]}
+  ]
+ },
+ {
+  "id": "lookup-06",
+  "type": "lookup",
+  "question": "claw with powered wheels that can hold both cones and cubes",
+  "facts": [
+   {"source_id": "254-2023", "pages": [15], "fact": "254's articulating roller claw uses flex wheels", "check": "text", "match": [["flex wheel"], ["articulating", "articulated"]]},
+   {"source_id": "2056-2023", "pages": [16], "fact": "2056's side rollers with compliant wheels are closed by pneumatics", "check": "text", "match": [["compliant"], ["pneumatic", "pneumatically"]]}
+  ]
+ },
+ {
+  "id": "lookup-07",
+  "type": "lookup",
+  "question": "ways to grab and climb the deep cage in Reefscape",
+  "seasons": [2025],
+  "facts": [
+   {"source_id": "254-2025", "pages": [17], "fact": "254 grabs the cage with a roller claw, then a winch pulls the robot up", "check": "text", "match": [["roller claw"], ["winch"]]},
+   {"source_id": "1323-2025", "pages": [14], "fact": "1323 pulls the cage in with flex wheels and holds it with spring loaded latches", "check": "text", "match": [["flex wheel"], ["latch", "latches", "latching"]]}
+  ]
+ },
+ {
+  "id": "lookup-08",
+  "type": "lookup",
+  "question": "elevator with the belts running inside the tubes",
+  "facts": [
+   {"source_id": "254-2025", "pages": [16], "fact": "254's 2025 elevator runs 9 mm wide HTD belts inside the tubes", "check": "text", "match": [["9mm"], ["inside", "internal", "internally"]]},
+   {"source_id": "1323-2025", "pages": [10], "fact": "1323's elevator runs two 18 mm wide HTD belts internally", "check": "text", "match": [["18mm"], ["inside", "internal", "internally"]]}
+  ]
+ },
+ {
+  "id": "lookup-09",
+  "type": "lookup",
+  "question": "shooter hood that changes the shot angle with a sector gear",
+  "facts": [
+   {"source_id": "254-2024", "pages": [14], "fact": "The last hood reduction is 10:160 onto the sector gear", "check": "text", "match": [["10:160"]]},
+   {"source_id": "254-2024", "pages": [14], "fact": "The hood shoots from 10 to 50 degrees above horizontal", "check": "text", "match": [["hood"], ["10"], ["50"]]}
+  ]
+ },
+ {
+  "id": "lookup-10",
+  "type": "lookup",
+  "question": "how do teams strain relieve Kraken motor wires and ethernet cables",
+  "facts": [
+   {"source_id": "2056-2024", "pages": [18], "fact": "Custom Kraken X60 terminal covers fold the wires and are zip tied to the motor", "check": "text", "match": [["terminal cover"]]},
+   {"source_id": "2056-2024", "pages": [18], "fact": "3D printed strain reliefs clamp the ethernet cable", "check": "text", "match": [["ethernet"], ["strain relief", "strain relieve", "strain relieved"]]}
+  ]
+ },
+ {
+  "id": "visual-04",
+  "type": "visual",
+  "question": "tall blue robot with hooks at the top of the tower and a long pair of black rods sticking out near the floor like a forklift",
+  "facts": [
+   {"source_id": "254-2018", "pages": [1, 8, 16], "fact": "254's 2018 robot Lockdown with its forklift", "check": "page"}
+  ]
+ },
+ {
+  "id": "visual-05",
+  "type": "visual",
+  "question": "big see-through plastic hopper leaning back over the robot that catches white tubes",
+  "facts": [
+   {"source_id": "254-2025", "pages": [1, 11, 15, 28], "fact": "254's 2025 coral funnel", "check": "page"}
+  ]
+ },
+ {
+  "id": "visual-06",
+  "type": "visual",
+  "question": "wide intake covered in blue spiky star shaped wheels",
+  "facts": [
+   {"source_id": "6459-2025", "pages": [1, 3, 7, 8, 15, 16], "fact": "6459's 2025 star wheel intake", "check": "page"}
+  ]
+ },
+ {
+  "id": "visual-07",
+  "type": "visual",
+  "question": "big flat ring gear sitting on two blue tubes with a black cable chain folded up underneath",
+  "facts": [
+   {"source_id": "254-2024", "pages": [12], "fact": "254's 2024 turret", "check": "page"}
+  ]
+ },
+ {
+  "id": "visual-08",
+  "type": "visual",
+  "question": "claw with four black wheels on two prongs sitting on top of big black bevel gears",
+  "facts": [
+   {"source_id": "1323-2025", "pages": [1, 2, 13], "fact": "1323's 2025 end effector", "check": "page"}
+  ]
+ },
+ {
+  "id": "visual-09",
+  "type": "visual",
+  "question": "silver double hook on top of two air cylinders standing side by side",
+  "facts": [
+   {"source_id": "2056-2024", "pages": [2, 16], "fact": "2056's 2024 pneumatic climber", "check": "page"}
+  ]
+ },
+ {
+  "id": "spec-05",
+  "type": "spec",
+  "question": "What is the gear ratio on 254's 2025 climber winch?",
+  "teams": ["254"],
+  "seasons": [2025],
+  "facts": [
+   {"source_id": "254-2025", "pages": [17], "fact": "1:224 gearbox", "check": "text", "match": [["1:224", "224:1"]]}
+  ]
+ },
+ {
+  "id": "spec-06",
+  "type": "spec",
+  "question": "flywheel RPM on 2056's Crescendo shooter",
+  "teams": ["2056"],
+  "seasons": [2024],
+  "facts": [
+   {"source_id": "2056-2024", "pages": [14], "fact": "Left flywheels spin at 8000 RPM", "check": "text", "match": [["8000"]]},
+   {"source_id": "2056-2024", "pages": [14], "fact": "Right flywheels spin at 4000 RPM", "check": "text", "match": [["4000"]]}
+  ]
+ },
+ {
+  "id": "spec-07",
+  "type": "spec",
+  "question": "bore, stroke and lifting force of the cylinders on 2056's 2024 climber",
+  "teams": ["2056"],
+  "seasons": [2024],
+  "facts": [
+   {"source_id": "2056-2024", "pages": [16], "fact": "1-1/2 in bore", "check": "text", "match": [["1-1/2", "1.5"], ["bore"]]},
+   {"source_id": "2056-2024", "pages": [16], "fact": "10 in stroke", "check": "text", "match": [["10"], ["stroke"]]},
+   {"source_id": "2056-2024", "pages": [16], "fact": "About 200 lb combined retraction force", "check": "text", "match": [["200"]]}
+  ]
+ },
+ {
+  "id": "spec-08",
+  "type": "spec",
+  "question": "How much did team 972's 2023 robot weigh and how tall was it at the start of a match?",
+  "teams": ["972"],
+  "seasons": [2023],
+  "facts": [
+   {"source_id": "972-2023", "pages": [1], "fact": "96.4 lb", "check": "text", "match": [["96.4"]]},
+   {"source_id": "972-2023", "pages": [1], "fact": "47 in starting height", "check": "text", "match": [["47"]]}
+  ]
+ },
+ {
+  "id": "spec-09",
+  "type": "spec",
+  "question": "elevator gear ratio and number of motors on team 1323's Reefscape robot",
+  "teams": ["1323"],
+  "seasons": [2025],
+  "facts": [
+   {"source_id": "1323-2025", "pages": [10], "fact": "6.875:1 two stage gearbox", "check": "text", "match": [["6.875"]]},
+   {"source_id": "1323-2025", "pages": [10], "fact": "The elevator is powered by a single Kraken X60 motor.", "check": "meaning"}
+  ]
+ },
+ {
+  "id": "spec-10",
+  "type": "spec",
+  "question": "How far and how fast does 254's 2023 elevator travel?",
+  "teams": ["254"],
+  "seasons": [2023],
+  "facts": [
+   {"source_id": "254-2023", "pages": [12], "fact": "41.5 in range of motion", "check": "text", "match": [["41.5"]]},
+   {"source_id": "254-2023", "pages": [12], "fact": "Full travel in 0.4 seconds", "check": "text", "match": [["0.4"]]}
+  ]
+ },
+ {
+  "id": "spec-11",
+  "type": "spec",
+  "question": "frame size and bellypan ground clearance on 254's 2025 drivebase",
+  "teams": ["254"],
+  "seasons": [2025],
+  "facts": [
+   {"source_id": "254-2025", "pages": [12], "fact": "29.5 x 29.5 in frame", "check": "text", "match": [["29.5"]]},
+   {"source_id": "254-2025", "pages": [12], "fact": "Bellypan sits 5/8 in above the floor", "check": "text", "match": [["5/8", "0.625"]]}
+  ]
+ },
+ {
+  "id": "best-03",
+  "type": "best",
+  "question": "what robots made the best buddy climbers in 2018",
+  "seasons": [2018],
+  "facts": [
+   {"source_id": "254-2018", "pages": [16], "fact": "254's forklift that a partner drives onto", "check": "page"},
+   {"source_id": "254-2018", "pages": [15], "fact": "254's spring loaded hanger hook", "check": "page"},
+   {"source_id": "254-2018", "pages": [13], "fact": "The elevator's low gear lifts two robots in under 3 seconds", "check": "text", "match": [["3s", "3 s", "3 second", "3 sec"], ["2 robots", "two robots"]]}
+  ]
+ },
+ {
+  "id": "best-04",
+  "type": "best",
+  "question": "best drivetrain setup for the 2025 game",
+  "seasons": [2025],
+  "facts": [
+   {"source_id": "254-2025", "pages": [12], "fact": "254: WCP X2i swerve at about 13.2 ft/s", "check": "text", "match": [["13.2"], ["x2i"]]},
+   {"source_id": "1323-2025", "pages": [5], "fact": "1323: WCP X2 swerve at 16.1 ft/s", "check": "text", "match": [["16.1"]]},
+   {"source_id": "6459-2025", "pages": [6], "fact": "6459: MK4i and MK4n swerve at 17.7 ft/s", "check": "text", "match": [["17.7"]]}
+  ]
+ },
+ {
+  "id": "best-05",
+  "type": "best",
+  "question": "best ground intakes for coral",
+  "seasons": [2025],
+  "facts": [
+   {"source_id": "254-2025", "pages": [13], "fact": "254's coral intake", "check": "page"},
+   {"source_id": "1323-2025", "pages": [9], "fact": "1323's coral intake", "check": "page"},
+   {"source_id": "6459-2025", "pages": [7, 8], "fact": "6459's coral intake", "check": "page"}
+  ]
+ },
+ {
+  "id": "best-06",
+  "type": "best",
+  "question": "most accurate note shooters from 2024",
+  "seasons": [2024],
+  "facts": [
+   {"source_id": "254-2024", "pages": [14], "fact": "254's quad flywheel shooter", "check": "page"},
+   {"source_id": "2056-2024", "pages": [13, 14], "fact": "2056's pivoting shooter", "check": "page"}
+  ]
+ },
+ {
+  "id": "best-07",
+  "type": "best",
+  "question": "top elevator designs from Reefscape",
+  "seasons": [2025],
+  "facts": [
+   {"source_id": "254-2025", "pages": [16], "fact": "254's elevator", "check": "page"},
+   {"source_id": "1323-2025", "pages": [10], "fact": "1323's elevator", "check": "page"},
+   {"source_id": "6459-2025", "pages": [10, 11], "fact": "6459's elevator", "check": "page"}
+  ]
+ },
+ {
+  "id": "best-08",
+  "type": "best",
+  "question": "fastest and most reliable chain climbers in Crescendo",
+  "seasons": [2024],
+  "facts": [
+   {"source_id": "254-2024", "pages": [16], "fact": "254 winches down in about 1 second", "check": "text", "match": [["1 second", "1 sec", "1 s", "1s"], ["dyneema"]]},
+   {"source_id": "2056-2024", "pages": [16], "fact": "2056 uses pneumatic cylinders that retract when power is lost", "check": "text", "match": [["cylinder"], ["solenoid"]]}
+  ]
+ },
+ {
+  "id": "comparison-04",
+  "type": "comparison",
+  "question": "compare 254 and 1323's 2025 elevators: number of stages and gearing",
+  "teams": ["254", "1323"],
+  "seasons": [2025],
+  "facts": [
+   {"source_id": "254-2025", "pages": [16], "fact": "254: two stages", "check": "text", "match": [["2 stage", "two stage"]]},
+   {"source_id": "254-2025", "pages": [16], "fact": "254: 11:50 gears", "check": "text", "match": [["11:50"]]},
+   {"source_id": "1323-2025", "pages": [3, 10], "fact": "1323: four stages", "check": "text", "match": [["4 stage", "four stage"]]},
+   {"source_id": "1323-2025", "pages": [10], "fact": "1323: 6.875:1", "check": "text", "match": [["6.875"]]}
+  ]
+ },
+ {
+  "id": "comparison-05",
+  "type": "comparison",
+  "question": "how did 2056's shoulder gearbox change from 2023 to 2024?",
+  "teams": ["2056"],
+  "seasons": [2023, 2024],
+  "facts": [
+   {"source_id": "2056-2023", "pages": [11], "fact": "2023: 133:1 overall", "check": "text", "match": [["133:1"]]},
+   {"source_id": "2056-2023", "pages": [11], "fact": "2023: Falcon 500", "check": "text", "match": [["falcon"], ["shoulder"]]},
+   {"source_id": "2056-2024", "pages": [11], "fact": "2024: about 107:1 overall", "check": "text", "match": [["107:1"]]},
+   {"source_id": "2056-2024", "pages": [11], "fact": "2024: Kraken X60", "check": "text", "match": [["kraken"], ["shoulder"]]}
+  ]
+ },
+ {
+  "id": "comparison-06",
+  "type": "comparison",
+  "question": "frame dimensions of the 2025 robots side by side",
+  "seasons": [2025],
+  "facts": [
+   {"source_id": "254-2025", "pages": [12], "fact": "254: 29.5 in square", "check": "text", "match": [["29.5"]]},
+   {"source_id": "1323-2025", "pages": [3, 4], "fact": "1323: 28 in square", "check": "text", "match": [["28 x 28"]]},
+   {"source_id": "6459-2025", "pages": [6], "fact": "6459: 650 mm square", "check": "text", "match": [["650mm", "650x650"]]}
+  ]
+ },
+ {
+  "id": "comparison-07",
+  "type": "comparison",
+  "question": "how did 254's elevator motors and gearing change across 2018, 2023 and 2025?",
+  "teams": ["254"],
+  "seasons": [2018, 2023, 2025],
+  "facts": [
+   {"source_id": "254-2018", "pages": [13], "fact": "2018: two speed 775 Pro gearbox, 12.06:1 in high gear", "check": "text", "match": [["12.06"]]},
+   {"source_id": "254-2018", "pages": [13], "fact": "2018: 42.44:1 in low gear", "check": "text", "match": [["42.44"]]},
+   {"source_id": "254-2023", "pages": [12], "fact": "2023: one Falcon 500 at 4.64:1", "check": "text", "match": [["4.64"]]},
+   {"source_id": "254-2025", "pages": [16], "fact": "2025: two Kraken X60s on 11:50 gears", "check": "text", "match": [["11:50"]]}
+  ]
+ },
+ {
+  "id": "comparison-08",
+  "type": "comparison",
+  "question": "what wheels do 254 and 1323 use to pull in the cage when climbing in 2025?",
+  "teams": ["254", "1323"],
+  "seasons": [2025],
+  "facts": [
+   {"source_id": "254-2025", "pages": [17], "fact": "254: two 4 in 60A flex wheels", "check": "text", "match": [["60a"], ["4"]]},
+   {"source_id": "1323-2025", "pages": [14], "fact": "1323: two 3 in 45A flex wheels", "check": "text", "match": [["45a"], ["3"]]}
+  ]
+ },
+ {
+  "id": "comparison-09",
+  "type": "comparison",
+  "question": "which robots used continuous rigging and which used cascade rigging on their extensions?",
+  "need": 4,
+  "facts": [
+   {"source_id": "972-2023", "pages": [4, 7], "fact": "972 in 2023: continuous", "check": "text", "match": [["continuous"]]},
+   {"source_id": "254-2018", "pages": [12], "fact": "254 in 2018: continuous cable", "check": "text", "match": [["continuous"]]},
+   {"source_id": "254-2023", "pages": [13], "fact": "254's 2023 laterator: cascade", "check": "text", "match": [["cascade", "cascading"]]},
+   {"source_id": "254-2025", "pages": [16], "fact": "254 in 2025: continuous belt", "check": "text", "match": [["continuous"]]},
+   {"source_id": "1323-2025", "pages": [3, 10], "fact": "1323 in 2025: continuous", "check": "text", "match": [["continuous"]]}
+  ]
+ },
+ {
+  "id": "iteration-04",
+  "type": "iteration",
+  "question": "what did 254 learn from their 2025 alphabot?",
+  "teams": ["254"],
+  "seasons": [2025],
+  "facts": [
+   {"source_id": "254-2025", "pages": [22], "fact": "An end effector without auto-align compliance sometimes misses or drops coral.", "check": "meaning"},
+   {"source_id": "254-2025", "pages": [22], "fact": "Scoring with a pivoting arm coordinated with the elevator is slower than just driving into the reef.", "check": "meaning"},
+   {"source_id": "254-2025", "pages": [22], "fact": "A small roller claw is too narrow to intake well from the coral station.", "check": "meaning"},
+   {"source_id": "254-2025", "pages": [22], "fact": "Limelight cameras must be set back from the corners to see tags near the reef.", "check": "meaning"},
+   {"source_id": "254-2025", "pages": [22], "fact": "Drivebase electronics need shielding from dropped coral.", "check": "meaning"}
+  ]
+ },
+ {
+  "id": "iteration-05",
+  "type": "iteration",
+  "question": "what did 2056 change on their robot after their first event in 2024?",
+  "teams": ["2056"],
+  "seasons": [2024],
+  "facts": [
+   {"source_id": "2056-2024", "pages": [8], "fact": "The intake side plates were changed from polycarbonate to aluminum.", "check": "meaning"},
+   {"source_id": "2056-2024", "pages": [10], "fact": "The rear frame member was reinforced with aluminum ribs.", "check": "meaning"},
+   {"source_id": "2056-2024", "pages": [14], "fact": "The shooter flywheels were tipped down 6 degrees.", "check": "meaning"},
+   {"source_id": "2056-2024", "pages": [16], "fact": "The climber got a double hook.", "check": "meaning"}
+  ]
+ },
+ {
+  "id": "iteration-06",
+  "type": "iteration",
+  "question": "why did 254 switch swerve modules for 2025?",
+  "teams": ["254"],
+  "seasons": [2025],
+  "facts": [
+   {"source_id": "254-2025", "pages": [12], "fact": "The new WCP modules have a wider, grippier wheel.", "check": "meaning"},
+   {"source_id": "254-2025", "pages": [12], "fact": "The new modules steer with a gear instead of a belt.", "check": "meaning"}
+  ]
+ },
+ {
+  "id": "iteration-07",
+  "type": "iteration",
+  "question": "what robot architectures did 254 consider and reject for Reefscape?",
+  "teams": ["254"],
+  "seasons": [2025],
+  "facts": [
+   {"source_id": "254-2025", "pages": [20], "fact": "Wrist dunk, funnel and passthrough", "check": "text", "match": [["dunk"]]},
+   {"source_id": "254-2025", "pages": [20], "fact": "Dual intakes that flip up to a laterator", "check": "text", "match": [["dual intake", "laterator"]]},
+   {"source_id": "254-2025", "pages": [20], "fact": "Side elevator with intake, funnel, climber and wrist", "check": "text", "match": [["side elevator"]]}
+  ]
+ },
+ {
+  "id": "iteration-08",
+  "type": "iteration",
+  "question": "how do teams get rid of backlash in arm and hood gearboxes?",
+  "need": 3,
+  "facts": [
+   {"source_id": "2056-2023", "pages": [11, 13], "fact": "2056 bonds gears to the shaft with retaining compound to remove backlash.", "check": "meaning"},
+   {"source_id": "2056-2024", "pages": [11], "fact": "2056 bonds gears to the shaft with retaining compound to remove backlash.", "check": "meaning"},
+   {"source_id": "254-2024", "pages": [14], "fact": "254 puts shims between gears and hex shafts to remove backlash.", "check": "meaning"},
+   {"source_id": "254-2025", "pages": [18], "fact": "254 shims gear-to-hex interfaces or uses custom shafts to remove backlash.", "check": "meaning"}
+  ]
+ },
+ {
+  "id": "cad-04",
+  "type": "cad",
+  "question": "I want to model an elevator like 254's 2025 robot. What tube, belt, pulley and gearing do I need?",
+  "teams": ["254"],
+  "seasons": [2025],
+  "facts": [
+   {"source_id": "254-2025", "pages": [16], "fact": "2 x 1 x 1/16 in aluminum tubes", "check": "text", "match": [["2 x 1 x 1/16"]]},
+   {"source_id": "254-2025", "pages": [16], "fact": "9 mm wide, 5 mm pitch HTD belt", "check": "text", "match": [["9mm"], ["5mm"]]},
+   {"source_id": "254-2025", "pages": [16], "fact": "36T pulleys", "check": "text", "match": [["36"], ["pulley"]]},
+   {"source_id": "254-2025", "pages": [16], "fact": "11:50 gears", "check": "text", "match": [["11:50"]]}
+  ]
+ },
+ {
+  "id": "cad-05",
+  "type": "cad",
+  "question": "bearing, gear teeth and support tubes to CAD a turret like 254's Crescendo robot",
+  "teams": ["254"],
+  "seasons": [2024],
+  "facts": [
+   {"source_id": "254-2024", "pages": [12], "fact": "8 in ID thin-section bearing", "check": "text", "match": [["8"], ["thin section"]]},
+   {"source_id": "254-2024", "pages": [12], "fact": "14:52 first reduction", "check": "text", "match": [["14:52"]]},
+   {"source_id": "254-2024", "pages": [12], "fact": "10:125 final reduction", "check": "text", "match": [["10:125"]]},
+   {"source_id": "254-2024", "pages": [12], "fact": "1.5 x 1.5 x 1/8 in tubes", "check": "text", "match": [["1.5 x 1.5 x 1/8"]]}
+  ]
+ },
+ {
+  "id": "cad-06",
+  "type": "cad",
+  "question": "review my climber hook arms against 254's 2024 climber: tube size, hook plate thickness, gearbox and springs",
+  "teams": ["254"],
+  "seasons": [2024],
+  "facts": [
+   {"source_id": "254-2024", "pages": [16], "fact": "1 x 1 x 1/16 in aluminum tube", "check": "text", "match": [["1 x 1 x 1/16"]]},
+   {"source_id": "254-2024", "pages": [16], "fact": "3/16 in hook plates", "check": "text", "match": [["3/16"]]},
+   {"source_id": "254-2024", "pages": [16], "fact": "11:40 then 14:42 gearbox", "check": "text", "match": [["11:40"], ["14:42"]]},
+   {"source_id": "254-2024", "pages": [16], "fact": "15 lb gas springs", "check": "text", "match": [["15 lb", "15lb", "15 lbf", "15 pound"], ["gas"]]}
+  ]
+ },
+ {
+  "id": "cad-07",
+  "type": "cad",
+  "question": "bearings and final chain for the differential yoke on 1323's 2025 robot",
+  "teams": ["1323"],
+  "seasons": [2025],
+  "facts": [
+   {"source_id": "1323-2025", "pages": [12], "fact": "Two 3.5 in X-contact bearings", "check": "text", "match": [["3.5"], ["x contact"]]},
+   {"source_id": "1323-2025", "pages": [12], "fact": "#25H chain final reduction", "check": "text", "match": [["25h", "25"], ["chain"]]}
+  ]
+ },
+ {
+  "id": "cad-08",
+  "type": "cad",
+  "question": "rope, bearing sizes, rope spacing and spool diameter for a cable elevator like 254's 2018 robot",
+  "teams": ["254"],
+  "seasons": [2018],
+  "facts": [
+   {"source_id": "254-2018", "pages": [12], "fact": "1/8 in Dyneema", "check": "text", "match": [["1/8"], ["dyneema"]]},
+   {"source_id": "254-2018", "pages": [12], "fact": "3/4 in OD, 1/4 in ID bearings", "check": "text", "match": [["3/4"], ["1/4"], ["bearing"]]},
+   {"source_id": "254-2018", "pages": [12], "fact": "15 in between pull up runs", "check": "text", "match": [["15"], ["pull up"]]},
+   {"source_id": "254-2018", "pages": [13], "fact": "1.75 in OD spools", "check": "text", "match": [["1.75"], ["spool"]]}
+  ]
+ },
+ {
+  "id": "cad-09",
+  "type": "cad",
+  "question": "full gear train for the wrist pivot on 254's 2025 end effector and its range of motion",
+  "teams": ["254"],
+  "seasons": [2025],
+  "facts": [
+   {"source_id": "254-2025", "pages": [18], "fact": "10:48 first stage", "check": "text", "match": [["10:48"]]},
+   {"source_id": "254-2025", "pages": [18], "fact": "14:32 second stage", "check": "text", "match": [["14:32"]]},
+   {"source_id": "254-2025", "pages": [18], "fact": "10:40 sector gear", "check": "text", "match": [["10:40"]]},
+   {"source_id": "254-2025", "pages": [18], "fact": "210 degrees of rotation", "check": "text", "match": [["210"]]}
+  ]
+ },
+ {
+  "id": "unanswerable-05",
+  "type": "unanswerable",
+  "question": "hatch panel mechanism for Destination Deep Space",
+  "seasons": [2019]
+ },
+ {
+  "id": "unanswerable-06",
+  "type": "unanswerable",
+  "question": "how did teams spin the control panel in Infinite Recharge?",
+  "seasons": [2020]
+ },
+ {
+  "id": "unanswerable-07",
+  "type": "unanswerable",
+  "question": "what end effector did team 1678 run in 2025?",
+  "teams": ["1678"],
+  "seasons": [2025]
+ },
+ {
+  "id": "unanswerable-08",
+  "type": "unanswerable",
+  "question": "what gear ratio did team 7461 use on their 2018 climber?",
+  "teams": ["7461"],
+  "seasons": [2018]
+ },
+ {
+  "id": "unanswerable-09",
+  "type": "unanswerable",
+  "question": "which 2025 teams won championship with an L4 coral elevator",
+  "seasons": [2025]
+ },
+ {
+  "id": "unanswerable-10",
+  "type": "unanswerable",
+  "question": "what was team 2056's win loss record in 2024?",
+  "teams": ["2056"],
+  "seasons": [2024]
+ },
+ {
+  "id": "unanswerable-11",
+  "type": "unanswerable",
+  "question": "how do I reset my wifi router password?"
+ },
+ {
+  "id": "unanswerable-12",
+  "type": "unanswerable",
+  "question": "flywheel speed of the shooter on 254's 2023 robot",
+  "teams": ["254"],
+  "seasons": [2023]
+ }
+]
