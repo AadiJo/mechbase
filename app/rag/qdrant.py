@@ -7,6 +7,8 @@ from app.rag.config import Settings
 TEXT_VECTOR = "text"
 IMAGE_VECTOR = "image"
 SPARSE_VECTOR = "bm25"
+# Design records only: one vector per figure, matched by the best one.
+FIGURE_VECTOR = "figures"
 
 
 def connect(settings: Settings) -> QdrantClient:

@@ -18,6 +18,8 @@ class Settings(BaseSettings):
     qdrant_timeout_seconds: float = Field(default=10, gt=0, le=120, alias="QDRANT_TIMEOUT_SECONDS")
     # Readers always query this alias. Ingestion builds `<alias>_<timestamp>` and swaps it in.
     collection_alias: str = Field(default="frc_pages", alias="COLLECTION_ALIAS")
+    # Same scheme for design records, built by `python -m app.designs.ingest`.
+    design_collection_alias: str = Field(default="frc_designs", alias="DESIGN_COLLECTION_ALIAS")
     data_dir: Path = Field(default=Path("data"), alias="DATA_DIR")
     # Public, content-addressed page renders and figures served at ARTIFACT_URL_BASE.
     artifact_dir: Path = Field(default=Path("artifacts"), alias="ARTIFACT_DIR")
@@ -29,6 +31,8 @@ class Settings(BaseSettings):
     multimodal_model: str = Field(default="voyage-multimodal-3.5", alias="MULTIMODAL_MODEL")
     rerank_model: str = Field(default="rerank-2.5", alias="RERANK_MODEL")
     describe_model: str = Field(default="claude-opus-5-5", alias="DESCRIBE_MODEL")
+    design_model: str = Field(default="claude-opus-5-6", alias="DESIGN_MODEL")
+    design_rerank_model: str = Field(default="rerank-3", alias="DESIGN_RERANK_MODEL")
     embedding_dim: int = Field(default=1024, alias="EMBEDDING_DIM")
     render_dpi: int = Field(default=144, alias="RENDER_DPI")
     ocr_min_chars_per_page: int = Field(default=200, alias="OCR_MIN_CHARS_PER_PAGE")
@@ -38,6 +42,10 @@ class Settings(BaseSettings):
     rerank_candidates: int = Field(default=40, ge=1, le=200, alias="RERANK_CANDIDATES")
     # Rerank relevance below this abstains. Tuned with `python -m app.rag.eval`.
     search_min_score: float = Field(default=0.5, ge=0.0, le=1.0, alias="SEARCH_MIN_SCORE")
+    # The same threshold for design search, on the scale of DESIGN_RERANK_MODEL.
+    design_search_min_score: float = Field(
+        default=0.5, ge=0.0, le=1.0, alias="DESIGN_SEARCH_MIN_SCORE"
+    )
 
     required_api_key_permission: str = Field(
         default="search:read", alias="REQUIRED_API_KEY_PERMISSION"

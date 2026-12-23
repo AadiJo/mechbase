@@ -63,6 +63,48 @@ usage through Convex.
 | `GET /pages/{source_pdf}/{page}/text` | Page text only |
 | `GET /images/...` | Page renders and figures |
 
+## Design records
+
+A design record is one mechanism on one robot, gathered from every binder page that covers it: how
+it works, specs, components, lessons, prototypes, and figures. Records have their own index beside
+the page index. The API and MCP tools do not use it yet.
+
+```bash
+pip install -e '.[ocr]'
+python -m app.designs.ingest --data-dir data                        # every binder
+python -m app.designs.ingest --data-dir data --source-id 254-2023   # an index of only this one
+```
+
+**Ingestion** reuses the page descriptions, then:
+
+1. Claude (`DESIGN_MODEL`) reads all page descriptions of a binder at once and lists its mechanisms
+   with their pages. One page can feed several records.
+2. For each mechanism, Claude reads the page images and writes the record. Each spec and lesson
+   comes with a page number and an exact quote.
+3. Code checks every quote and drops what it cannot confirm. The quote must be in the page's PDF
+   text (`verified_by: "text_layer"`). If the text is only in the image, a local OCR model that
+   never sees the quote must read the same thing, with every number identical (`"ocr"`). The value
+   and unit must be in the quote. Sentences, components, and materials with a number that is not on
+   the record's pages are dropped too.
+4. Records go to a new `<DESIGN_COLLECTION_ALIAS>_<timestamp>` collection and the alias moves to it.
+   Each figure has its own vector on the record's point, so a match on one figure returns the
+   record.
+
+`RAG_STATE_DIR/records/<source_id>.json` holds each binder's records and everything that was
+dropped, with the reason.
+
+**Search** (`app/designs/search.py`) turns clear teams, seasons, and mechanisms in the query into
+filters, fuses dense, BM25, and figure retrieval, reranks with `DESIGN_RERANK_MODEL`, and returns at
+most one record per robot and mechanism. It abstains with a reason when the query names a team or
+season that is not indexed, or when nothing scores above `DESIGN_SEARCH_MIN_SCORE`.
+
+```python
+from app.designs.search import DesignRetriever, DesignSearchRequest
+from app.rag.config import get_settings
+
+response = DesignRetriever(get_settings()).search(DesignSearchRequest(query="254 elevator 2023"))
+```
+
 ## Hosted MCP
 
 The API also serves a stateless Streamable HTTP MCP server at `/mcp`. It accepts Clerk OAuth access
@@ -139,6 +181,6 @@ pip install -e '.[dev]'
 pytest -q
 ```
 
-`tests/test_e2e.py` builds a real index from two generated binders and drives the REST API and the
-MCP tools end to end. It needs `VOYAGE_API_KEY` and Anthropic credentials and skips without them.
+`tests/test_e2e.py` builds real page and design indexes from generated binders and drives the REST
+API, the MCP tools, and design search end to end. It needs `VOYAGE_API_KEY` and Anthropic credentials and skips without them.
 Model outputs are cached under `.pytest_cache/`, so reruns cost almost nothing.
