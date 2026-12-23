@@ -13,6 +13,10 @@ Failure modes covered:
   neighbors, browse cannot find a section
 - re-ingestion: ids from a replaced binder still resolve, renders of stale assets succeed,
   collections or artifacts older than the previous build are not pruned
+- design eval: a fact is credited from another binder, another page, a longer number that contains
+  it, or text past the token budget; a record that spans pages counts as an exact citation; an
+  empty answer is not an abstention; a wrong-season hit goes unnoticed; the verdict cannot go
+  both ways
 """
 
 import io
@@ -33,6 +37,16 @@ from qdrant_client import QdrantClient
 from app.api import auth
 from app.api.auth import ApiKeyContext
 from app.api.main import create_app
+from app.designs.eval import (
+    Answer,
+    Fact,
+    Question,
+    Scorer,
+    decide,
+    page_system,
+    record_hit,
+)
+from app.designs.models import Credit, DesignRecord, Evidence, Spec
 from app.rag.config import Settings
 from app.rag.ingest import build_index
 from app.rag.retrieval import Retriever
@@ -255,6 +269,84 @@ def test_mcp_search_inspect_render_fetch_and_browse(env) -> None:
             assert [page["page"] for page in browsed.structured_content["pages"]] == [4]
 
     anyio.run(run)
+
+
+def elevator_record(ratio: str, source_id: str = "9999-2025") -> DesignRecord:
+    return DesignRecord(
+        id=f"{source_id}:0:elevator:1",
+        source_id=source_id,
+        source_version="0",
+        team="9999",
+        season=2025,
+        game="Reefscape",
+        mechanism="elevator",
+        name="Cascade elevator",
+        summary="Two-stage cascade elevator.",
+        how_it_works="Two Kraken X60 motors drive belts that rig both stages.",
+        game_pieces=["coral"],
+        specs=[
+            Spec(
+                name="Gear ratio",
+                value=ratio,
+                unit=None,
+                evidence=Evidence(page=2, quote=f"through a {ratio} MAXPlanetary gearbox"),
+            )
+        ],
+        components=["MAXPlanetary gearbox"],
+        materials=["carbon fiber tube"],
+        lessons=[],
+        pages=[2, 3],
+        figures=[],
+        cad=[],
+        credit=Credit(
+            team="9999", team_name="Test", title="Binder", published_at=None, pdf_url=None
+        ),
+    )
+
+
+def test_design_eval_scores_both_systems_and_can_decide_either_way(env) -> None:
+    settings: Settings = env["settings"]
+    ratio = Fact(
+        source_id="9999-2025", pages=[2], fact="5:1 reduction", check="text", match=[["5:1"]]
+    )
+    stages = Fact(
+        source_id="9999-2025", pages=[2], fact="The elevator has two stages", check="meaning"
+    )
+    elevator = Question(
+        id="elevator",
+        type="spec",
+        question="gear ratio of the cascade elevator",
+        teams=["9999"],
+        seasons=[2025],
+        facts=[ratio, stages],
+    )
+    bread = Question(id="bread", type="unanswerable", question="sourdough starter feeding schedule")
+    scorer = Scorer(settings)
+    pages = page_system(settings, env["retriever"], sources=["9999-2025", "2099-2024"])
+
+    from_pages = [scorer.score(question, pages(question, False)) for question in (elevator, bread)]
+    assert [row.score for row in from_pages] == [1, 1]
+    assert [fact.citation for fact in from_pages[0].facts] == [1, 1]
+
+    def answer(*records: DesignRecord) -> Answer:
+        return Answer(hits=[record_hit(record) for record in records])
+
+    good = scorer.score(elevator, answer(elevator_record("5:1")))
+    assert good.score == 1
+    # The spec cites page 2 alone. The prose cites the record's two pages, so half credit.
+    assert [fact.citation for fact in good.facts] == [1, 0.5]
+    assert not scorer.score(elevator, answer(elevator_record("15:1"))).facts[0].found
+    other_binder = scorer.score(elevator, answer(elevator_record("5:1", "2099-2024")))
+    assert not any(fact.found for fact in other_binder.facts)
+    assert Scorer(settings, budget=10).score(elevator, answer(elevator_record("5:1"))).score == 0
+    stale = elevator_record("5:1").model_copy(update={"season": 2024})
+    assert scorer.score(elevator, answer(stale)).wrong_context == 1
+    no_abstention = scorer.score(bread, answer(elevator_record("5:1")))
+    assert no_abstention.score == 0
+
+    bad = [scorer.score(elevator, answer(elevator_record("15:1", "2099-2024"))), no_abstention]
+    assert decide(pages=bad, records=from_pages)["verdict"] == "records"
+    assert decide(pages=from_pages, records=bad)["verdict"] == "pages"
 
 
 def test_reingesting_a_changed_binder_retires_old_ids(env) -> None:
