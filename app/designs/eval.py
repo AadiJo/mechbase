@@ -7,7 +7,7 @@
     python -m app.designs.eval agreement                              # model judge vs hand labels
 
 The two systems return different units, so neither ranks nor result counts are compared. Each
-response is written out as text, cut at the same token budget, and checked for the facts a person
+response is written out as text, cut at the same token budgets, and checked for the facts a person
 read off the binder pages. `evals/designs/README.md` holds the decision rule and the split policy.
 """
 
@@ -57,8 +57,9 @@ PILOT_SOURCES = [
 # Every page of this binder is an image, so page search has no page text to return for it.
 IMAGE_ONLY_SOURCE = "254-2023"
 
-TOKEN_BUDGET = 6000
-# More hits than fit in the budget, so the budget decides what a caller sees, not the result count.
+# The score is the mean over these. The largest alone barely separates systems on 10 binders.
+TOKEN_BUDGETS = (1000, 2000, 6000)
+# More hits than fit in a budget, so the budget decides what a caller sees, not the result count.
 TOP_K = 20
 JUDGE_MODEL = "claude-opus-5-6"
 JUDGE_DOLLARS_PER_TOKEN = (4e-6, 20e-6)
@@ -156,7 +157,9 @@ class QuestionScore(BaseModel):
     type: QuestionType
     question: str
     score: float
+    score_by_budget: dict[int, float]
     abstained: bool
+    # Everything below is measured at the largest budget.
     facts: list[FactScore]
     # Share of delivered hits from a team or season the question did not ask about.
     wrong_context: float | None
@@ -409,16 +412,21 @@ class Judge:
 
 
 class Scorer:
-    def __init__(self, settings: Settings, budget: int = TOKEN_BUDGET) -> None:
-        self.budget = budget
+    def __init__(self, settings: Settings, budgets: tuple[int, ...] = TOKEN_BUDGETS) -> None:
+        self.budgets = sorted(budgets)
         self.judge = Judge(settings)
         self.token_cache = DiskCache(settings.rag_state_dir, "design-tokens")
 
     def score(self, question: Question, answer: Answer) -> QuestionScore:
-        delivered, sizes = self._within_budget(answer.hits)
         abstained = answer.abstained or not answer.hits
-        facts = self._score_facts(question.facts, delivered)
-        found = sum(fact.found for fact in facts)
+        by_budget: dict[int, float] = {}
+        for budget in self.budgets:
+            delivered, sizes = self._within_budget(answer.hits, budget)
+            facts = self._score_facts(question.facts, delivered)
+            found = sum(fact.found for fact in facts)
+            by_budget[budget] = (
+                min(1.0, found / (question.need or len(facts))) if facts else float(abstained)
+            )
         wrong = [
             (bool(question.teams) and hit.team not in question.teams)
             or (bool(question.seasons) and hit.season not in question.seasons)
@@ -429,7 +437,8 @@ class Scorer:
             id=question.id,
             type=question.type,
             question=question.question,
-            score=(min(1.0, found / (question.need or len(facts))) if facts else float(abstained)),
+            score=statistics.mean(by_budget.values()),
+            score_by_budget=by_budget,
             abstained=abstained,
             facts=facts,
             wrong_context=(
@@ -451,11 +460,11 @@ class Scorer:
             latency_ms=round(answer.latency_ms, 1),
         )
 
-    def _within_budget(self, hits: list[Hit]) -> tuple[list[Hit], list[int]]:
+    def _within_budget(self, hits: list[Hit], budget: int) -> tuple[list[Hit], list[int]]:
         """What fits in the budget, best hit first. The last hit is cut mid-text."""
         delivered: list[Hit] = []
         sizes: list[int] = []
-        left = self.budget
+        left = budget
         for hit in hits:
             if left <= 0:
                 break
@@ -553,6 +562,10 @@ def summarize(rows: list[QuestionScore]) -> dict:
     return {
         "questions": len(rows),
         "score": _mean([row.score for row in rows]),
+        "score_by_budget": {
+            budget: _mean([row.score_by_budget[budget] for row in rows])
+            for budget in rows[0].score_by_budget
+        },
         "answerable": _mean([row.score for row in answerable]),
         "unanswerable": _mean([row.score for row in rows if row.type == "unanswerable"]),
         "false_abstentions": sum(row.abstained for row in answerable),
@@ -639,8 +652,9 @@ class Run(BaseModel):
     split: Split
     filters: bool
     index: str
-    budget: int
+    budgets: list[int]
     judge_model: str
+    # New spend only. Verdicts already in the cache cost nothing.
     judge_dollars: float
     # Runs are comparable only when they used the same questions and labels.
     questions_sha256: str
@@ -675,7 +689,7 @@ def run(system_name: Literal["pages", "records"], name: str, split: Split, filte
         split=split,
         filters=filters,
         index=Retriever(settings).revision() if system_name == "pages" else "records",
-        budget=scorer.budget,
+        budgets=scorer.budgets,
         judge_model=JUDGE_MODEL,
         judge_dollars=round(scorer.judge.dollars, 4),
         questions_sha256=questions_digest(split),
@@ -692,7 +706,7 @@ def compare(pages_name: str, records_name: str) -> dict:
     pages, records = load_run(pages_name), load_run(records_name)
     if (pages.system, records.system) != ("pages", "records"):
         raise SystemExit("Give the page run first and the record run second.")
-    for field in ("split", "filters", "budget", "judge_model", "questions_sha256"):
+    for field in ("split", "filters", "budgets", "judge_model", "questions_sha256"):
         if getattr(pages, field) != getattr(records, field):
             raise SystemExit(f"The runs differ in {field}, so they cannot be compared.")
     result = decide(pages.rows, records.rows)

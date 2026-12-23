@@ -338,7 +338,9 @@ def test_design_eval_scores_both_systems_and_can_decide_either_way(env) -> None:
     assert not scorer.score(elevator, answer(elevator_record("15:1"))).facts[0].found
     other_binder = scorer.score(elevator, answer(elevator_record("5:1", "2099-2024")))
     assert not any(fact.found for fact in other_binder.facts)
-    assert Scorer(settings, budget=10).score(elevator, answer(elevator_record("5:1"))).score == 0
+    assert (
+        Scorer(settings, budgets=(10,)).score(elevator, answer(elevator_record("5:1"))).score == 0
+    )
     stale = elevator_record("5:1").model_copy(update={"season": 2024})
     assert scorer.score(elevator, answer(stale)).wrong_context == 1
     no_abstention = scorer.score(bread, answer(elevator_record("5:1")))

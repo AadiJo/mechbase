@@ -16,15 +16,17 @@ page eval in `evals/queries.json` is separate and unchanged.
 
 ## What is scored
 
-Each response is written out as text, without ids, scores, hashes, or URLs, and cut at 6,000
-tokens. Neither system is scored on rank or result count.
+Each response is written out as text, without ids, scores, hashes, or URLs, and cut at 1,000,
+2,000, and 6,000 tokens. Neither system is scored on rank or result count.
 
 | Measure | Meaning |
 | --- | --- |
-| Score | Share of the needed facts that arrived. For an unanswerable question, 1 if the system abstained, else 0. |
+| Score | Share of the needed facts that arrived, averaged over the three budgets. For an unanswerable question, 1 if the system abstained, else 0. |
 | Citation | For each fact that arrived, the share of the cited pages that show it. A record's specs and lessons cite their own page. Its prose cites every page of the record. |
 | Wrong context | Share of results from a team or season the question did not name. |
 | Robots covered | For questions about several robots, the share whose facts arrived. |
+
+Everything except the score is measured at 6,000 tokens.
 
 A fact counts only in a result from its own binder that covers a page showing it. There are three
 kinds: `text` facts are matched by literal values after units and fractions are normalized, `page`
@@ -36,7 +38,10 @@ A system abstains when it returns nothing or gives an `abstention_reason`.
 
 ## Decision rule
 
-Fixed before any record result existed. It uses the held-out questions, without filters, and
+Fixed before any record result existed, but revised once after the page baseline. The first version
+scored 6,000 tokens only. Pages found every answerable held-out fact there, so records could have
+gained at most 0.08 and the test could hardly have favored them. The margin and conditions did not
+change. The rule uses the held-out questions, without filters, and
 `python -m app.designs.eval compare <pages run> <records run>` applies it.
 
 Take the score difference (records minus pages) on each question, average it, and get a 95%

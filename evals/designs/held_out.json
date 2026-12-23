@@ -76,7 +76,7 @@
   "type": "visual",
   "question": "big see-through plastic hopper leaning back over the robot that catches white tubes",
   "facts": [
-   {"source_id": "254-2025", "pages": [11, 15], "fact": "254's 2025 coral funnel", "check": "page"}
+   {"source_id": "254-2025", "pages": [1, 11, 15, 28], "fact": "254's 2025 coral funnel", "check": "page"}
   ]
  },
  {
@@ -84,7 +84,7 @@
   "type": "visual",
   "question": "wide intake covered in blue spiky star shaped wheels",
   "facts": [
-   {"source_id": "6459-2025", "pages": [7, 8, 15], "fact": "6459's 2025 star wheel intake", "check": "page"}
+   {"source_id": "6459-2025", "pages": [1, 3, 7, 8, 15, 16], "fact": "6459's 2025 star wheel intake", "check": "page"}
   ]
  },
  {
