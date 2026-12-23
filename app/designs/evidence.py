@@ -157,11 +157,16 @@ class PageEvidence:
 
     @cached_property
     def numbers(self) -> set[str]:
-        """Every number printed on the page, for checking numbers in prose."""
-        found = numbers(self.text)
-        for block in self._ocr_blocks:
-            found += [token for token in block if NUMBER.match(token)]
-        return set(found)
+        """Every number the page states, for checking prose, which rephrases more than a quote may:
+        "10:125T" supports "a 125T gear", and "two motors" supports "2 motors"."""
+        found: set[str] = set()
+        for tokens in [self._text_tokens, *self._ocr_blocks]:
+            for token in tokens:
+                if NUMBER.match(token):
+                    found |= {token, *token.split(":")}
+                elif token in NUMBER_WORDS:
+                    found.add(NUMBER_WORDS[token])
+        return found
 
     def verify(self, quote: str) -> Verification | None:
         wanted = tokenize(quote)

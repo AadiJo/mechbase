@@ -101,12 +101,14 @@ def _write_collection(settings: Settings, client: QdrantClient, records: list[De
         client.create_payload_index(collection, field, schema, wait=True)
     points = []
     for record, document, text_vector in zip(records, documents, text_vectors, strict=True):
-        vector: dict = {
+        vector = {
             TEXT_VECTOR: text_vector,
             SPARSE_VECTOR: document_vector(document, average_length),
+            # Embedded Qdrant fails to search a multivector that some points lack, so a record
+            # without figures gets a zero vector, which matches nothing.
+            FIGURE_VECTOR: [figure_vectors[figure.path] for figure in record.figures]
+            or [[0.0] * settings.embedding_dim],
         }
-        if record.figures:
-            vector[FIGURE_VECTOR] = [figure_vectors[figure.path] for figure in record.figures]
         points.append(
             models.PointStruct(
                 id=point_id(record.id), vector=vector, payload=record.model_dump(mode="json")

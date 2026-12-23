@@ -338,7 +338,11 @@ class DesignExtractor:
                 )
             )
             chosen = _record_pages(pages, planned)
-            check = _Check(record_id, {page.page: evidence[page.page] for page in chosen})
+            check = _Check(
+                record_id,
+                {page.page: evidence[page.page] for page in chosen},
+                known={str(first.team), str(first.year)},
+            )
             figures = {figure.id: figure for figure in self._figures(pages, chosen)}
             records.append(_build(first, planned, output, figures, check))
             dropped += check.dropped
@@ -426,10 +430,11 @@ class DesignExtractor:
 class _Check:
     """Applies the evidence rules to one record and remembers everything it drops."""
 
-    def __init__(self, record_id: str, evidence: dict[int, PageEvidence]) -> None:
+    def __init__(self, record_id: str, evidence: dict[int, PageEvidence], known: set[str]) -> None:
+        """`known` holds numbers that need no page, because they come from the filename."""
         self.record_id = record_id
         self.evidence = evidence
-        self.numbers = set().union(*(page.numbers for page in evidence.values()))
+        self.numbers = known.union(*(page.numbers for page in evidence.values()))
         self.dropped: list[Dropped] = []
         self.quotes = 0
 
@@ -440,7 +445,9 @@ class _Check:
         if not value_in_quote(item.value, item.unit, item.quote):
             self._drop("spec", item.name, "quote does not state the value", item.page, item.quote)
             return None
-        return Spec(name=item.name, value=item.value, unit=item.unit or None, evidence=evidence)
+        # "+10° to +50°" already carries its unit.
+        unit = None if not item.unit or item.value.endswith(item.unit) else item.unit
+        return Spec(name=item.name, value=item.value, unit=unit, evidence=evidence)
 
     def lesson(self, item: QuotedLesson) -> Lesson | None:
         evidence = self._quote("lesson", item.text, item.page, item.quote)
