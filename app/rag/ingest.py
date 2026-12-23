@@ -23,6 +23,7 @@ from pathlib import Path
 
 from qdrant_client import QdrantClient, models
 
+from app.catalog.store import load_catalog
 from app.rag.config import Settings, get_settings
 from app.rag.describe import Describer, PageToDescribe
 from app.rag.extract import extract_source
@@ -48,7 +49,7 @@ def build_pages(settings: Settings, describer: Describer) -> list[Page]:
     """Extract and describe every page of every binder in DATA_DIR."""
     indexed_at = datetime.now(UTC).isoformat()
     pages: list[Page] = []
-    for source in iter_pdfs(settings.data_dir):
+    for source in iter_pdfs(settings.data_dir, load_catalog(settings.catalog_path)):
         print(f"extracting {source.path.name}", file=sys.stderr)
         game = GAME_NAMES.get(source.year) if source.year else None
         for extracted in extract_source(source, settings.artifact_dir, settings.render_dpi):
