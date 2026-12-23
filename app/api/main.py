@@ -50,7 +50,7 @@ def create_app(
         async with mcp_server.session_manager.run():
             yield
 
-    app = FastAPI(title="FRC Mechanism RAG", version="0.2.0", lifespan=lifespan)
+    app = FastAPI(title="FRC Mechanism RAG", version="2.0.0", lifespan=lifespan)
     app.state.retriever = retrieval
     app.mount(
         settings.artifact_url_base,

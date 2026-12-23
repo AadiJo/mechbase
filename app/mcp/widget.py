@@ -153,6 +153,7 @@ SELECTED_RESULTS_WIDGET_HTML = r"""
     function metadata(item) {
       const parts = [];
       if (item.team) parts.push(`Team ${item.team}`);
+      if (item.credit?.team_name) parts.push(item.credit.team_name);
       if (item.year) parts.push(String(item.year));
       if (item.asset_kind === "figure") {
         parts.push(`figure ${item.asset_id}`);

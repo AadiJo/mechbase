@@ -3,27 +3,38 @@
 Search runs three retrievers in one Qdrant call (dense text, BM25, page image), fuses them with
 reciprocal rank fusion, then reranks the fused pages with a cross-encoder. Rerank scores are
 comparable across queries, so one threshold decides when to abstain.
+
+Teams and seasons that the question clearly names become filters, and a search for a robot that is
+not indexed declines before it costs anything. See `app.rag.query` and `app.rag.grounding`.
 """
 
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
+from datetime import UTC, datetime
+from functools import cached_property
 from typing import Literal
 
 from qdrant_client import QdrantClient, models
 
+from app.catalog.store import load_catalog
+from app.rag import grounding
 from app.rag.config import Settings
+from app.rag.grounding import IndexedBinder
 from app.rag.models import (
+    AppliedFilters,
+    FilterName,
     Page,
     PageView,
     ScoreBand,
-    SearchCoverage,
     SearchRequest,
     SearchResponse,
     SearchResult,
     SimilarPagesResponse,
+    SourceCredit,
     SourceSummary,
 )
 from app.rag.qdrant import IMAGE_VECTOR, SPARSE_VECTOR, TEXT_VECTOR, connect, point_id
+from app.rag.query import read_filters
 from app.rag.sparse import query_vector
 from app.rag.voyage import Voyage
 
@@ -41,6 +52,12 @@ class ScoredPage:
     debug: dict = field(default_factory=dict)
 
 
+@dataclass
+class QueryVectors:
+    text: list[float]
+    image: list[float]
+
+
 class Retriever:
     def __init__(
         self,
@@ -53,6 +70,8 @@ class Retriever:
         self._voyage = voyage
         self.alias = settings.collection_alias
         self.pool = ThreadPoolExecutor(4)
+        self.catalog = load_catalog(settings.catalog_path)
+        self._binders: tuple[str, list[IndexedBinder]] | None = None
 
     @property
     def voyage(self) -> Voyage:
@@ -71,24 +90,57 @@ class Retriever:
             "missing",
         )
 
+    def binders(self) -> list[IndexedBinder]:
+        """Every indexed binder. Read once per index build, since a build never changes."""
+        collection = self.revision()
+        cached = self._binders
+        if cached and cached[0] == collection:
+            return cached[1]
+        pages: dict[str, list[dict]] = {}
+        fields = ["source_id", "team", "year", "description.mechanism_types"]
+        for payload in self._scroll(None, collection=collection, fields=fields):
+            pages.setdefault(payload["source_id"], []).append(payload)
+        binders = [
+            IndexedBinder(
+                source_id=source_id,
+                team=payloads[0].get("team"),
+                year=payloads[0].get("year"),
+                mechanism_types=frozenset(
+                    mechanism
+                    for payload in payloads
+                    for mechanism in (payload.get("description") or {}).get("mechanism_types", [])
+                ),
+            )
+            for source_id, payloads in pages.items()
+        ]
+        self._binders = (collection, binders)
+        return binders
+
     def rank(self, request: SearchRequest) -> list[ScoredPage]:
-        """Hybrid retrieval plus rerank, best first, with no abstention threshold applied."""
+        """Hybrid retrieval plus rerank, best first, with no abstention threshold applied.
+
+        Uses only the filters in the request. `search` is what reads them from the question.
+        """
         query = request.query.strip()
-        if not query:
-            return []
-        dense = self.pool.submit(self.voyage.embed_texts, [query], "query")
+        return self._rank(request, self._embed_query(query)) if query else []
+
+    def _embed_query(self, query: str) -> QueryVectors:
         image = self.pool.submit(self.voyage.embed_image_query, query)
+        return QueryVectors(self.voyage.embed_texts([query], "query")[0], image.result())
+
+    def _rank(self, request: SearchRequest, vectors: QueryVectors) -> list[ScoredPage]:
+        query = request.query.strip()
         sparse = query_vector(query)
         query_filter = _filter(request)
         prefetch = [
             models.Prefetch(
-                query=dense.result()[0],
+                query=vectors.text,
                 using=TEXT_VECTOR,
                 filter=query_filter,
                 limit=PREFETCH_LIMIT,
             ),
             models.Prefetch(
-                query=image.result(), using=IMAGE_VECTOR, filter=query_filter, limit=PREFETCH_LIMIT
+                query=vectors.image, using=IMAGE_VECTOR, filter=query_filter, limit=PREFETCH_LIMIT
             ),
         ]
         if sparse.indices:
@@ -116,33 +168,66 @@ class Retriever:
         return ranked[: request.top_k]
 
     def search(self, request: SearchRequest) -> SearchResponse:
-        ranked = self.rank(request.model_copy(update={"top_k": self.settings.rerank_candidates}))
+        binders = self.binders()
+        filters = _applied_filters(request, binders)
+        matching = [binder for binder in binders if grounding.matches(binder, filters)]
+        covered = grounding.coverage(filters, matching)
+        response = SearchResponse(
+            query=request.query,
+            results=[],
+            applied_filters=filters,
+            coverage=covered,
+            evidence_limits=grounding.evidence_limits(covered, matching),
+        )
+        if not request.query.strip():
+            response.abstention_reason = "The query was empty."
+            return response
+        if not matching:
+            response.abstention_reason = grounding.not_indexed(
+                filters, binders
+            ) + grounding.question_hint(filters)
+            return response
+
+        vectors = self._embed_query(request.query.strip())
+        resolved = request.model_copy(
+            update={
+                "team_numbers": filters.team_numbers,
+                "years": filters.years,
+                "top_k": self.settings.rerank_candidates,
+            }
+        )
+        ranked = self._rank(resolved, vectors)
         relevant = [item for item in ranked if item.score >= self.settings.search_min_score]
         if request.sort == "newest":
             relevant.sort(key=lambda item: (item.page.year or 0, item.score), reverse=True)
         elif request.sort == "oldest":
             relevant.sort(key=lambda item: (item.page.year or 9999, -item.score))
-        results = [
+        returned = relevant[: request.top_k]
+        response.results = [
             self.result(item.page, item.score, debug=item.debug if request.debug else {})
-            for item in relevant[: request.top_k]
+            for item in returned
         ]
-        abstention_reason = None
-        if not results:
-            abstention_reason = (
-                "No indexed page was relevant enough to this query and filter set."
-                if ranked
-                else "No indexed pages matched this filter set."
-            )
-        return SearchResponse(
-            query=request.query,
-            results=results,
-            coverage=SearchCoverage(
-                candidate_pages=len(ranked),
-                weak_pages_dropped=len(ranked) - len(relevant),
-                returned_pages=len(results),
-            ),
-            abstention_reason=abstention_reason,
+        response.season_results = grounding.season_results(
+            (item.page.team, item.page.year) for item in returned
         )
+        covered.candidate_pages = len(ranked)
+        covered.weak_pages_dropped = len(ranked) - len(relevant)
+        covered.returned_pages = len(returned)
+        if grounding.asks_about_results(vectors.text, *self._question_examples):
+            response.unanswered = grounding.results_not_in_binders(response.season_results)
+        if not returned:
+            response.abstention_reason = (
+                "No indexed page was relevant enough to this query and filter set."
+                + grounding.question_hint(filters)
+            )
+        return response
+
+    @cached_property
+    def _question_examples(self) -> tuple[list[list[float]], list[list[float]]]:
+        """Embedded once per process, on the first search."""
+        results = grounding.RESULT_QUESTIONS
+        vectors = self.voyage.embed_texts([*results, *grounding.DESIGN_QUESTIONS], "query")
+        return vectors[: len(results)], vectors[len(results) :]
 
     def similar(
         self,
@@ -157,14 +242,13 @@ class Retriever:
         seed = self.page(page_id)
         if seed is None:
             return None
-        query_filter = _filter(
-            SearchRequest(
-                query="",
-                team_numbers=team_numbers or [],
-                years=years or [],
-                source_ids=source_ids or [],
-            )
+        request = SearchRequest(
+            query="",
+            team_numbers=team_numbers or [],
+            years=years or [],
+            source_ids=source_ids or [],
         )
+        query_filter = _filter(request)
         lists: dict[str, list[models.ScoredPoint]] = {}
         for vector in (TEXT_VECTOR, IMAGE_VECTOR):
             lists[vector] = self.client.query_points(
@@ -188,12 +272,25 @@ class Retriever:
             self.result(page, score, similarity_reason=_similarity_reason(vectors))
             for score, page, vectors in ranked
         ]
+        binders = self.binders()
+        filters = _applied_filters(request, binders)
+        matching = [binder for binder in binders if grounding.matches(binder, filters)]
+        covered = grounding.coverage(filters, matching)
+        covered.candidate_pages = len(fused)
+        covered.returned_pages = len(results)
         return SimilarPagesResponse(
             seed=self.view(seed),
             results=results,
-            coverage=SearchCoverage(candidate_pages=len(fused), returned_pages=len(results)),
+            applied_filters=filters,
+            coverage=covered,
+            evidence_limits=grounding.evidence_limits(covered, matching),
+            season_results=grounding.season_results((item.team, item.year) for item in results),
             abstention_reason=None if results else "No similar pages matched this filter set.",
         )
+
+    def credit(self, source_id: str, source_version: str) -> SourceCredit:
+        """Looked up when read, so a catalog correction needs no new index."""
+        return grounding.source_credit(self.catalog.get(source_id), source_version)
 
     def page(self, page_id: str) -> Page | None:
         return self.pages([page_id]).get(page_id)
@@ -271,6 +368,7 @@ class Retriever:
                     figure_count=sum(len(page.figures) for page in pages),
                     sample_image_urls=[self.settings.artifact_url(path) for path in samples],
                     indexed_at=first.indexed_at,
+                    credit=self.credit(first.source_id, first.source_version),
                 )
             )
         return sorted(summaries, key=lambda source: (-(source.year or 0), source.source_id))
@@ -298,6 +396,7 @@ class Retriever:
             figure_urls=[self.settings.artifact_url(figure.path) for figure in page.figures],
             page_context_url=context_url,
             page_text_url=f"{context_url}/text",
+            credit=self.credit(page.source_id, page.source_version),
         )
 
     def result(
@@ -327,21 +426,50 @@ class Retriever:
             return "good"
         return "relevant"
 
-    def _scroll(self, scroll_filter: models.Filter | None) -> list[dict]:
+    def _scroll(
+        self,
+        scroll_filter: models.Filter | None,
+        *,
+        collection: str | None = None,
+        fields: list[str] | None = None,
+    ) -> list[dict]:
         payloads: list[dict] = []
         offset = None
         while True:
             records, offset = self.client.scroll(
-                self.alias,
+                collection or self.alias,
                 scroll_filter=scroll_filter,
                 limit=SCROLL_PAGE,
                 offset=offset,
-                with_payload=True,
+                with_payload=fields or True,
                 with_vectors=False,
             )
             payloads.extend(record.payload for record in records if record.payload)
             if offset is None:
                 return payloads
+
+
+def _applied_filters(request: SearchRequest, binders: list[IndexedBinder]) -> AppliedFilters:
+    """The request's filters, with empty teams and seasons filled in from the question."""
+    filters = AppliedFilters(
+        team_numbers=list(dict.fromkeys(request.team_numbers)),
+        years=list(dict.fromkeys(request.years)),
+        source_ids=list(dict.fromkeys(request.source_ids)),
+        mechanism_types=list(dict.fromkeys(request.mechanism_types)),
+        sort=request.sort,
+    )
+    names: tuple[FilterName, ...] = ("team_numbers", "years", "source_ids", "mechanism_types")
+    filters.origins = {name: "caller" for name in names if getattr(filters, name)}
+    if request.filters_from_question:
+        teams = {binder.team for binder in binders if binder.team}
+        named = read_filters(request.query, teams, datetime.now(UTC).year + 1)
+        if named.teams and not filters.team_numbers:
+            filters.team_numbers = named.teams
+            filters.origins["team_numbers"] = "question"
+        if named.seasons and not filters.years:
+            filters.years = named.seasons
+            filters.origins["years"] = "question"
+    return filters
 
 
 def _filter(request: SearchRequest) -> models.Filter | None:

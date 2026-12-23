@@ -1,7 +1,10 @@
 from pathlib import Path
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, Field, StringConstraints
+from pydantic import BaseModel, Field, HttpUrl, StringConstraints
+
+from app.catalog.models import CadLink
+from app.results.models import SeasonResult
 
 SearchSort = Literal["relevance", "newest", "oldest"]
 ScoreBand = Literal["relevant", "good", "strong"]
@@ -137,6 +140,12 @@ class Page(BaseModel):
 
 
 class SearchRequest(BaseModel):
+    """`team_numbers` and `years` left empty are read from the query when it clearly names them.
+
+    Values given here replace the ones the query names. `filters_from_question=False` turns the
+    reading off, so a caller can undo a wrong guess.
+    """
+
     query: str = Field(max_length=8000)
     top_k: int = Field(default=10, ge=1, le=100)
     team_numbers: Annotated[list[TeamFilter], Field(max_length=50)] = Field(default_factory=list)
@@ -146,13 +155,75 @@ class SearchRequest(BaseModel):
         default_factory=list
     )
     sort: SearchSort = "relevance"
+    filters_from_question: bool = True
     debug: bool = False
 
 
+FilterName = Literal["team_numbers", "years", "source_ids", "mechanism_types"]
+
+
+class AppliedFilters(BaseModel):
+    team_numbers: list[str] = Field(default_factory=list)
+    years: list[int] = Field(default_factory=list)
+    source_ids: list[str] = Field(default_factory=list)
+    mechanism_types: list[MechanismType] = Field(default_factory=list)
+    sort: SearchSort = "relevance"
+    origins: dict[FilterName, Literal["caller", "question"]] = Field(
+        default_factory=dict,
+        description=(
+            "Where each filter in use came from. `question` means it was read from the query text "
+            "and may be wrong: pass the right value, or filters_from_question=false."
+        ),
+    )
+
+
 class SearchCoverage(BaseModel):
+    """What was searched, then what the index holds for the filters that were applied."""
+
     candidate_pages: int = 0
     weak_pages_dropped: int = 0
     returned_pages: int = 0
+    binders: int = 0
+    robots: int = 0
+    robots_with_results: int = 0
+    teams: list[str] = Field(default_factory=list)
+    years: list[int] = Field(default_factory=list)
+    missing_teams: list[str] = Field(
+        default_factory=list, description="Requested teams with no binder under these filters."
+    )
+    missing_years: list[int] = Field(
+        default_factory=list, description="Requested seasons with no binder under these filters."
+    )
+
+
+class SourceCredit(BaseModel):
+    """Who published the binder and where. Copied from the binder catalog, never from a page."""
+
+    team_name: str | None = None
+    binder_title: str | None = None
+    release_url: HttpUrl | None = Field(
+        default=None, description="Page where the team released the binder. Link this as credit."
+    )
+    pdf_url: HttpUrl | None = Field(default=None, description="The team's original PDF.")
+    cad: list[CadLink] = Field(
+        default_factory=list, description="CAD the team shared for this robot. Links only."
+    )
+    note: str | None = Field(default=None, description="Set when the original source is unknown.")
+
+
+class SeasonResultGap(BaseModel):
+    season: int
+    teams_without_results: list[str]
+    note: str
+
+
+class SeasonResults(BaseModel):
+    """How the robots in a response did. Whole robot and drive team, never one mechanism."""
+
+    robots: list[SeasonResult] = Field(default_factory=list)
+    notes: list[SeasonResultGap] = Field(
+        default_factory=list, description="Why a robot has no result, or what a season's lack."
+    )
 
 
 class PageView(BaseModel):
@@ -177,6 +248,7 @@ class PageView(BaseModel):
     figure_urls: list[str] = Field(default_factory=list)
     page_context_url: str
     page_text_url: str
+    credit: SourceCredit
 
 
 class SearchResult(PageView):
@@ -189,18 +261,27 @@ class SearchResult(PageView):
     debug: dict = Field(default_factory=dict)
 
 
-class SearchResponse(BaseModel):
+class Grounding(BaseModel):
+    """What a list of pages can and cannot support. Declared first so readers meet it first."""
+
+    unanswered: str | None = Field(
+        default=None, description="The part of the question that binders cannot answer, if any."
+    )
+    abstention_reason: str | None = None
+    evidence_limits: list[str] = Field(default_factory=list)
+    applied_filters: AppliedFilters = Field(default_factory=AppliedFilters)
+    coverage: SearchCoverage = Field(default_factory=SearchCoverage)
+    season_results: SeasonResults = Field(default_factory=SeasonResults)
+
+
+class SearchResponse(Grounding):
     query: str
     results: list[SearchResult]
-    coverage: SearchCoverage = Field(default_factory=SearchCoverage)
-    abstention_reason: str | None = None
 
 
-class SimilarPagesResponse(BaseModel):
+class SimilarPagesResponse(Grounding):
     seed: PageView
     results: list[SearchResult]
-    coverage: SearchCoverage = Field(default_factory=SearchCoverage)
-    abstention_reason: str | None = None
 
 
 class PageTextResponse(BaseModel):
@@ -221,6 +302,7 @@ class SourceSummary(BaseModel):
     figure_count: int
     sample_image_urls: list[str] = Field(default_factory=list)
     indexed_at: str
+    credit: SourceCredit
 
 
 class SourceListResponse(BaseModel):
