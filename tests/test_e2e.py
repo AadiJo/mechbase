@@ -5,6 +5,10 @@ skipped without them. Model outputs are cached in .pytest_cache/mechbase-rag-sta
 are nearly free.
 
 Failure modes covered:
+- catalog: a missing binder is not downloaded, a download with the wrong sha256 is kept, a file
+  already in the data dir is overwritten, a run with a bad binder reports success, a binder
+  with no public PDF fails every run, a cataloged binder loses its credit URL, an uncataloged binder is not ingested, an edited PDF keeps the
+  credit of the binder it replaced
 - ingestion: wrong page count, figures not extracted, alias not created
 - search: the matching page is not ranked first, an off-domain query is not abstained,
   team / mechanism filters leak other pages, image URLs do not serve, the unauthenticated
@@ -16,7 +20,12 @@ Failure modes covered:
 """
 
 import io
+import json
 import os
+import threading
+from functools import partial
+from hashlib import sha256
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import anyio
@@ -33,6 +42,7 @@ from qdrant_client import QdrantClient
 from app.api import auth
 from app.api.auth import ApiKeyContext
 from app.api.main import create_app
+from app.catalog import fetch
 from app.rag.config import Settings
 from app.rag.ingest import build_index
 from app.rag.retrieval import Retriever
@@ -44,6 +54,7 @@ pytestmark = pytest.mark.skipif(
 )
 STATE_DIR = Path(__file__).resolve().parents[1] / ".pytest_cache" / "mechbase-rag-state"
 HEADERS = {"Authorization": "Bearer sk_test"}
+CREDIT_URL = "https://www.chiefdelphi.com/t/team-9999-technical-binder/999999"
 
 BINDERS = {
     "9999-2025.pdf": [
@@ -112,6 +123,24 @@ def write_binder(path: Path, pages: list[tuple[str, str, str | None]]) -> None:
         pdf.save(path, garbage=4, deflate=True, no_new_id=True)
 
 
+def write_catalog(path: Path, digests: dict[str, str], base_url: str | None) -> None:
+    """Catalog a 2025 binder for each team in `digests`, with the sha256 it should have."""
+
+    def entry(team: str, digest: str) -> dict:
+        return {
+            "source_id": f"{team}-2025",
+            "team": team,
+            "team_name": f"Team {team}",
+            "season": 2025,
+            "title": "2025 Technical Binder",
+            "published_at": CREDIT_URL,
+            "pdf_url": f"{base_url}/{team}-2025.pdf" if base_url else None,
+            "sha256": digest,
+        }
+
+    path.write_text(json.dumps([entry(team, digest) for team, digest in digests.items()]))
+
+
 class FakeTokenVerifier:
     async def verify_token(self, token: str) -> AccessToken | None:
         if token != "oauth_test":
@@ -124,10 +153,27 @@ def env(tmp_path_factory: pytest.TempPathFactory):
     root = tmp_path_factory.mktemp("e2e")
     data_dir = root / "data"
     data_dir.mkdir()
-    for name, pages in BINDERS.items():
-        write_binder(data_dir / name, pages)
+    # 9999 reaches the data dir only through the catalog download. 2099 is a local, uncataloged PDF.
+    published = root / "published"
+    published.mkdir()
+    write_binder(published / "9999-2025.pdf", BINDERS["9999-2025.pdf"])
+    write_binder(published / "8888-2025.pdf", BINDERS["2099-2024.pdf"])
+    write_binder(data_dir / "2099-2024.pdf", BINDERS["2099-2024.pdf"])
+    server = ThreadingHTTPServer(
+        ("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=str(published))
+    )
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    catalog_path = root / "binders.json"
+    digest = sha256((published / "9999-2025.pdf").read_bytes()).hexdigest()
+    base_url = f"http://127.0.0.1:{server.server_port}"
+    write_catalog(catalog_path, {"8888": "0" * 64, "9999": digest}, base_url)
+    fetch_args = ["--data-dir", str(data_dir), "--catalog", str(catalog_path)]
+    fetch_exit = fetch.main(fetch_args)
+    server.shutdown()
+    server.server_close()
     settings = Settings(
         DATA_DIR=data_dir,
+        CATALOG_PATH=catalog_path,
         ARTIFACT_DIR=root / "artifacts",
         RAG_STATE_DIR=STATE_DIR,
         QDRANT_URL=str(root / "qdrant"),
@@ -154,6 +200,8 @@ def env(tmp_path_factory: pytest.TempPathFactory):
         "app": app,
         "http": TestClient(app),
         "first_collection": first_collection,
+        "fetch_args": fetch_args,
+        "fetch_exit": fetch_exit,
     }
     monkeypatch.undo()
     client.close()
@@ -163,6 +211,30 @@ def search(env, query: str, **filters) -> dict:
     response = env["http"].post("/search", headers=HEADERS, json={"query": query, **filters})
     assert response.status_code == 200, response.text
     return response.json()
+
+
+def test_catalog_download_keeps_only_verified_binders(env) -> None:
+    data_dir: Path = env["settings"].data_dir
+    assert env["fetch_exit"] == 1  # 8888 did not match its sha256
+    assert sorted(path.name for path in data_dir.iterdir()) == ["2099-2024.pdf", "9999-2025.pdf"]
+
+
+def test_binder_without_a_public_pdf_does_not_fail_the_download(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    catalog_path = tmp_path / "binders.json"
+    write_catalog(catalog_path, {"7777": "0" * 64}, base_url=None)
+    assert fetch.main(["--data-dir", str(tmp_path / "data"), "--catalog", str(catalog_path)]) == 0
+    assert "7777-2025: no public PDF URL" in capsys.readouterr().err
+
+
+def test_cataloged_binder_returns_its_credit_url(env) -> None:
+    response = env["http"].get("/sources", headers=HEADERS)
+    urls = {source["source_id"]: source["source_url"] for source in response.json()["sources"]}
+    assert urls == {"9999-2025": CREDIT_URL, "2099-2024": None}
+    assert search(env, "cascade elevator with Kraken motors")["results"][0]["source_url"] == (
+        CREDIT_URL
+    )
 
 
 def test_ingestion_indexes_every_page_with_figures(env) -> None:
@@ -257,7 +329,9 @@ def test_mcp_search_inspect_render_fetch_and_browse(env) -> None:
     anyio.run(run)
 
 
-def test_reingesting_a_changed_binder_retires_old_ids(env) -> None:
+def test_reingesting_a_changed_binder_retires_old_ids(
+    env, capsys: pytest.CaptureFixture[str]
+) -> None:
     settings: Settings = env["settings"]
     old = search(env, "cascade elevator with Kraken motors")["results"][0]
     pages = list(BINDERS["9999-2025.pdf"])
@@ -266,7 +340,12 @@ def test_reingesting_a_changed_binder_retires_old_ids(env) -> None:
         pages[1][1].replace("two Kraken X60 motors", "two NEO Vortex motors"),
         "blue",
     )
-    write_binder(settings.data_dir / "9999-2025.pdf", pages)
+    edited = settings.data_dir / "9999-2025.pdf"
+    write_binder(edited, pages)
+    before = edited.read_bytes()
+    assert fetch.main(env["fetch_args"]) == 1
+    assert "9999-2025: local file does not match the catalog sha256" in capsys.readouterr().err
+    assert edited.read_bytes() == before
 
     second = build_index(settings, env["client"])
     third = build_index(settings, env["client"])
@@ -277,6 +356,7 @@ def test_reingesting_a_changed_binder_retires_old_ids(env) -> None:
     new = search(env, "elevator with NEO Vortex motors")["results"][0]
     assert (new["source_id"], new["page"]) == ("9999-2025", 2)
     assert new["id"] != old["id"]
+    assert new["source_url"] is None
     assert env["retriever"].page(old["id"]) is None
     assert env["http"].get(f"/similar?result_id={old['id']}", headers=HEADERS).status_code == 404
     assert not (settings.artifact_dir / "9999-2025" / old["source_version"]).exists()

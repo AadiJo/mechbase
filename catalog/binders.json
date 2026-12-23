@@ -1,0 +1,1705 @@
+[
+  {
+    "source_id": "254-2017",
+    "team": "254",
+    "team_name": "The Cheesy Poofs",
+    "season": 2017,
+    "title": "Misfire 2017 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/team-254-presents-2017-misfire-technical-binder-and-build-blogs/160330",
+    "pdf_url": "https://media.team254.com/2017/09/964207d8-technicalBinder2017.pdf",
+    "sha256": "58b44a444071c9f6d2d3b744ddb8785fa67876ec8e7605bef2166069799e05e1",
+    "cad": [],
+    "code_url": null
+  },
+  {
+    "source_id": "254-2018",
+    "team": "254",
+    "team_name": "The Cheesy Poofs",
+    "season": 2018,
+    "title": "Lockdown 2018 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/team-254-presents-lockdown-technical-binder-2018/166515",
+    "pdf_url": "https://media.team254.com/2018/07/8fda07af-2018-Techbinder.pdf",
+    "sha256": "13992ec1cb8fdaaabc94286ebacf882727555363f6a2b4a1310623ed092f9ca4",
+    "cad": [],
+    "code_url": null
+  },
+  {
+    "source_id": "5940-2018",
+    "team": "5940",
+    "team_name": "BREAD",
+    "season": 2018,
+    "title": "Baguette 2018 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/team-5940-technical-binder/164544",
+    "pdf_url": "https://www.chiefdelphi.com/uploads/default/original/3X/6/9/694a48cdda3beef7f26dfcdc5075ac25d12229b7.pdf",
+    "sha256": "f9fb1a3e9ffcf4d1a8fe1ed8142331acbe94f35e6c78977bde0c1f80e91e673c",
+    "cad": [],
+    "code_url": null
+  },
+  {
+    "source_id": "226-2019",
+    "team": "226",
+    "team_name": "Hammerheads",
+    "season": 2019,
+    "title": "Waverider 2019 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/frc-226-presents-waverider/350326",
+    "pdf_url": "https://www.chiefdelphi.com/uploads/default/original/3X/6/1/61d45ce75409ae3ea4a0f23ff2f7fd4c54daedcb.pdf",
+    "sha256": "a7bbabb7aac52d9962a71bf5165c1624ce7b7f0c7f2df906a8d786af7f455269",
+    "cad": [],
+    "code_url": null
+  },
+  {
+    "source_id": "254-2019",
+    "team": "254",
+    "team_name": "The Cheesy Poofs",
+    "season": 2019,
+    "title": "Backlash 2019 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/team-254-presents-backlash-technical-binder-2019/361570",
+    "pdf_url": "https://media.team254.com/resources/Team_254_Tech_Binder_2019.pdf",
+    "sha256": "b8c3c34564df7d7b928c14149640bc7d249d778517b383e53a531a7a87cecdaf",
+    "cad": [],
+    "code_url": null
+  },
+  {
+    "source_id": "1086-2019",
+    "team": "1086",
+    "team_name": "Blue Cheese",
+    "season": 2019,
+    "title": "2019 Offseason Drivetrain Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/team-1086-2019-offseason-wcd/368680",
+    "pdf_url": "https://www.chiefdelphi.com/uploads/short-url/sUBtPwNus0tg1EmfR4DlOjMmslU.pdf",
+    "sha256": "78f00d6a9e2cf467e2e61255bb08eaf3549c919bcb95567bb2d16f93746fe811",
+    "cad": [],
+    "code_url": null
+  },
+  {
+    "source_id": "2557-2019",
+    "team": "2557",
+    "team_name": "SOTAbots",
+    "season": 2019,
+    "title": "2019 Engineering Notebook",
+    "published_at": "https://www.chiefdelphi.com/t/2557-sotabots-official-cad-and-engineering-notebook/356005",
+    "pdf_url": "https://docs.google.com/document/d/1luXNzzQu4951dDWxC6dOky51nrKIvQ7tuOGjfV-kqak/edit",
+    "sha256": "de14ec5a2298b6984d8bc9751ad1ff35339adc3586d0c40f75c2e33851f5ad6f",
+    "cad": [
+      {
+        "platform": "grabcad",
+        "url": "https://grabcad.com/library/2557-official-2019-cad-1",
+        "label": "2019 robot",
+        "published_at": "https://www.chiefdelphi.com/t/2557-sotabots-official-cad-and-engineering-notebook/356005"
+      }
+    ],
+    "code_url": null
+  },
+  {
+    "source_id": "3647-2019",
+    "team": "3647",
+    "team_name": "Millennium Falcons",
+    "season": 2019,
+    "title": "Maul 2018-2019 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/team-3647-2019-cad-technical-binder-and-season-photo-album-release/357477",
+    "pdf_url": "https://www.chiefdelphi.com/uploads/default/original/3X/d/0/d040c0535363629c59d663f7a55d49904f3cd280.pdf",
+    "sha256": "6d28f2bfe00009cd91d7591955616f715f3bfa9752e37ede546bb9147ffd8c42",
+    "cad": [
+      {
+        "platform": "grabcad",
+        "url": "https://grabcad.com/library/frc-team-3647-2019-destination-deep-space-robot-maul-1",
+        "label": "Maul",
+        "published_at": "https://www.chiefdelphi.com/t/team-3647-2019-cad-technical-binder-and-season-photo-album-release/357477"
+      }
+    ],
+    "code_url": null
+  },
+  {
+    "source_id": "5987-2019",
+    "team": "5987",
+    "team_name": "Galaxia",
+    "season": 2019,
+    "title": "2018-2019 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/2019-retroactive-build-thread-galaxia-5987/467547",
+    "pdf_url": "https://www.chiefdelphi.com/uploads/default/original/3X/a/5/a5c52e4f6cba020f2a0e9083105d68fc54450a59.pdf",
+    "sha256": "0e526e7456040c64cc5e365a60a0ad8ffe87ffd6b5bd553b439b85a3ea816808",
+    "cad": [],
+    "code_url": null
+  },
+  {
+    "source_id": "7461-1-2019",
+    "team": "7461",
+    "team_name": "Binary Circles",
+    "season": 2019,
+    "title": "2019 Tech Binder",
+    "published_at": "https://www.chiefdelphi.com/t/team-7461-documentation-release/360456",
+    "pdf_url": "https://drive.google.com/file/d/1jpOs3gSe6jDLnW3KoClCmvJMgiydAZWe/view",
+    "sha256": "8ae3f0fb58526f7e3a311b1f37ed0b6c36a612a9bba28f27c5fc6fdc11edb25a",
+    "cad": [],
+    "code_url": null
+  },
+  {
+    "source_id": "254-2020",
+    "team": "254",
+    "team_name": "The Cheesy Poofs",
+    "season": 2020,
+    "title": "Dreadnought 2020-2021 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/team-254-presents-dreadnought-2020-2021-technical-binder-q-a/395066",
+    "pdf_url": "https://media.team254.com/2021/07/959307c8-Team-254-Tech-Binder-2020.pdf",
+    "sha256": "c6948fd83b27b9ed7452afb80a5918eb77ff85d629e684237642ec547a1783e0",
+    "cad": [],
+    "code_url": null
+  },
+  {
+    "source_id": "612-2020",
+    "team": "612",
+    "team_name": "Chantilly Robotics",
+    "season": 2020,
+    "title": "StealthBot 2020 Off-Season Tech Binder",
+    "published_at": "https://www.chiefdelphi.com/t/frc-team-612-2020-off-season-project-stealthbot/389983",
+    "pdf_url": "https://www.chiefdelphi.com/uploads/short-url/23vJPdtUYmkDXi75YNn6cBONjCM.pdf",
+    "sha256": "01a32e953bcd0b49e80201ba8b6e9ee3429727c65f20d1fe18c8db45c270227b",
+    "cad": [],
+    "code_url": null
+  },
+  {
+    "source_id": "694-2020",
+    "team": "694",
+    "team_name": "StuyPulse",
+    "season": 2020,
+    "title": "Edwin 2020 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/stuypulse-team-694-2020-cad-release/411603",
+    "pdf_url": null,
+    "sha256": "9fb6dc997386f4af2d457c30b2be51d6806a86e7348508ebba1dac3a31d52833",
+    "cad": [
+      {
+        "platform": "grabcad",
+        "url": "https://grabcad.com/library/stuypulse-frc-694-2020-cad-edwin-1",
+        "label": "Edwin",
+        "published_at": "https://www.chiefdelphi.com/t/stuypulse-team-694-2020-cad-release/411603"
+      }
+    ],
+    "code_url": null
+  },
+  {
+    "source_id": "1389-2020",
+    "team": "1389",
+    "team_name": "The Body Electric",
+    "season": 2020,
+    "title": "Andromeda 2020 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/2020-frc-team-1389-andromeda/380657",
+    "pdf_url": "https://www.chiefdelphi.com/uploads/short-url/td9jJOoh3emtJH5drpY5BTt9ow9.pdf",
+    "sha256": "2920de65edae2e3ab017e940669e345948ade0ef51839832b8d930c4ac04ae7c",
+    "cad": [],
+    "code_url": null
+  },
+  {
+    "source_id": "2791-2020",
+    "team": "2791",
+    "team_name": "Shaker Robotics",
+    "season": 2020,
+    "title": "2020 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/team-2791-shaker-robotics-presents-our-2020-robot/383841",
+    "pdf_url": "https://www.chiefdelphi.com/uploads/short-url/n4nuF5iYIyqNlsfLNVGJRmxCCsi.pdf",
+    "sha256": "e23cea2c5702cdd8b6d081bd2dd9045ad3c71d2e2aaa458f9e029304e3d1e554",
+    "cad": [
+      {
+        "platform": "grabcad",
+        "url": "https://grabcad.com/library/shaker-robotics-2791-2020-robot-1",
+        "label": "2020 robot",
+        "published_at": "https://www.chiefdelphi.com/t/team-2791-shaker-robotics-presents-our-2020-robot/383841"
+      }
+    ],
+    "code_url": null
+  },
+  {
+    "source_id": "4152-2020",
+    "team": "4152",
+    "team_name": "Hoya Robotics",
+    "season": 2020,
+    "title": "Excalibur 2020 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/4152-introduces-excalibur/380610/7",
+    "pdf_url": "https://www.chiefdelphi.com/uploads/short-url/dvVXPlqivFHx41YmNC7DVXBlZu5.pdf",
+    "sha256": "1132a77bf87319df5fecf36e6d8fdb258bab21d8c2d194f300a8a84b41ef848f",
+    "cad": [],
+    "code_url": null
+  },
+  {
+    "source_id": "5511-2020",
+    "team": "5511",
+    "team_name": "Cortechs Robotics",
+    "season": 2020,
+    "title": "Impulse 2020 Robot Documentation",
+    "published_at": "https://www.chiefdelphi.com/t/team-5511-presents-impulse/380157/9",
+    "pdf_url": "https://www.chiefdelphi.com/uploads/short-url/4D7iXq48DjCdxLLbwi6GNNvVDVG.pdf",
+    "sha256": "4aaa4bdee8865498b209359d96b3fce7bac4c170ad320a2658f2af1621d708ce",
+    "cad": [],
+    "code_url": null
+  },
+  {
+    "source_id": "6672-2020",
+    "team": "6672",
+    "team_name": "Fusion Corps",
+    "season": 2020,
+    "title": "2020 Engineering Notebook",
+    "published_at": "https://www.chiefdelphi.com/t/6672-fusion-corps-2020-season-recap-and-engineering-notebook/383745",
+    "pdf_url": "https://www.chiefdelphi.com/uploads/short-url/nZecgrn1jAjMwfybiQXkMuDdNbR.pdf",
+    "sha256": "1a5798dbf41ad193201e5dfcf81d81d7cad88898be27ce8f3d3f9ddc23209346",
+    "cad": [],
+    "code_url": null
+  },
+  {
+    "source_id": "254-2022",
+    "team": "254",
+    "team_name": "The Cheesy Poofs",
+    "season": 2022,
+    "title": "2022 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/team-254-presents-2022-recap-technical-binder-and-strategy-presentation/415951",
+    "pdf_url": "https://media.team254.com/2022/10/8f2407a5-Team_254_Tech_Binder_2022.pdf",
+    "sha256": "2d367a5942551240c19d10dae03addd7b0b6d1769bf06ae8a2fb2da347c23740",
+    "cad": [],
+    "code_url": null
+  },
+  {
+    "source_id": "2220-2022",
+    "team": "2220",
+    "team_name": "Blue Twilight",
+    "season": 2022,
+    "title": "Admiral 2022 Tech Binder",
+    "published_at": "https://www.chiefdelphi.com/t/team-2220-presents-admiral/407728",
+    "pdf_url": "https://www.chiefdelphi.com/uploads/short-url/fhVGP8NCArnLueq4GaF5sK69Z3O.pdf",
+    "sha256": "6eba932fd87fbc12c5c39d4704cf63c20bca9afc0834abd92f01574f15554767",
+    "cad": [
+      {
+        "platform": "onshape",
+        "url": "https://cad.onshape.com/documents/b26cd1e906618d1156cab241/v/7039ddd6773f019e1b3c7b8c/e/bf85dc03bc648677822d1e00",
+        "label": "Admiral",
+        "published_at": "https://www.chiefdelphi.com/t/team-2220-presents-admiral/407728"
+      }
+    ],
+    "code_url": null
+  },
+  {
+    "source_id": "4265-2022",
+    "team": "4265",
+    "team_name": "Secret City Wildbots",
+    "season": 2022,
+    "title": "Sidewinder 2022 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/frc-4265-secret-city-wildbots-2022-robot-sidewinder/409485",
+    "pdf_url": "https://docs.google.com/document/d/1wHfsfbKuPtJ7WDfdq8Y15-61bmZjAzSigonA1ZeariQ/edit",
+    "sha256": "ead460f1cbf072af001af3c1ded91e4cbb2ea24fed666017472fc3da3595b3b4",
+    "cad": [
+      {
+        "platform": "grabcad",
+        "url": "https://grabcad.com/library/frc-4265-2022-full-robot-1",
+        "label": "Sidewinder",
+        "published_at": "https://www.chiefdelphi.com/t/frc-4265-2022-full-robot-cad-release/414074"
+      }
+    ],
+    "code_url": null
+  },
+  {
+    "source_id": "7461-2022",
+    "team": "7461",
+    "team_name": "Sushi Squad",
+    "season": 2022,
+    "title": "Tsunami 2022 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/sushi-squad-7461-documentation-release/408717",
+    "pdf_url": "https://drive.google.com/file/d/1EJs8V-QOUWqWtuDiuCGwQqE3p_fcAKyf/view",
+    "sha256": "135db993d20a7284b86366ae625a7e0d80292563ba05ad1626d346bfa6b6ac21",
+    "cad": [],
+    "code_url": null
+  },
+  {
+    "source_id": "118-2023",
+    "team": "118",
+    "team_name": "The Robonauts",
+    "season": 2023,
+    "title": "Echo 2023 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/2024-robonauts-resources-release-pit-writeup-handbook-more/447601",
+    "pdf_url": "https://www.chiefdelphi.com/uploads/short-url/qs6ES4Gf0ooMld0qfMMd9BbNxbA.pdf",
+    "sha256": "53d7a58cca52383205852f9a0c13008534336a61f63c13f6f21354074150386d",
+    "cad": [
+      {
+        "platform": "grabcad",
+        "url": "https://grabcad.com/library/robonauts-118-2023-robot-echo-1",
+        "label": "Echo",
+        "published_at": "https://www.118robonauts.org/robots"
+      }
+    ],
+    "code_url": null
+  },
+  {
+    "source_id": "166-2023",
+    "team": "166",
+    "team_name": "Chop Shop",
+    "season": 2023,
+    "title": "Frostbite 2023 Tech Binder",
+    "published_at": "https://www.chiefdelphi.com/t/team-166-2023-robot-cad-code-and-tech-binder/446978",
+    "pdf_url": "https://docs.google.com/document/d/1CgwztZPbYzf0z8iToRdSOfu-p5qgtml_crrO_cyJ7lo/edit",
+    "sha256": "4dbb4536cee2763aef5d6f7b635e7afa75aaa5b9e071556f0c4ba3aba2a40575",
+    "cad": [
+      {
+        "platform": "grabcad",
+        "url": "https://grabcad.com/library/frc-166-2023-robot-frostbite-1",
+        "label": "Frostbite",
+        "published_at": "https://www.chiefdelphi.com/t/team-166-2023-robot-cad-code-and-tech-binder/446978"
+      }
+    ],
+    "code_url": "https://github.com/chopshop-166/frc-2023"
+  },
+  {
+    "source_id": "254-2023",
+    "team": "254",
+    "team_name": "The Cheesy Poofs",
+    "season": 2023,
+    "title": "Breakdown 2023 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/team-254-presents-2023-breakdown-technical-binder-code-q-a/443167",
+    "pdf_url": "https://media.team254.com/2023/10/90bc07c6-2023-Tech-Binder-V6.pdf",
+    "sha256": "3a6106881b1e60641e6a8372dfcb605aa5fd1cefff9ad764ed5ed22d35d3110e",
+    "cad": [],
+    "code_url": "https://github.com/Team254/FRC-2023-Public"
+  },
+  {
+    "source_id": "341-2023",
+    "team": "341",
+    "team_name": "Miss Daisy",
+    "season": 2023,
+    "title": "Miss Daisy XXI 2023 Robot Design",
+    "published_at": "https://www.chiefdelphi.com/t/team-341-miss-daisy-2024-cad-code-and-design-binder-release/467546/9",
+    "pdf_url": "https://drive.google.com/file/d/1EZCF1grmWX4_5sgnV-kGLNLW6m2Ojgvs/view",
+    "sha256": "7899bf1237a9007ea9033229cae48b239b0b850fc3c21ff9582b6163a9b37fc7",
+    "cad": [
+      {
+        "platform": "onshape",
+        "url": "https://cad.onshape.com/documents/dadb16bfcd5b0776cf25657b/w/0f11f186890b7471a4dab70a/e/3df0a38ac91bc04922bf471b",
+        "label": "Miss Daisy XXI",
+        "published_at": "https://www.chiefdelphi.com/t/team-341-miss-daisy-2023-cad-code-and-design-binder-release/438898"
+      }
+    ],
+    "code_url": "https://github.com/Team341/FRC2023-Public"
+  },
+  {
+    "source_id": "972-2023",
+    "team": "972",
+    "team_name": "Iron Claw Robotics",
+    "season": 2023,
+    "title": "Vertigo 2023 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/972-iron-claw-robotics-2023-offseason-release/447179",
+    "pdf_url": "https://docs.google.com/document/d/1Rkzhrlu8t5DRDs3wUFfZ-PLxZYofwk-cB2a7aHYrLZg/edit",
+    "sha256": "8c923296d66ff9c888e95269094e7264f4622b043989b5c077dcc9c3d616fbcb",
+    "cad": [
+      {
+        "platform": "onshape",
+        "url": "https://lgsstudent.onshape.com/documents/8eee53968079408a18fbae86/w/c054592f12b7e94009008f00/e/8f9ed9114037d76f0eabe938",
+        "label": "Vertigo",
+        "published_at": "https://www.chiefdelphi.com/t/972-iron-claw-robotics-2023-offseason-release/447179"
+      }
+    ],
+    "code_url": null
+  },
+  {
+    "source_id": "2056-2023",
+    "team": "2056",
+    "team_name": "OP Robotics",
+    "season": 2023,
+    "title": "Uppercut 2023 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/team-2056-op-robotics-technical-binder-release/437553",
+    "pdf_url": "https://2056.ca/wp-content/uploads/2023/05/2023_Tech_Binder_OPR2056.pdf",
+    "sha256": "0cbec96df7416b598adf46ebfde2895a40f2a03f25ab48a3573876a5efc54590",
+    "cad": [],
+    "code_url": null
+  },
+  {
+    "source_id": "3255-2023",
+    "team": "3255",
+    "team_name": "SuperNURDs",
+    "season": 2023,
+    "title": "Doc Ock 2023 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/team-3255-2023-cad-technical-binder-release-the-supernurds/447652",
+    "pdf_url": "https://drive.google.com/file/d/1kJyoqymg8fvFQWOQL_l32Bra3NiU9-qI/view",
+    "sha256": "22574e2f6a46447e745870029df355e65fd342b968f0545ad353354816dbad84",
+    "cad": [
+      {
+        "platform": "grabcad",
+        "url": "https://grabcad.com/library/frc-2023-robot-team-3255-the-supernurds-1",
+        "label": "Doc Ock",
+        "published_at": "https://www.chiefdelphi.com/t/team-3255-2023-cad-technical-binder-release-the-supernurds/447652"
+      }
+    ],
+    "code_url": "https://github.com/FRCTeam3255/2023_Robot_Code"
+  },
+  {
+    "source_id": "4322-2023",
+    "team": "4322",
+    "team_name": "Clockwork",
+    "season": 2023,
+    "title": "Nemo 2023 Technical Documentation",
+    "published_at": "https://www.chiefdelphi.com/t/frc-4322-2023-build-thread/438982/8",
+    "pdf_url": "https://www.chiefdelphi.com/uploads/short-url/vWgwqK6rdoqTHVmMMN7lYMh1D54.pdf",
+    "sha256": "d92135e6e4019c43c25fb12e68ca1312b60ff47fc46a4a01989f7f798eaecf4c",
+    "cad": [
+      {
+        "platform": "onshape",
+        "url": "https://cad.onshape.com/documents/215aa19752cb139e2884493d/w/7a4bec4277b18fec5a247ac9/e/ba3b6c4351dcd73a92572e5f",
+        "label": "Nemo",
+        "published_at": "https://www.chiefdelphi.com/t/frc-4322-2023-build-thread/438982"
+      }
+    ],
+    "code_url": "https://github.com/4322/2023_Robot"
+  },
+  {
+    "source_id": "6800-2023",
+    "team": "6800",
+    "team_name": "Valor",
+    "season": 2023,
+    "title": "2023 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/6800-valor-2023-robot/428714",
+    "pdf_url": "https://www.chiefdelphi.com/uploads/short-url/siTe3VlIlhZErSjYjssFQK3xJYk.pdf",
+    "sha256": "cfd33f16cc43296ba80011233ea792e9dd31fbf926259ca2c5cc34f9d937415e",
+    "cad": [],
+    "code_url": null
+  },
+  {
+    "source_id": "118-2024",
+    "team": "118",
+    "team_name": "The Robonauts",
+    "season": 2024,
+    "title": "Twister 2024 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/2024-robonauts-cad-and-code-release/478131",
+    "pdf_url": "https://www.chiefdelphi.com/uploads/short-url/aVsFIVu1ADppQnPcNQmNPPR5y8r.pdf",
+    "sha256": "33906e0582b05171054d4789c24dd3f39168721e98470a8ca942f0581086fedf",
+    "cad": [
+      {
+        "platform": "grabcad",
+        "url": "https://grabcad.com/library/robonauts-118-2024-robot-twister-1",
+        "label": "Twister",
+        "published_at": "https://www.chiefdelphi.com/t/2024-robonauts-cad-and-code-release/478131"
+      }
+    ],
+    "code_url": null
+  },
+  {
+    "source_id": "166-2024",
+    "team": "166",
+    "team_name": "Chop Shop",
+    "season": 2024,
+    "title": "Downforce 2024 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/team-166-2024-cad-code-and-tech-binder-release/472329",
+    "pdf_url": "https://docs.google.com/document/d/1mciJ7Pa1F64dnae7ebxh2QPOo7L6RNrxQ-Ne7jTTJv4/edit",
+    "sha256": "fa215fd92498f189f28ad37c81b5c3bdda092d76d4deab0c18e154e3c91a6bbc",
+    "cad": [
+      {
+        "platform": "onshape",
+        "url": "https://cad.onshape.com/documents/c540e7d9f9b1f82fd5b04821/w/92ead97fab207fbe3d6fc32b/e/26f18ecd869007dce002e2e2",
+        "label": "Downforce",
+        "published_at": "https://www.chiefdelphi.com/t/team-166-2024-cad-code-and-tech-binder-release/472329"
+      }
+    ],
+    "code_url": "https://github.com/chopshop-166/frc-2024"
+  },
+  {
+    "source_id": "254-2024",
+    "team": "254",
+    "team_name": "The Cheesy Poofs",
+    "season": 2024,
+    "title": "Vortex 2024 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/team-254-presents-2024-vortex-technical-binder-code-q-a/472576",
+    "pdf_url": "https://media.team254.com/2024/10/8f2607a0-2024-Tech-Binder.pdf",
+    "sha256": "25fcc563703258b5c2ad0dd4ea169df86564555318043e755bf126fc3b6fb631",
+    "cad": [],
+    "code_url": "https://github.com/Team254/FRC-2024-Public"
+  },
+  {
+    "source_id": "323-2024",
+    "team": "323",
+    "team_name": "Lights Out",
+    "season": 2024,
+    "title": "2024 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/frc-323-lights-out-2024-robot-reveal-documentation/470545",
+    "pdf_url": "https://docs.google.com/presentation/d/1xuCDXZacG-kfYsCbNWVEgP5zeit_lMFOa1rC092OG8w/edit",
+    "sha256": "c109a859d8aaa2bc5d9ca6fd771e039792d6f78ca9558a7c841695f29d97751b",
+    "cad": [
+      {
+        "platform": "autodesk",
+        "url": "https://gmail168064.autodesk360.com/g/shares/SH512d4QTec90decfa6eab38668bcba53abd",
+        "label": "2024 robot",
+        "published_at": "https://www.chiefdelphi.com/t/frc-323-lights-out-2024-robot-reveal-documentation/470545/5"
+      }
+    ],
+    "code_url": "https://github.com/FRC323/FRC2024"
+  },
+  {
+    "source_id": "341-2024",
+    "team": "341",
+    "team_name": "Miss Daisy",
+    "season": 2024,
+    "title": "Miss Daisy XXII 2024 Robot Design Process",
+    "published_at": "https://www.chiefdelphi.com/t/team-341-miss-daisy-2024-cad-code-and-design-binder-release/467546/9",
+    "pdf_url": "https://drive.google.com/file/d/1AxeC_4Kj2MMsCxEiCHiuHW0km0AljazV/view",
+    "sha256": "75e8e8781eaddf2a241b68709991647fb02608ab2de4cca6c7507315c7c06c47",
+    "cad": [
+      {
+        "platform": "onshape",
+        "url": "https://cad.onshape.com/documents/b4f25a28b9446a73e7f91474/w/9e51cc6712480e4b423cb46e/e/0edc826bf52fa6be7b4e3225",
+        "label": "Miss Daisy XXII",
+        "published_at": "https://www.chiefdelphi.com/t/team-341-miss-daisy-2024-cad-code-and-design-binder-release/467546"
+      }
+    ],
+    "code_url": "https://github.com/Team341/FRC2024-Public"
+  },
+  {
+    "source_id": "2056-2024",
+    "team": "2056",
+    "team_name": "OP Robotics",
+    "season": 2024,
+    "title": "2024 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/team-2056-op-robotics-2024-technical-binder-release/465867",
+    "pdf_url": "https://2056.ca/wp-content/uploads/2024/05/OPR24-2056-Technical-Binder.pdf",
+    "sha256": "d771d87ed19fa60ac42cc575c463775b68bb779644e47f8e171baedc16f42b60",
+    "cad": [],
+    "code_url": null
+  },
+  {
+    "source_id": "2485-2024",
+    "team": "2485",
+    "team_name": "W.A.R. Lords",
+    "season": 2024,
+    "title": "2024 Robot Magazine",
+    "published_at": "https://www.chiefdelphi.com/t/w-a-r-lords-2485-2024-tech-binder-cad-and-code-release/468285",
+    "pdf_url": "https://drive.google.com/file/d/1oNQEgOlG701Amf3Ig3a4GHwDZoM1dA-5/view",
+    "sha256": "8e06dff9d7aa6ad7b638cfb9a252f1f5cb498f706fa05ec0bfcaaf7a94c8a4f0",
+    "cad": [
+      {
+        "platform": "onshape",
+        "url": "https://cad.onshape.com/documents/d89225fb34700d68a6ccfd17/w/3d0da463545126ed40d535b2/e/e0e72f2b25831e6f9fdfa16d",
+        "label": "2024 robot",
+        "published_at": "https://www.chiefdelphi.com/t/w-a-r-lords-2485-2024-tech-binder-cad-and-code-release/468285"
+      }
+    ],
+    "code_url": "https://github.com/team2485/frc-2024.git"
+  },
+  {
+    "source_id": "2530-2024",
+    "team": "2530",
+    "team_name": "Inconceivable",
+    "season": 2024,
+    "title": "Riffs of Insanity 2024 Technical Brief",
+    "published_at": "https://www.chiefdelphi.com/t/team-2530-robot-photos-2024-riffs-of-insanity/457600/3",
+    "pdf_url": "https://www.chiefdelphi.com/uploads/short-url/rS7MG9WMSJlwhCTqwZDFefv01YW.pdf",
+    "sha256": "6eae734146f1ba7547f39e63c6a21c94b01162fc89a285bd5ab176b8f1039884",
+    "cad": [],
+    "code_url": null
+  },
+  {
+    "source_id": "3255-2024",
+    "team": "3255",
+    "team_name": "SuperNURDs",
+    "season": 2024,
+    "title": "2024 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/team-3255-supernurds-2024-technical-binder-cad-code-release/462651",
+    "pdf_url": "https://drive.google.com/file/d/1F19rcFZY_SJ3re8sdjCqRwaHmQHAgwN0/view",
+    "sha256": "85f8fbbce8c5a63358c93a10f71bdaf9adefaac170adafcc0bf704375a8f7257",
+    "cad": [
+      {
+        "platform": "grabcad",
+        "url": "https://grabcad.com/library/frc-2024-robot-team-3255-supernurds-1",
+        "label": "2024 robot",
+        "published_at": "https://www.chiefdelphi.com/t/team-3255-supernurds-2024-technical-binder-cad-code-release/462651"
+      }
+    ],
+    "code_url": "https://github.com/FRCTeam3255/2024_Robot_Code"
+  },
+  {
+    "source_id": "4607-1-2024",
+    "team": "4607",
+    "team_name": "C.I.S.",
+    "season": 2024,
+    "title": "Nightmare 2024 Judge Binder",
+    "published_at": "https://www.chiefdelphi.com/t/frc-4607-c-i-s-2024-competition-robot-cad-tech-binder-release/467031",
+    "pdf_url": "https://www.chiefdelphi.com/uploads/short-url/liqifTwGxR4ruCsKhgLcO95MvqX.pdf",
+    "sha256": "a61fca32ae66501d4c131ce8f3b00d4023711463469310f534e252b97362a9c9",
+    "cad": [
+      {
+        "platform": "onshape",
+        "url": "https://cad.onshape.com/documents/bea6bd1832d0645d0724dc63/w/5aa98d285047a17fa7c97f72/e/fc17641860a5ef9ac5ec203e",
+        "label": "Nightmare",
+        "published_at": "https://www.chiefdelphi.com/t/frc-4607-c-i-s-2024-competition-robot-cad-tech-binder-release/467031"
+      },
+      {
+        "platform": "grabcad",
+        "url": "https://grabcad.com/library/2024-crescendo-competition-robot-nightmare-1",
+        "label": "Nightmare",
+        "published_at": "https://www.chiefdelphi.com/t/frc-4607-c-i-s-2024-competition-robot-cad-tech-binder-release/467031"
+      }
+    ],
+    "code_url": null
+  },
+  {
+    "source_id": "4607-2-2024",
+    "team": "4607",
+    "team_name": "C.I.S.",
+    "season": 2024,
+    "title": "Nightmare 2024 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/frc-4607-c-i-s-2024-competition-robot-cad-tech-binder-release/467031",
+    "pdf_url": "https://www.chiefdelphi.com/uploads/short-url/z4fSA2aniqmV6rR2F62fjZbtcoa.pdf",
+    "sha256": "171219ddac993b562060fa1c7b5c0c92c4567034527f2dfa87ddc73ed2f0089a",
+    "cad": [
+      {
+        "platform": "onshape",
+        "url": "https://cad.onshape.com/documents/bea6bd1832d0645d0724dc63/w/5aa98d285047a17fa7c97f72/e/fc17641860a5ef9ac5ec203e",
+        "label": "Nightmare",
+        "published_at": "https://www.chiefdelphi.com/t/frc-4607-c-i-s-2024-competition-robot-cad-tech-binder-release/467031"
+      },
+      {
+        "platform": "grabcad",
+        "url": "https://grabcad.com/library/2024-crescendo-competition-robot-nightmare-1",
+        "label": "Nightmare",
+        "published_at": "https://www.chiefdelphi.com/t/frc-4607-c-i-s-2024-competition-robot-cad-tech-binder-release/467031"
+      }
+    ],
+    "code_url": null
+  },
+  {
+    "source_id": "4738-2024",
+    "team": "4738",
+    "team_name": "Patribots",
+    "season": 2024,
+    "title": "2024 Crescendo Tech Binder",
+    "published_at": "https://www.chiefdelphi.com/t/team-patribots-4738-2024-tech-binder-cad-code-release/467940",
+    "pdf_url": "https://drive.google.com/file/d/1n69Lnu2GXPagD0jRKr79md14uWP5x7NA/view",
+    "sha256": "501dc8b3eefa95fa486163d2f32b3cdfc72d298b6e8387a0a9609a80e72ff4a5",
+    "cad": [
+      {
+        "platform": "onshape",
+        "url": "https://cad.onshape.com/documents/ab7d0f4e578b307a41018259/w/15ad81d7c594d5bed1cce17c",
+        "label": "2024 robot",
+        "published_at": "https://www.chiefdelphi.com/t/team-patribots-4738-2024-tech-binder-cad-code-release/467940"
+      }
+    ],
+    "code_url": "https://github.com/Patribots4738/Crescendo2024"
+  },
+  {
+    "source_id": "5419-2024",
+    "team": "5419",
+    "team_name": "Berkelium",
+    "season": 2024,
+    "title": "Radium 2024 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/berkelium-5419-cad-and-code-release-2024/465803",
+    "pdf_url": "https://drive.google.com/file/d/1cI93bo58mFpBP2goq-4ifocErXw6KM9y/view",
+    "sha256": "15c72d832e0fd416ef0ea8d2bd24a1c0505400f8abb887361e606df1cb3b3174",
+    "cad": [
+      {
+        "platform": "onshape",
+        "url": "https://cad.onshape.com/documents/a2ac178c98456cd66b50dfeb/w/e7bb855c04905a63f85545b9/e/59d40079b5ee65f1471a60f1",
+        "label": "Radium",
+        "published_at": "https://www.chiefdelphi.com/t/berkelium-5419-cad-and-code-release-2024/465803"
+      }
+    ],
+    "code_url": "https://github.com/team5419/frc-2024-public"
+  },
+  {
+    "source_id": "5940-1-2024",
+    "team": "5940",
+    "team_name": "BREAD",
+    "season": 2024,
+    "title": "Roti 2024 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/5940-bread-2024-cad-and-code-release-uncensored-6-piece/466729",
+    "pdf_url": "https://drive.google.com/file/d/1JueptXU9TRB6N2dDGX-fZ-d9fCz3nMKs/view",
+    "sha256": "569f3b2337257ed56c9998520cb4dd02ae687f1053f56bfc204dde022f85e52b",
+    "cad": [
+      {
+        "platform": "onshape",
+        "url": "https://5940.onshape.com/documents/fc2ed487a3bcc1f0e49a6d9d/w/6c480d72591c00009984731f/e/6eefccfefe0d553debd9163f",
+        "label": "Roti",
+        "published_at": "https://www.chiefdelphi.com/t/5940-bread-2024-cad-and-code-release-uncensored-6-piece/466729"
+      }
+    ],
+    "code_url": "https://github.com/BREAD5940/2024-Onseason"
+  },
+  {
+    "source_id": "5940-2024",
+    "team": "5940",
+    "team_name": "BREAD",
+    "season": 2024,
+    "title": "Roti 2024 Repair Binder",
+    "published_at": "https://www.chiefdelphi.com/t/5940-bread-2024-cad-and-code-release-uncensored-6-piece/466729",
+    "pdf_url": "https://drive.google.com/file/d/1zfYqLdwT_1B9t92o7QsDoBC2Qs8EvY-t/view",
+    "sha256": "dc5dc7633b3524d508d2a51e9418090c1276d0cf8145a9f53cf9dd3430d01e6d",
+    "cad": [
+      {
+        "platform": "onshape",
+        "url": "https://5940.onshape.com/documents/fc2ed487a3bcc1f0e49a6d9d/w/6c480d72591c00009984731f/e/6eefccfefe0d553debd9163f",
+        "label": "Roti",
+        "published_at": "https://www.chiefdelphi.com/t/5940-bread-2024-cad-and-code-release-uncensored-6-piece/466729"
+      }
+    ],
+    "code_url": "https://github.com/BREAD5940/2024-Onseason"
+  },
+  {
+    "source_id": "6036-2024",
+    "team": "6036",
+    "team_name": "Peninsula Robotics",
+    "season": 2024,
+    "title": "Snoopy 2024 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/6036-2024-cad-and-tech-binder-release/465406",
+    "pdf_url": "https://www.chiefdelphi.com/uploads/short-url/pRPwwtn13eXhD8lPE6Nct6DkiRW.pdf",
+    "sha256": "da1bdd344bd6c884b2a8fdd80baba3f99df0fdffa80346391b95a17ef8883423",
+    "cad": [
+      {
+        "platform": "onshape",
+        "url": "https://cad.onshape.com/documents/b8e6794afb3a0d96fa312ae1/v/a47e847b9518dc43066543ac/e/1d767442ba2af50a6d55f05b",
+        "label": "Snoopy",
+        "published_at": "https://www.chiefdelphi.com/t/6036-2024-cad-and-tech-binder-release/465406"
+      }
+    ],
+    "code_url": null
+  },
+  {
+    "source_id": "6459-2024",
+    "team": "6459",
+    "team_name": "AG Robotik",
+    "season": 2024,
+    "title": "Arnica 2024 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/team-6459-presents-2024-arnica-build-technical-binder-q-a-thread/472532",
+    "pdf_url": "https://www.chiefdelphi.com/uploads/short-url/jFgygJUGsvhPrzfYuU0lqeMRVMO.pdf",
+    "sha256": "b22eecf81efb0417d108c2c9f963ca3e250359907ac7e1c4837d5bc2b8d64287",
+    "cad": [],
+    "code_url": null
+  },
+  {
+    "source_id": "8744-1-2024",
+    "team": "8744",
+    "team_name": "Leviathans",
+    "season": 2024,
+    "title": "Kermit 2024 Tech Binder",
+    "published_at": "https://www.chiefdelphi.com/t/8744-leviathans-2024-cad-code-release/468865",
+    "pdf_url": "https://docs.google.com/document/d/1Oty53D8YVZy9dloQxW9BDzx7_BCKKljreWcbnDw9rss/edit",
+    "sha256": "f655e8994e7476a598e0c268c6959a0feb61b3a8d210f575a734738075c94000",
+    "cad": [
+      {
+        "platform": "onshape",
+        "url": "https://cad.onshape.com/documents/9e7a77da6149304c13c7c30e/w/e8fa413ae798bc97808197ca/e/5ba81e57480a93eb682b7012",
+        "label": "Kermit",
+        "published_at": "https://www.chiefdelphi.com/t/8744-leviathans-2024-cad-code-release/468865"
+      }
+    ],
+    "code_url": "https://github.com/FRC-Team8744/2024_Swivels_Crescendo"
+  },
+  {
+    "source_id": "8744-2-2024",
+    "team": "8744",
+    "team_name": "Leviathans",
+    "season": 2024,
+    "title": "Miss Piggy 2024 Tech Binder",
+    "published_at": "https://www.chiefdelphi.com/t/8744-leviathans-2024-cad-code-release/468865",
+    "pdf_url": "https://docs.google.com/document/d/1GVLTVOuxD-WahV7_mg8lg_KN3zLG-3AAk0PR18kZ6DY/edit",
+    "sha256": "7cf45f899f4158712e652e36f9965821b5ebb2ea5410cd0d599b8a7cd05fa7eb",
+    "cad": [
+      {
+        "platform": "onshape",
+        "url": "https://cad.onshape.com/documents/395c0f99d62cd73670641370/w/1a48cffcaed2129b8e4ffc1c/e/1140c4513c93d530d4435779",
+        "label": "Miss Piggy",
+        "published_at": "https://www.chiefdelphi.com/t/8744-leviathans-2024-cad-code-release/468865"
+      }
+    ],
+    "code_url": "https://github.com/FRC-Team8744/2024summer_Simple_Swivels"
+  },
+  {
+    "source_id": "118-2025",
+    "team": "118",
+    "team_name": "The Robonauts",
+    "season": 2025,
+    "title": "Firefly 2025 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/2025-robonauts-cad-and-code-release/502317",
+    "pdf_url": "https://www.chiefdelphi.com/uploads/short-url/5VYfconlxrh4QdiOcvuLGWunsv1.pdf",
+    "sha256": "d8e44e1e27b7b5563369fd4c68bc55c02773ab24692df9759ca3736b48139647",
+    "cad": [
+      {
+        "platform": "grabcad",
+        "url": "https://grabcad.com/library/robonauts-118-2025-robot-firefly-1",
+        "label": "Firefly",
+        "published_at": "https://www.chiefdelphi.com/t/2025-robonauts-cad-and-code-release/502317"
+      }
+    ],
+    "code_url": null
+  },
+  {
+    "source_id": "254-2025",
+    "team": "254",
+    "team_name": "The Cheesy Poofs",
+    "season": 2025,
+    "title": "Undertow 2025 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/team-254-presents-2025-undertow-technical-binder-code-q-a/506115",
+    "pdf_url": "https://media.team254.com/2025/09/985607eb-2025-Tech-Binder-254.pdf",
+    "sha256": "d3b2438fe3bb95c99953c5192350fbd1cebef3eaca89860a3b91c8175f5f6e61",
+    "cad": [],
+    "code_url": "https://github.com/Team254/FRC-2025-Public"
+  },
+  {
+    "source_id": "294-2025",
+    "team": "294",
+    "team_name": "Beach Cities Robotics",
+    "season": 2025,
+    "title": "2025 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/frc-294-beach-cities-robotics-2025-cad-code-tech-binder-annual-report/508080",
+    "pdf_url": "https://team294.com/documents/2025_Technical_Binder.pdf",
+    "sha256": "9c31824036d470a61dd92782cf136c2f7f45efc5cc33ca038759085865b6a9fd",
+    "cad": [
+      {
+        "platform": "onshape",
+        "url": "https://cad.onshape.com/documents/ea6260bea1fe525003cb9a53/w/f4b82e3e20e046c5f3be3b46/e/d8a502d8bb875b76be57b7ea",
+        "label": "2025 robot",
+        "published_at": "https://www.chiefdelphi.com/t/frc-294-beach-cities-robotics-2025-cad-code-tech-binder-annual-report/508080"
+      }
+    ],
+    "code_url": "https://github.com/team294/FRC2025"
+  },
+  {
+    "source_id": "614-2025",
+    "team": "614",
+    "team_name": "Night Hawks",
+    "season": 2025,
+    "title": "Stand Mixer 2025 Tech Binder",
+    "published_at": "https://team614.org/stand-mixer/",
+    "pdf_url": "https://drive.google.com/file/d/1HQDB79tS_pD6tWl9Goz-MWvvcMWIZ2Em/view",
+    "sha256": "41fd13e50217e5b60da960997860683a7be10eab511896ce812a9dd7e3e8d95d",
+    "cad": [
+      {
+        "platform": "onshape",
+        "url": "https://cad.onshape.com/documents/2aea7e89db17f81f1bba042a/w/affd5efea1fc454c2f764c8b/e/5af0baceddc5d831bf4984a3",
+        "label": "Stand Mixer",
+        "published_at": "https://team614.org/stand-mixer/"
+      }
+    ],
+    "code_url": null
+  },
+  {
+    "source_id": "1156-2025",
+    "team": "1156",
+    "team_name": "Under Control",
+    "season": 2025,
+    "title": "Ultralisk 2025 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/1156-cad-code-and-tech-binder-release-2025/505398",
+    "pdf_url": "https://drive.google.com/file/d/1SIa6nocn4KuS4r6Lh-rb7d6FCOefHg3v/view",
+    "sha256": "19e2a6de164f97ede0ea5448dc8e46e1a3cbce2b1f68b09695c7c51db43384d2",
+    "cad": [
+      {
+        "platform": "onshape",
+        "url": "https://cad.onshape.com/documents/6e3b7e0b9e9abe53ea984480/w/70c43f2512c4ee937087fd79/e/86286eb9c833cb428656891e",
+        "label": "2025 robot",
+        "published_at": "https://www.chiefdelphi.com/t/1156-cad-code-and-tech-binder-release-2025/505398"
+      }
+    ],
+    "code_url": "https://github.com/1156UnderControl/Ultralisk_2025Reefscape"
+  },
+  {
+    "source_id": "1323-2025",
+    "team": "1323",
+    "team_name": "MadTown Robotics",
+    "season": 2025,
+    "title": "2025 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/1323-2025-tech-binder/500435",
+    "pdf_url": "https://drive.google.com/file/d/1Y2ooTZMBNoViMZ6R4wYOkom1mhIIqF-R/view",
+    "sha256": "927306ce38755164402736867cff3a47515c01cd2058a2538884f116353949d3",
+    "cad": [],
+    "code_url": null
+  },
+  {
+    "source_id": "1391-2025",
+    "team": "1391",
+    "team_name": "The Metal Moose",
+    "season": 2025,
+    "title": "2025 Engineering Notebook",
+    "published_at": "https://www.chiefdelphi.com/t/1391-the-metal-moose-2025-engineering-notebook/499872",
+    "pdf_url": "https://drive.google.com/file/d/1RIf5r8klE3pJ0lSq8XBUNRmeR4rfUu9d/view",
+    "sha256": "b4f3f6a4c68dab54fa086454b4aa5034c597a6a7c867d68ae910afcd9689360a",
+    "cad": [],
+    "code_url": null
+  },
+  {
+    "source_id": "1987-2025",
+    "team": "1987",
+    "team_name": "Broncobots",
+    "season": 2025,
+    "title": "2025 Technical Book",
+    "published_at": "https://www.chiefdelphi.com/t/1987-broncobots-2025-code-cad-resources-release/503504",
+    "pdf_url": "https://drive.google.com/file/d/1UP-it6zIvjdNo4LVO0IREMtIK67MI3Vk/view",
+    "sha256": "0d6f4ca698eb7c8f28ec7fa5482c02220a77cd4868f3c7e0288414fc92796b46",
+    "cad": [
+      {
+        "platform": "onshape",
+        "url": "https://cad.onshape.com/documents/9372ff70e951ea281b724d50/w/bc0892382c09e9b2dfcc67a3/e/2406733a9ca8b432097167ae",
+        "label": "2025 robot",
+        "published_at": "https://www.chiefdelphi.com/t/1987-broncobots-2025-code-cad-resources-release/503504"
+      }
+    ],
+    "code_url": "https://github.com/FRCTeam1987/Robot2025_2"
+  },
+  {
+    "source_id": "2046-2025",
+    "team": "2046",
+    "team_name": "Bear Metal",
+    "season": 2025,
+    "title": "Bearacuda 2025 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/frc-bear-metal-2046-2025-robot-cad-release/501434",
+    "pdf_url": "https://drive.google.com/file/d/1fq75bSBZLJjol8hbebkFIQ_Z6XRlcxT1/view",
+    "sha256": "bfb2ffdb50241dce17223b4e898fd700023a2c72fb266dfd879696bd090c9c21",
+    "cad": [],
+    "code_url": null
+  },
+  {
+    "source_id": "2056-2025",
+    "team": "2056",
+    "team_name": "OP Robotics",
+    "season": 2025,
+    "title": "2025 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/team-2056-op-robotics-2025-technical-binder-release/502550",
+    "pdf_url": "https://2056.ca/wp-content/uploads/2025/05/OPR25-2056-Technical-Binder.pdf",
+    "sha256": "5f5738b38e819860c048710d2edc4084c9328906ed93e2c8e1ce1a131f50cc1c",
+    "cad": [],
+    "code_url": null
+  },
+  {
+    "source_id": "2141-2025",
+    "team": "2141",
+    "team_name": "Spartronics",
+    "season": 2025,
+    "title": "Phoenix 2025 Tech Binder",
+    "published_at": "https://www.chiefdelphi.com/t/2141-2025-robot-reveal-and-tech-binder/501139",
+    "pdf_url": "https://docs.google.com/document/d/12Ax_rTNF3deGD5lDWn4qsTlgvr_06fnttdxwM_Vsfag/edit",
+    "sha256": "7b4e8635ed96ae8281db62e9dd780e22de4771bb24d91b9ea844461810fb0610",
+    "cad": [],
+    "code_url": null
+  },
+  {
+    "source_id": "2220-2025",
+    "team": "2220",
+    "team_name": "Blue Twilight",
+    "season": 2025,
+    "title": "Moonwake 2025 Tech Binder",
+    "published_at": "https://www.chiefdelphi.com/t/team-2220-presents-moonwake/495406",
+    "pdf_url": "https://www.chiefdelphi.com/uploads/short-url/shMy07dKlF6pIHrzdVlMpHrmRZv.pdf",
+    "sha256": "4226db15864f8ede09778477cdf0a8e08ea109130e26c5d31e8dff22871e1508",
+    "cad": [
+      {
+        "platform": "onshape",
+        "url": "https://cad.onshape.com/documents/7896b49e96c8855f0c12cc66/w/ddfadf70f70a2e19a3fa31f6/e/8e2ca1d70cd4e0c239c33cb4",
+        "label": "Moonwake",
+        "published_at": "https://www.chiefdelphi.com/t/team-2220-presents-moonwake/495406"
+      }
+    ],
+    "code_url": null
+  },
+  {
+    "source_id": "2630-2025",
+    "team": "2630",
+    "team_name": "Thunderbolts",
+    "season": 2025,
+    "title": "2025 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/2630-thunderbolts-cad-and-tech-binder-release-2025/502713",
+    "pdf_url": "https://drive.google.com/file/d/1zWQ2TXOTLWmezDpXUqXqFXQiAqbpAiOY/view",
+    "sha256": "86b87ff189b09616d2894c9754a6762b2eb2322586e0b06d7bbc2a4b7f0b9d4f",
+    "cad": [
+      {
+        "platform": "onshape",
+        "url": "https://cad.onshape.com/documents/bde8569b42ec0f5af0d86515/w/70dc491032ae30438d5e4f62/e/cbec1b4943a19b44103068e8",
+        "label": "2025 robot",
+        "published_at": "https://www.chiefdelphi.com/t/2630-thunderbolts-cad-and-tech-binder-release-2025/502713"
+      }
+    ],
+    "code_url": null
+  },
+  {
+    "source_id": "2910-2025",
+    "team": "2910",
+    "team_name": "Jack in the Bot",
+    "season": 2025,
+    "title": "2025 Tech Brief",
+    "published_at": "https://www.chiefdelphi.com/t/2910-cad-and-tech-binder-release-2025/500310",
+    "pdf_url": "https://drive.google.com/file/d/1bjl1LJRS1vXOiLeVq6HdaQw0rmdQOUhk/view",
+    "sha256": "dbe369ef86b342411aeee815b099be6145c20400546cc5d89668d9853fce4856",
+    "cad": [
+      {
+        "platform": "onshape",
+        "url": "https://2910.onshape.com/documents/f33ab032b00dc4b711aa86a6/w/951c0955d38b370eab02b587/e/415a66cb7efdf4aba6199086",
+        "label": "2025 robot",
+        "published_at": "https://www.chiefdelphi.com/t/2910-cad-and-tech-binder-release-2025/500310"
+      }
+    ],
+    "code_url": null
+  },
+  {
+    "source_id": "3005-2025",
+    "team": "3005",
+    "team_name": "RoboChargers",
+    "season": 2025,
+    "title": "Relay 2025 Engineering Portfolio",
+    "published_at": "https://www.chiefdelphi.com/t/building-a-serial-excellence-in-engineering-team-3005-2025-fmc-presentation/505868",
+    "pdf_url": "https://www.chiefdelphi.com/uploads/short-url/fqtPgUhOlihuWQBACM0D0bt5pBA.pdf",
+    "sha256": "224ad8bb0657a5dadb53336e8a2ce8ca806fa2fcd6372ce9be30ce5ed36cdc3b",
+    "cad": [],
+    "code_url": null
+  },
+  {
+    "source_id": "3128-2025",
+    "team": "3128",
+    "team_name": "Aluminum Narwhals",
+    "season": 2025,
+    "title": "Gillbert 2025 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/3128-cad-and-tech-binder-release-2025/508990",
+    "pdf_url": "https://docs.google.com/document/d/1k0Ya8boKsEsrFMUdLPCUtXo2_MpsQimOTnCIZ76ztfU/edit",
+    "sha256": "703701caec560588d07c47baad401509c4c18ba0bcd56643398f7e08c07c0c14",
+    "cad": [
+      {
+        "platform": "onshape",
+        "url": "https://cad.onshape.com/documents/00ea27a90cec75eb80e2ea96/w/0107499ee3efe69934cc9f5d/e/a4703719d315ae179b4492ec",
+        "label": "Gillbert",
+        "published_at": "https://www.chiefdelphi.com/t/3128-cad-and-tech-binder-release-2025/508990"
+      }
+    ],
+    "code_url": null
+  },
+  {
+    "source_id": "3255-2025",
+    "team": "3255",
+    "team_name": "SuperNURDs",
+    "season": 2025,
+    "title": "2025 Championship Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/team-3255-supernurds-2025-cad-and-tech-binder-release/505208",
+    "pdf_url": "https://drive.google.com/file/d/11RfQa9RsRPdjMe9LD7Ecu3wjpW9tVzEO/view",
+    "sha256": "2e7da9fda66e713b92c5dcf9f7fa4d2a518a9680cd1433c1a3dac8f87d79549b",
+    "cad": [
+      {
+        "platform": "grabcad",
+        "url": "https://grabcad.com/library/frc-2025-robot-team-3255-the-supernurds-1",
+        "label": "2025 robot",
+        "published_at": "https://www.chiefdelphi.com/t/team-3255-supernurds-2025-cad-and-tech-binder-release/505208"
+      }
+    ],
+    "code_url": null
+  },
+  {
+    "source_id": "4607-2025",
+    "team": "4607",
+    "team_name": "C.I.S.",
+    "season": 2025,
+    "title": "Riptide 2025 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/4607-cad-and-tech-binder-release-2025/502451",
+    "pdf_url": "https://docs.google.com/document/d/1ShUO1PPDWOi6Vi6J4NvFOaCifT6RyoL0Ux1TuHmMCXE/edit",
+    "sha256": "923dee55eace82c3f380ae0ecf6bd78137afe9f8b4900057acd7f30278fa8b69",
+    "cad": [
+      {
+        "platform": "onshape",
+        "url": "https://cad.onshape.com/documents/f946fde07d490e2dc2e9f484/w/ad8e70420e71a5867e6a7b76/e/f09b38e441f44ae1702b4329",
+        "label": "2025 robot",
+        "published_at": "https://www.chiefdelphi.com/t/4607-cad-and-tech-binder-release-2025/502451"
+      }
+    ],
+    "code_url": "https://github.com/FRC4607/Comp-Bot-2025-Phantom"
+  },
+  {
+    "source_id": "4738-2025",
+    "team": "4738",
+    "team_name": "Patribots",
+    "season": 2025,
+    "title": "2025 Reefscape Tech Binder",
+    "published_at": "https://www.chiefdelphi.com/t/team-4738-patribots-2025-cad-code-and-tech-binder-release/505915",
+    "pdf_url": "https://drive.google.com/file/d/1Cta5ntbOweSLnjcOO8QQQw73xIW9NHFJ/view",
+    "sha256": "eed91ce149af33c60484e50c060d76457008d3878faf7385a8f725d2346ff21e",
+    "cad": [
+      {
+        "platform": "onshape",
+        "url": "https://cad.onshape.com/documents/badb03a49f4a9d062e02a00c/w/220fc21e47628fa395a1f5a1/e/51671d3c0c285f42fe2e8c5a",
+        "label": "2025 robot",
+        "published_at": "https://www.chiefdelphi.com/t/team-4738-patribots-2025-cad-code-and-tech-binder-release/505915"
+      }
+    ],
+    "code_url": "https://github.com/Patribots4738/Reefscape2025"
+  },
+  {
+    "source_id": "4739-2025",
+    "team": "4739",
+    "team_name": "Normanhurst Nitro",
+    "season": 2025,
+    "title": "Jet Stream 2025 Tech Binder",
+    "published_at": "https://www.chiefdelphi.com/t/4739-normanhurst-nitro-cad-tech-binder-release-2025/500353",
+    "pdf_url": "https://drive.google.com/file/d/1bJP1nX_Q9i9UY95M03v3kNTM1VtR3RrZ/view",
+    "sha256": "4d85607ead3fb35237ed163128a30023f36a23c8e297fdfa4eb33d0edcb5547f",
+    "cad": [
+      {
+        "platform": "onshape",
+        "url": "https://cad.onshape.com/documents/2d88ff632ab23cad0176800f/w/322c68f9ffa2beb56f0f39d9/e/a1788c7ebd650f3825d908ae",
+        "label": "Jet Stream",
+        "published_at": "https://www.chiefdelphi.com/t/4739-normanhurst-nitro-cad-tech-binder-release-2025/500353"
+      }
+    ],
+    "code_url": null
+  },
+  {
+    "source_id": "4788-2025",
+    "team": "4788",
+    "team_name": "Can't Control",
+    "season": 2025,
+    "title": "Gup-X 2025 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/4788-cant-control-cad-code-and-technical-outreach-documentation-release/505358",
+    "pdf_url": "https://docs.google.com/document/d/1jb24M_l4FySvr9jX5y4oytgloMY2w2lXyGfCmUD4C7Y/edit",
+    "sha256": "f69cb2a61e30b4cbea4e8a56e7a94c564f01de1cdfb3f600f7faf3401a124239",
+    "cad": [
+      {
+        "platform": "onshape",
+        "url": "https://cad.onshape.com/documents/7680c94226800101d541d908/w/f667f7a36a15688f7555cd83/e/a3ef2a431e7a17222a66b4a5",
+        "label": "Gup-X",
+        "published_at": "https://www.chiefdelphi.com/t/4788-cant-control-cad-code-and-technical-outreach-documentation-release/505358"
+      }
+    ],
+    "code_url": "https://github.com/CurtinFRC/2025-Reefscape"
+  },
+  {
+    "source_id": "5419-2025",
+    "team": "5419",
+    "team_name": "Berkelium",
+    "season": 2025,
+    "title": "Argonaut 2025 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/berkelium-5419-cad-and-code-release-2025/502275",
+    "pdf_url": "https://drive.google.com/file/d/1DmX770w0dYkSdFfwkm7XNc3F_L_8GoeQ/view",
+    "sha256": "b561fceb335534968e94b42fdc71812725b2aaba28e46d1894931e0ebee96323",
+    "cad": [
+      {
+        "platform": "onshape",
+        "url": "https://cad.onshape.com/documents/cbac4d341fde187d6a3df2dd/w/671a22ea8fa734b50685197f/e/7de17960ad8b4f3431fbf947",
+        "label": "Argonaut",
+        "published_at": "https://www.chiefdelphi.com/t/berkelium-5419-cad-and-code-release-2025/502275"
+      }
+    ],
+    "code_url": "https://github.com/team5419/frc-2025-public"
+  },
+  {
+    "source_id": "5460-2025",
+    "team": "5460",
+    "team_name": "Strike Zone",
+    "season": 2025,
+    "title": "Titan 2025 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/5460-strike-zone-2025-reveal-cad-and-tech-binder-release/493541/14",
+    "pdf_url": null,
+    "sha256": "af2ebf7bbcaca33359bab85b60876fa1e28aaa13731c9fd36bba95b0dd549eea",
+    "cad": [
+      {
+        "platform": "onshape",
+        "url": "https://cad.onshape.com/documents/d41ce7cc4ba2400ebd24d1d9/w/79e47ccff8ff6422ec562a86/e/13558d082f98b072d1624b4d",
+        "label": "Titan",
+        "published_at": "https://www.chiefdelphi.com/t/5460-strike-zone-2025-reveal-cad-and-tech-binder-release/493541/14"
+      }
+    ],
+    "code_url": null
+  },
+  {
+    "source_id": "6418-2025",
+    "team": "6418",
+    "team_name": "The Missfits",
+    "season": 2025,
+    "title": "Dynamene 2025 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/6418-the-missfits-2025-cad-code-tech-binder-release/503402",
+    "pdf_url": "https://drive.google.com/file/d/1ncEeB38oO-8_UJ-OCm5JE8Y6Rh8QBd2L/view",
+    "sha256": "fc28c8c7f87b18ae6cff217c26c6ff796d5d113de86bba2bcfeda7ec142e40c7",
+    "cad": [
+      {
+        "platform": "onshape",
+        "url": "https://cad.onshape.com/documents/c1b673f3acfe645a6d73e829/w/8eec9f0599afe229e7f6ff7f/e/f3291725983b80b089b2a207",
+        "label": "Dynamene",
+        "published_at": "https://www.chiefdelphi.com/t/6418-the-missfits-2025-cad-code-tech-binder-release/503402"
+      }
+    ],
+    "code_url": "https://github.com/missfits/Robot-Code-2025"
+  },
+  {
+    "source_id": "6459-2025",
+    "team": "6459",
+    "team_name": "AG Robotik",
+    "season": 2025,
+    "title": "Mercan 2025 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/team-6459-ag-robotik-2025-technical-binder/503011",
+    "pdf_url": "https://www.chiefdelphi.com/uploads/short-url/pn5bDu0NDpM7tbJ6zPd5gmSQpBG.pdf",
+    "sha256": "da1f0787fad5858d942a6846ce8404bf5c05395b95aa2ecafbbfd4e43917963e",
+    "cad": [],
+    "code_url": null
+  },
+  {
+    "source_id": "6800-2025",
+    "team": "6800",
+    "team_name": "Valor",
+    "season": 2025,
+    "title": "Deadlock 2025 Tech Packet",
+    "published_at": "https://www.chiefdelphi.com/t/frc-6800-valor-2025-robot-deadlock-cad-release/508432",
+    "pdf_url": "https://drive.google.com/file/d/1LWpjPtQdhdbO1CUU6nHB-hTl8v_2oW0n/view",
+    "sha256": "f8953b30bab50ccabc7286e8e04bf768e936f6d424338eb295c900900e0377c3",
+    "cad": [
+      {
+        "platform": "onshape",
+        "url": "https://cad.onshape.com/documents/67f3e57c8ef75973c9246f1e/w/c9cec5723ccd1ba51d37ca8e/e/6c8acd04ad6df5ed7c598723",
+        "label": "Deadlock",
+        "published_at": "https://www.chiefdelphi.com/t/frc-6800-valor-2025-robot-deadlock-cad-release/508432"
+      }
+    ],
+    "code_url": null
+  },
+  {
+    "source_id": "8159-2025",
+    "team": "8159",
+    "team_name": "Golden Horn",
+    "season": 2025,
+    "title": "Serpentheim 2025 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/team-8159-golden-horn-2025-technical-binder/501143",
+    "pdf_url": "https://drive.google.com/file/d/1I9JjKlrd1uDovuyaAy-xXtOK8m-mymXD/view",
+    "sha256": "9e032dea7fd1088dc674854dd9c6e6e555b324711e39015a553b7b067b2e5a65",
+    "cad": [],
+    "code_url": null
+  },
+  {
+    "source_id": "8276-2025",
+    "team": "8276",
+    "team_name": "Optron",
+    "season": 2025,
+    "title": "Godzilla 2025 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/team-8276-optron-reefscape-technical-binder-and-cad/507737",
+    "pdf_url": "https://drive.google.com/file/d/1W9LKeFd_nKSvoLnYNQOAxTI54Gm6BBLk/view",
+    "sha256": "93f4874c0931676ab09c04c08b6c521831f4a79058fe72be09434b4a19955223",
+    "cad": [
+      {
+        "platform": "other",
+        "url": "https://drive.google.com/file/d/189w8kSdZ13eoty2RmhbvJXZiaWBdvdgl/view",
+        "label": "Godzilla",
+        "published_at": "https://www.chiefdelphi.com/t/team-8276-optron-reefscape-technical-binder-and-cad/507737"
+      }
+    ],
+    "code_url": "https://github.com/Optron8276/2025-robot-code.git"
+  },
+  {
+    "source_id": "8744-2025",
+    "team": "8744",
+    "team_name": "Leviathans",
+    "season": 2025,
+    "title": "2025 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/8744-leviathans-2025-cad-code-tech-binder-release/503156",
+    "pdf_url": "https://www.chiefdelphi.com/uploads/short-url/yigqot2KP8YKPPxKe07QLBFcaYn.pdf",
+    "sha256": "28119acc6c5a3181691179ee96b7a89abfabff508113f85cf976f172f0874f8b",
+    "cad": [
+      {
+        "platform": "onshape",
+        "url": "https://cad.onshape.com/documents/1ec60543f6c64fe6f156b686/w/63d9b0677ccf03c9de94724a/e/2b91a404c23bb316d9453df2",
+        "label": "2025 robot",
+        "published_at": "https://www.chiefdelphi.com/t/8744-leviathans-2025-cad-code-tech-binder-release/503156"
+      }
+    ],
+    "code_url": "https://github.com/FRC-Team8744/2025CompetitionCodeBase"
+  },
+  {
+    "source_id": "9450-2025",
+    "team": "9450",
+    "team_name": "Velocity Raptors",
+    "season": 2025,
+    "title": "Mamenchisaurus 2025 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/9450-tech-binder-cad-impact-release-2025/506694",
+    "pdf_url": "https://www.chiefdelphi.com/uploads/short-url/3gB5ahUJnQXP8mOLS4oUmW6KPJC.pdf",
+    "sha256": "7fec7a8f1eac7ca787b2fb7b37b7c8cda5efcecb36ea01b34ce1e618e33070e9",
+    "cad": [
+      {
+        "platform": "onshape",
+        "url": "https://cad.onshape.com/documents/c6bdaca3cbc3776b8be92803/w/47ba54efd563415a6d66fac4/e/880e554f6b74d64731782793",
+        "label": "2025 robot",
+        "published_at": "https://www.chiefdelphi.com/t/9450-tech-binder-cad-impact-release-2025/506694"
+      }
+    ],
+    "code_url": "https://github.com/FIRSTRoboticsTeam9450/Reefscape"
+  },
+  {
+    "source_id": "254-2026",
+    "team": "254",
+    "team_name": "The Cheesy Poofs",
+    "season": 2026,
+    "title": "Overload 2026 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/team-254-presents-overload/516252",
+    "pdf_url": "https://media.team254.com/2026/12/c0cb3d22-2026-technical-binder.pdf",
+    "sha256": "d79faa432de8a934fa2f59aff6b60bf07307761fb7d516817fd308d283b38ffc",
+    "cad": [],
+    "code_url": null
+  },
+  {
+    "source_id": "341-2026",
+    "team": "341",
+    "team_name": "Miss Daisy",
+    "season": 2026,
+    "title": "Miss Daisy XXIV 2026 Robot Design Process",
+    "published_at": "https://www.chiefdelphi.com/t/team-341-miss-daisy-2026-cad-code-and-documentation-release/521088",
+    "pdf_url": "https://drive.google.com/file/d/1y0sSbxzhdr3eIkk9ITZE0bLkUDm9M48Z/view",
+    "sha256": "68130129cd664d86cbd9b110086809b62421e2411aaf8bb36811fb2a03e1d0f1",
+    "cad": [
+      {
+        "platform": "onshape",
+        "url": "https://cad.onshape.com/documents/412a0db47e00e2399ebca57e/w/b607133da9f21b6baa148170/e/e3c2dacd85e82dde2bb28dd9",
+        "label": "Miss Daisy XXIV",
+        "published_at": "https://www.chiefdelphi.com/t/team-341-miss-daisy-2026-cad-code-and-documentation-release/521088"
+      }
+    ],
+    "code_url": "https://github.com/Team341/FRC2026-Public"
+  },
+  {
+    "source_id": "359-2026",
+    "team": "359",
+    "team_name": "Hawaiian Kids",
+    "season": 2026,
+    "title": "Poi Pounder XXVII 2026 Technical Booklet",
+    "published_at": "https://www.chiefdelphi.com/t/team-359-hawaiian-kids-2026-cad-release-q-a/521575",
+    "pdf_url": "https://drive.google.com/file/d/1z4DsBEDFiEgbr-iNJ7ynQ7vQes3EpkM2/view",
+    "sha256": "c5073e1243ec76feddc4510992ed5743b3ee8a714d05c675e4baf0794a6c3ee3",
+    "cad": [
+      {
+        "platform": "onshape",
+        "url": "https://cad.onshape.com/documents/35224a4c458071af6493e731/w/90f22522cb903c559f49ab11/e/6e5c04726aaa7861a47a10ef",
+        "label": "Poi Pounder XXVII V1",
+        "published_at": "https://www.chiefdelphi.com/t/team-359-hawaiian-kids-2026-cad-release-q-a/521575"
+      }
+    ],
+    "code_url": null
+  },
+  {
+    "source_id": "484-2026",
+    "team": "484",
+    "team_name": "Roboforce",
+    "season": 2026,
+    "title": "2026 Rebuilt Manual",
+    "published_at": "https://www.chiefdelphi.com/t/team-484-roboforce-2026-cad-code-and-documentation-release/526431",
+    "pdf_url": "https://team484.org/wp-content/uploads/2026/11/Welcome-Team-484s-2026-REBUILT-Manual.pdf",
+    "sha256": "1089d8622a11710e5f03936f58631414c16d487daa819f1574b982118a1f0450",
+    "cad": [
+      {
+        "platform": "onshape",
+        "url": "https://cad.onshape.com/documents/014445f10a627ff1f751ef2a/w/38f75d79e0d9455588937cd5/e/d8d580474a0e9a39a07003b8",
+        "label": "2026 robot",
+        "published_at": "https://www.chiefdelphi.com/t/team-484-roboforce-2026-cad-code-and-documentation-release/526431"
+      }
+    ],
+    "code_url": null
+  },
+  {
+    "source_id": "687-2026",
+    "team": "687",
+    "team_name": "The Nerd Herd",
+    "season": 2026,
+    "title": "Kirby 2026 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/team-687-nerd-herd-2026-robot-cad-technical-binder-release/525220",
+    "pdf_url": "https://drive.google.com/file/d/1Mlh5dOqGkzYax8vMrcpOHL-LcI0M8w2m/view",
+    "sha256": "4eddb5fae60399077f4a1a7c6559234fc826128664cb5507a00934f167fc8870",
+    "cad": [
+      {
+        "platform": "onshape",
+        "url": "https://cad.onshape.com/documents/39735d3dcd8e9d568970821e/w/f3448b9cfbbf94633fde1bb2/e/3368efe31354a1d5078c8252",
+        "label": "Kirby",
+        "published_at": "https://www.chiefdelphi.com/t/team-687-nerd-herd-2026-robot-cad-technical-binder-release/525220"
+      }
+    ],
+    "code_url": null
+  },
+  {
+    "source_id": "1156-2026",
+    "team": "1156",
+    "team_name": "Under Control",
+    "season": 2026,
+    "title": "Tempest 2026 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/team-1156-under-control-2026-cad-and-tech-binder-release-2026/521414",
+    "pdf_url": "https://drive.google.com/file/d/13m99G9IaGy0krB6GyQZ5YjCjv0KWMJg-/view",
+    "sha256": "9cc3aa7d79c3a46321db531193d02d5dcbbf7930b01e0ec1cd4d13648b97ea70",
+    "cad": [
+      {
+        "platform": "onshape",
+        "url": "https://cad.onshape.com/documents/96bff94aa06158572d9954cd/w/156a28a4c439f1f7e5f3bf04/e/3a4d945dab8b9e666f1c061c",
+        "label": "Tempest",
+        "published_at": "https://www.chiefdelphi.com/t/team-1156-under-control-2026-cad-and-tech-binder-release-2026/521414"
+      }
+    ],
+    "code_url": null
+  },
+  {
+    "source_id": "1391-2026",
+    "team": "1391",
+    "team_name": "The Metal Moose",
+    "season": 2026,
+    "title": "2026 Engineering Notebook",
+    "published_at": "https://www.chiefdelphi.com/t/1391-the-metal-moose-2026-engineering-notebook/521539",
+    "pdf_url": "https://drive.google.com/file/d/1LGr6uUNnxMa78sCnSdZ8v5IAw2XfPzRc/view",
+    "sha256": "da3c71bd85aec048f423348b6d84919ecabaa48b7a83d95616281bdcf1af7ac3",
+    "cad": [],
+    "code_url": null
+  },
+  {
+    "source_id": "1577-2026",
+    "team": "1577",
+    "team_name": "Steampunk",
+    "season": 2026,
+    "title": "Cerberus 2026 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/steampunk-1577-2026-cad-and-technical-binder-release/521240",
+    "pdf_url": "https://drive.google.com/file/d/1xpRnucjwM9z327XjzVIGHZOUAYZQPita/view",
+    "sha256": "60c3dbb090b9c8da310f88bb4595a920dd502de2feeb993d3990a3682ead2916",
+    "cad": [
+      {
+        "platform": "onshape",
+        "url": "https://cad.onshape.com/documents/8696cb6a61ccc1ae0e443358/w/d5c5b493b6c4def6ed5413c9/e/a1237d2e35b95c3ac75679db",
+        "label": "Cerberus",
+        "published_at": "https://www.chiefdelphi.com/t/steampunk-1577-2026-cad-and-technical-binder-release/521240"
+      }
+    ],
+    "code_url": null
+  },
+  {
+    "source_id": "1601-2026",
+    "team": "1601",
+    "team_name": "Quantum Samurai",
+    "season": 2026,
+    "title": "Linguist 2026 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/team-1601-quantum-samurai-2026-rebuilt-off-season-build-thread-robot-cad-tech-binder/522131",
+    "pdf_url": "https://drive.google.com/file/d/1ZUi19Ty8cCTYoLDJtG0KWSzDuLGF5pq7/view",
+    "sha256": "c4ac623fc8802f04939797cf1ef479c4016da82770a3a458fd21a286d4ca052d",
+    "cad": [
+      {
+        "platform": "onshape",
+        "url": "https://cad.onshape.com/documents/29a0d7a8d04dfbb903b22de3/w/3922746acc50a3ef25b7c7f7/e/8450d04c1e1660e16435d645",
+        "label": "Linguist",
+        "published_at": "https://www.chiefdelphi.com/t/team-1601-quantum-samurai-2026-rebuilt-off-season-build-thread-robot-cad-tech-binder/522131"
+      }
+    ],
+    "code_url": null
+  },
+  {
+    "source_id": "1710-2026",
+    "team": "1710",
+    "team_name": "The Ravonics Revolution",
+    "season": 2026,
+    "title": "Downpour 2026 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/frc-1710-resources/520754",
+    "pdf_url": "https://www.chiefdelphi.com/uploads/short-url/hWWcWFL4d7AHaHHrAwDLbtJO2Gq.pdf",
+    "sha256": "3c656170bb72724787a527f62b59eefffb9e1f28a35da1dcbd2d618ae0020877",
+    "cad": [
+      {
+        "platform": "autodesk",
+        "url": "https://students62845.autodesk360.com/g/shares/SH28cd1QT2badd0ea72b4a6f7c3a54c406b6",
+        "label": "Downpour",
+        "published_at": "https://www.chiefdelphi.com/t/frc-1710-resources/520754"
+      }
+    ],
+    "code_url": "https://github.com/frc-Team-1710/2026-Robot"
+  },
+  {
+    "source_id": "2046-2026",
+    "team": "2046",
+    "team_name": "Bear Metal",
+    "season": 2026,
+    "title": "Bearricade Mk.II 2026 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/2046-cad-and-tech-binder-release-2026/523823",
+    "pdf_url": "https://drive.google.com/file/d/1YBlY312kMTiV29boVv6xRt87foDIU9lk/view",
+    "sha256": "a0e276cc477c4ca8fb136c678efdc888d4492c75f84b13e77da2445b3e42aa3e",
+    "cad": [
+      {
+        "platform": "other",
+        "url": "https://drive.google.com/file/d/1heATIApMaUC-STLuVx7_C361IcmWv8U0/view",
+        "label": "Bearricade Mk.II",
+        "published_at": "https://www.chiefdelphi.com/t/2046-cad-and-tech-binder-release-2026/523823"
+      }
+    ],
+    "code_url": null
+  },
+  {
+    "source_id": "2056-2026",
+    "team": "2056",
+    "team_name": "OP Robotics",
+    "season": 2026,
+    "title": "Desperate Measures 2026 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/team-2056-op-robotics-2026-technical-binder-release/525183",
+    "pdf_url": "https://2056.ca/wp-content/uploads/2026/10/OPR26-B-2056-Technical-Binder.pdf",
+    "sha256": "bf8251682ee9af0fef69e421cb5c19757fbd0df70600043589a7a961f0258938",
+    "cad": [],
+    "code_url": null
+  },
+  {
+    "source_id": "2910-1-2026",
+    "team": "2910",
+    "team_name": "Jack in the Bot",
+    "season": 2026,
+    "title": "Blitz 2026 Tech Brief",
+    "published_at": "https://www.chiefdelphi.com/t/2910-cad-and-tech-binder-release-2026/521705",
+    "pdf_url": "https://drive.google.com/file/d/1jPf-aOGhz0dntoAgahFBgRhJiJv9rGpj/view",
+    "sha256": "6782f8fa4447588eedfc8a96a39c7027ba8650e2c4579c427bd0a4ce09df9bc5",
+    "cad": [
+      {
+        "platform": "onshape",
+        "url": "https://2910.onshape.com/documents/28894ad47d9c63a665e2a36b/w/078272beb4618ea6cffc78e0/e/aea9a72f86f273a5a9484208",
+        "label": "Blitz",
+        "published_at": "https://www.chiefdelphi.com/t/2910-cad-and-tech-binder-release-2026/521705"
+      }
+    ],
+    "code_url": null
+  },
+  {
+    "source_id": "2910-2-2026",
+    "team": "2910",
+    "team_name": "Jack in the Bot",
+    "season": 2026,
+    "title": "Re•Blitz 2026 Tech Brief",
+    "published_at": "https://www.chiefdelphi.com/t/2910-cad-and-tech-binder-release-2026/521705",
+    "pdf_url": "https://drive.google.com/file/d/1r-6zR4afbr_BpeZfWwcM5XL1N74FjScI/view",
+    "sha256": "5e7159cec66e81e3d398b745f4737ac24d1414316523cdb19b5c95ad657f9cff",
+    "cad": [
+      {
+        "platform": "onshape",
+        "url": "https://2910.onshape.com/documents/dfb391aac173a4555d00a5b5/w/3dc64f602735252892b0e47b/e/6c654da4eb6b1710fb0900bd",
+        "label": "Re•Blitz",
+        "published_at": "https://www.chiefdelphi.com/t/2910-cad-and-tech-binder-release-2026/521705"
+      }
+    ],
+    "code_url": null
+  },
+  {
+    "source_id": "3476-2026",
+    "team": "3476",
+    "team_name": "Code Orange",
+    "season": 2026,
+    "title": "Sandspit 1 2026 Tech Binder",
+    "published_at": "https://www.chiefdelphi.com/t/code-orange-3476-cad-and-code-release-2026/526692",
+    "pdf_url": "https://docs.google.com/presentation/d/1P7u-iTwK-KeYLVTReezYYPKbNFcqFzyHWfdAJ9noxVc/edit",
+    "sha256": "89cabdf9bbe7a4173e4b0ce4259833c7ea6d345f04c1645126302c213d9502e3",
+    "cad": [
+      {
+        "platform": "onshape",
+        "url": "https://cad.onshape.com/documents/262f52ab69f92290c8eeccff/w/fa2383b0f094c478ff2a6239/e/dc4283df5fee3380364c740e",
+        "label": "Sandspit 1",
+        "published_at": "https://www.chiefdelphi.com/t/code-orange-3476-cad-and-code-release-2026/526692"
+      }
+    ],
+    "code_url": "https://github.com/FRC3476/FRC-2026-Public"
+  },
+  {
+    "source_id": "4946-2026",
+    "team": "4946",
+    "team_name": "The Alpha Dogs",
+    "season": 2026,
+    "title": "2026 Engineering Report",
+    "published_at": "https://www.chiefdelphi.com/t/4946-the-alpha-dogs-2026-cad-and-documentation-release/521568",
+    "pdf_url": "https://www.chiefdelphi.com/uploads/short-url/nWiDkvSQfQe6ZgjU9INeJJjfAMB.pdf",
+    "sha256": "0dce902dfde917eeb695ae26f177f6387f425ed85f5f44969db8338e83b3a46a",
+    "cad": [
+      {
+        "platform": "onshape",
+        "url": "https://cad.onshape.com/documents/705d953d40f0cc3373a8313b/w/deefd59a3b22618d064531b8/e/eec4de188759a18321ec20c9",
+        "label": "2026 robot",
+        "published_at": "https://www.chiefdelphi.com/t/4946-the-alpha-dogs-2026-cad-and-documentation-release/521568"
+      }
+    ],
+    "code_url": null
+  },
+  {
+    "source_id": "5119-2026",
+    "team": "5119",
+    "team_name": "Team STEAM",
+    "season": 2026,
+    "title": "2026 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/frc-5119-team-steam-2026-build-thread-open-alliance/507554/18",
+    "pdf_url": "https://www.chiefdelphi.com/uploads/short-url/5lNDwHj3nYKiBDyKRHLK2q11mPe.pdf",
+    "sha256": "d85e0ead72460ae443a34fad1cc6fe93e02b72bb4bc2d0ad7a508a3ad144cd83",
+    "cad": [
+      {
+        "platform": "onshape",
+        "url": "https://cad.onshape.com/documents/c779d3c4d0c3035c8c9562ed/w/acec64bd1301b4885abdd252/e/d0b0c28857349375fccfdcd5",
+        "label": "2026 robot",
+        "published_at": "https://www.chiefdelphi.com/t/frc-5119-team-steam-2026-build-thread-open-alliance/507554"
+      }
+    ],
+    "code_url": null
+  },
+  {
+    "source_id": "6800-1-2026",
+    "team": "6800",
+    "team_name": "Valor",
+    "season": 2026,
+    "title": "Downpour 2026 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/frc-6800-valor-2026-robot/515759",
+    "pdf_url": "https://www.chiefdelphi.com/uploads/short-url/aiIYU0Pv6kleLK5yW5mDDAaE2n9.pdf",
+    "sha256": "6356ccdbc84dcd0ea76bfe1e974d518323f41a8c807eb9f5f88ca2fc3d75c70c",
+    "cad": [
+      {
+        "platform": "onshape",
+        "url": "https://cad.onshape.com/documents/15cd41462dc24ff986a4e549/w/1b79a7ae373e0026664ccfff/e/8fdecbfb5ab3c774cb6a4551",
+        "label": "Downpour",
+        "published_at": "https://www.chiefdelphi.com/t/frc-6800-valor-2026-robot-cad-release/520715"
+      }
+    ],
+    "code_url": null
+  },
+  {
+    "source_id": "6800-2-2026",
+    "team": "6800",
+    "team_name": "Valor",
+    "season": 2026,
+    "title": "Downpour 2026 Tech Packet (championship)",
+    "published_at": "https://www.chiefdelphi.com/t/frc-6800-valor-2026-robot-cad-release/520715",
+    "pdf_url": "https://drive.google.com/file/d/11rQrMwCIseY18JbKFytGLXSd__x1JP1S/view",
+    "sha256": "dc4202c4b3be0b1cbbaf2365a458337cd98baa6480f03e0d7a6afbe18ff18c69",
+    "cad": [
+      {
+        "platform": "onshape",
+        "url": "https://cad.onshape.com/documents/15cd41462dc24ff986a4e549/w/1b79a7ae373e0026664ccfff/e/8fdecbfb5ab3c774cb6a4551",
+        "label": "Downpour",
+        "published_at": "https://www.chiefdelphi.com/t/frc-6800-valor-2026-robot-cad-release/520715"
+      }
+    ],
+    "code_url": null
+  },
+  {
+    "source_id": "7520-2026",
+    "team": "7520",
+    "team_name": "Team Minekee",
+    "season": 2026,
+    "title": "Cinnamon Roll 2026 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/team-minekee-7520-2026-offseason-build-blog/521241/14",
+    "pdf_url": "https://docs.google.com/presentation/d/1ZWmLNjHmG73Wu5Rs9eNw69FLYU-wQTaPXE_Uc3jTFhE/edit",
+    "sha256": "a76a3385c8b83ef7e08e8dcc6b5034eba09d126c7e74a208909646faf1eb9230",
+    "cad": [],
+    "code_url": null
+  },
+  {
+    "source_id": "9450-1-2026",
+    "team": "9450",
+    "team_name": "Velocity Raptors",
+    "season": 2026,
+    "title": "Titan (V2) 2026 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/9450-rebuilt-2026-cad-tech-binder-release/525782",
+    "pdf_url": "https://drive.google.com/file/d/1I1x5dbJW0XXahKIJdlUMf6eKcPCvJggN/view",
+    "sha256": "4df509777558a81fff259121aa74a5fe329ac3bda7b17f5df9829c284602a501",
+    "cad": [],
+    "code_url": null
+  },
+  {
+    "source_id": "9450-2-2026",
+    "team": "9450",
+    "team_name": "Velocity Raptors",
+    "season": 2026,
+    "title": "Loosan (V3) 2026 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/9450-rebuilt-2026-cad-tech-binder-release/525782",
+    "pdf_url": "https://drive.google.com/file/d/1KlG5FO5osrD7VAjZXaZ4kh24g-n7dxys/view",
+    "sha256": "e530a5b6655f61745a7c86b041a070cc16b0680f28bfaf9b1f30c1ef1fc6f1f3",
+    "cad": [
+      {
+        "platform": "onshape",
+        "url": "https://cad.onshape.com/documents/bab97f787066943a919e386f/w/14eb455dc3e4bc82191ab6be/e/17a5a1349963c9302b4772ac",
+        "label": "Loosan (V3)",
+        "published_at": "https://www.chiefdelphi.com/t/9450-rebuilt-2026-cad-tech-binder-release/525782"
+      }
+    ],
+    "code_url": null
+  },
+  {
+    "source_id": "10542-2026",
+    "team": "10542",
+    "team_name": "Eagle Warriors",
+    "season": 2026,
+    "title": "2026 Technical Binder",
+    "published_at": "https://www.chiefdelphi.com/t/2026-eagle-warriors-10542-resources-updates/520319/2",
+    "pdf_url": "https://www.chiefdelphi.com/uploads/short-url/wLN2Mf6QmOXKTVkSxHtZV4wpqKv.pdf",
+    "sha256": "13844514adc3ebb60fd61231175b77f67033907eff76b742f24799007f5459d3",
+    "cad": [],
+    "code_url": null
+  }
+]

@@ -36,12 +36,10 @@ abstains. Team, year, source, and mechanism filters are exact.
 cp .env.example .env
 # set VOYAGE_API_KEY and ANTHROPIC_API_KEY
 docker compose up -d qdrant
+docker compose run --rm -v ./data:/app/data ingest python -m app.catalog.fetch
 docker compose run --rm ingest
 docker compose up api
 ```
-
-Optionally add `data/sources.json` as a filename-to-URL map so results keep each binder's original
-URL.
 
 ```bash
 curl -X POST http://localhost:8000/search \
@@ -62,6 +60,31 @@ usage through Convex.
 | `GET /pages/{source_pdf}/{page}` | One page with its summary, text, and image URLs |
 | `GET /pages/{source_pdf}/{page}/text` | Page text only |
 | `GET /images/...` | Page renders and figures |
+
+## Binder catalog
+
+`catalog/binders.json` lists every published binder with its team, season, release post, PDF URL,
+sha256, and the CAD links the team shared. PDFs are never committed.
+
+```bash
+python -m app.catalog.fetch
+```
+
+This downloads the binders `DATA_DIR` is missing, one at a time, and keeps a file only if its sha256
+matches. It never replaces a file that is already there, and exits 1 if a download fails or a file
+is different. Binders whose PDF is no longer public are listed so you can copy them in. Google Docs
+and Slides are exported when downloaded, so those entries stop matching if the team edits the
+document or Google changes its PDF renderer. Google also returns slightly different files for some
+decks, such as `3476-2026`, so run the command again before treating one as changed. Read the new
+export before updating its sha256.
+
+Ingestion takes team, season, and source URL from the catalog. A PDF with no entry, or one whose
+sha256 differs from its entry, is still indexed, with team and season read from its filename and no
+source URL.
+
+To add a binder, append an entry whose `source_id` is `<team>-<season>`, or `<team>-<part>-<season>`
+when a team published several that season. Record only what the team made public, and set
+`published_at` to the page where the team shared it.
 
 ## Hosted MCP
 
