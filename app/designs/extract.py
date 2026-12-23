@@ -230,6 +230,9 @@ class DesignExtractor:
                 (pages, plan, planned)
                 for pages, plan in zip(binders, plans, strict=True)
                 for planned in plan.mechanisms
+                # A record is a mechanism on the robot. An idea that was only ever a prototype stays
+                # in the plan, so that no other record claims it, but gets no record.
+                if planned.pages
             ]
             outputs = _settle(pool, lambda job: self.describe(*job), jobs)
         results = []
