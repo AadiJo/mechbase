@@ -1,0 +1,1942 @@
+{
+ "name": "pages-dev",
+ "system": "pages",
+ "split": "dev",
+ "filters": false,
+ "index": "frc_pages_20261221034504",
+ "budgets": [
+  1000,
+  2000,
+  6000
+ ],
+ "judge_model": "claude-opus-5-6",
+ "judge_dollars": 0.0,
+ "questions_sha256": "87a3b3034ee9be683a5e332f93027881c1cc4ca7d9afc8522f66fa2669c889f4",
+ "summary": {
+  "questions": 25,
+  "score": 0.8556,
+  "score_by_budget": {
+   "1000": 0.78,
+   "2000": 0.8867,
+   "6000": 0.9
+  },
+  "answerable": 0.8757,
+  "unanswerable": 0.75,
+  "false_abstentions": 0,
+  "citation": 1.0,
+  "wrong_context": 0.2876,
+  "robots_covered": 0.8889,
+  "hits_delivered": 7.2857,
+  "tokens_delivered": 4076.7143,
+  "latency_p50_ms": 269.6,
+  "by_type": {
+   "lookup": 1.0,
+   "visual": 1.0,
+   "spec": 1.0,
+   "best": 0.5556,
+   "comparison": 0.6852,
+   "iteration": 0.7778,
+   "cad": 0.963,
+   "unanswerable": 0.75
+  }
+ },
+ "rows": [
+  {
+   "id": "lookup-01",
+   "type": "lookup",
+   "question": "under the bumper intake for Crescendo notes",
+   "score": 1.0,
+   "score_by_budget": {
+    "1000": 1.0,
+    "2000": 1.0,
+    "6000": 1.0
+   },
+   "abstained": false,
+   "facts": [
+    {
+     "source_id": "254-2024",
+     "fact": "254's front roller uses 2 in mecanum wheels to funnel notes in from the sides",
+     "found": true,
+     "citation": 1.0
+    },
+    {
+     "source_id": "2056-2024",
+     "fact": "2056 mounts kicker wheels on a custom front swerve module",
+     "found": true,
+     "citation": 1.0
+    }
+   ],
+   "wrong_context": 0.0,
+   "right_robots": 2,
+   "robots": 2,
+   "uses_image_only_binder": false,
+   "delivered": [
+    {
+     "source_id": "254-2024",
+     "pages": [
+      11
+     ],
+     "tokens": 739
+    },
+    {
+     "source_id": "2056-2024",
+     "pages": [
+      8
+     ],
+     "tokens": 833
+    },
+    {
+     "source_id": "254-2024",
+     "pages": [
+      8
+     ],
+     "tokens": 866
+    },
+    {
+     "source_id": "2056-2024",
+     "pages": [
+      6
+     ],
+     "tokens": 635
+    },
+    {
+     "source_id": "2056-2024",
+     "pages": [
+      4
+     ],
+     "tokens": 739
+    },
+    {
+     "source_id": "2056-2024",
+     "pages": [
+      9
+     ],
+     "tokens": 235
+    },
+    {
+     "source_id": "2056-2024",
+     "pages": [
+      7
+     ],
+     "tokens": 501
+    },
+    {
+     "source_id": "254-2024",
+     "pages": [
+      13
+     ],
+     "tokens": 645
+    },
+    {
+     "source_id": "254-2024",
+     "pages": [
+      22
+     ],
+     "tokens": 260
+    },
+    {
+     "source_id": "2056-2024",
+     "pages": [
+      19
+     ],
+     "tokens": 547
+    }
+   ],
+   "latency_ms": 476.7
+  },
+  {
+   "id": "lookup-02",
+   "type": "lookup",
+   "question": "arm that uses gas springs or gas shocks as a counterbalance so the motor isn't fighting gravity",
+   "score": 1.0,
+   "score_by_budget": {
+    "1000": 1.0,
+    "2000": 1.0,
+    "6000": 1.0
+   },
+   "abstained": false,
+   "facts": [
+    {
+     "source_id": "2056-2023",
+     "fact": "Two 50 lb nitrogen gas shocks counterbalance the shoulder",
+     "found": true,
+     "citation": 1.0
+    }
+   ],
+   "wrong_context": null,
+   "right_robots": 1,
+   "robots": 1,
+   "uses_image_only_binder": false,
+   "delivered": [
+    {
+     "source_id": "2056-2023",
+     "pages": [
+      9
+     ],
+     "tokens": 758
+    },
+    {
+     "source_id": "254-2024",
+     "pages": [
+      16
+     ],
+     "tokens": 531
+    },
+    {
+     "source_id": "2056-2023",
+     "pages": [
+      7
+     ],
+     "tokens": 616
+    },
+    {
+     "source_id": "254-2025",
+     "pages": [
+      17
+     ],
+     "tokens": 578
+    }
+   ],
+   "latency_ms": 401.8
+  },
+  {
+   "id": "lookup-03",
+   "type": "lookup",
+   "question": "linear extension that reaches out sideways instead of up, like a horizontal elevator",
+   "score": 1.0,
+   "score_by_budget": {
+    "1000": 1.0,
+    "2000": 1.0,
+    "6000": 1.0
+   },
+   "abstained": false,
+   "facts": [
+    {
+     "source_id": "254-2023",
+     "fact": "The laterator is a cascading lateral elevator",
+     "found": true,
+     "citation": 1.0
+    },
+    {
+     "source_id": "254-2023",
+     "fact": "It covers 49.875 in of travel",
+     "found": true,
+     "citation": 1.0
+    }
+   ],
+   "wrong_context": null,
+   "right_robots": 1,
+   "robots": 1,
+   "uses_image_only_binder": true,
+   "delivered": [
+    {
+     "source_id": "254-2023",
+     "pages": [
+      13
+     ],
+     "tokens": 261
+    },
+    {
+     "source_id": "254-2023",
+     "pages": [
+      9
+     ],
+     "tokens": 298
+    },
+    {
+     "source_id": "972-2023",
+     "pages": [
+      1
+     ],
+     "tokens": 383
+    },
+    {
+     "source_id": "254-2023",
+     "pages": [
+      16
+     ],
+     "tokens": 281
+    },
+    {
+     "source_id": "254-2023",
+     "pages": [
+      8
+     ],
+     "tokens": 337
+    },
+    {
+     "source_id": "254-2025",
+     "pages": [
+      20
+     ],
+     "tokens": 473
+    }
+   ],
+   "latency_ms": 262.8
+  },
+  {
+   "id": "visual-01",
+   "type": "visual",
+   "question": "triangular white tower with a two-part folding arm, big sprockets at the joints, and blue wheels on the gripper",
+   "score": 1.0,
+   "score_by_budget": {
+    "1000": 1.0,
+    "2000": 1.0,
+    "6000": 1.0
+   },
+   "abstained": false,
+   "facts": [
+    {
+     "source_id": "2056-2023",
+     "fact": "2056's 2023 robot Uppercut",
+     "found": true,
+     "citation": 1.0
+    }
+   ],
+   "wrong_context": null,
+   "right_robots": 1,
+   "robots": 1,
+   "uses_image_only_binder": false,
+   "delivered": [
+    {
+     "source_id": "2056-2024",
+     "pages": [
+      12
+     ],
+     "tokens": 310
+    },
+    {
+     "source_id": "2056-2023",
+     "pages": [
+      3
+     ],
+     "tokens": 320
+    },
+    {
+     "source_id": "2056-2023",
+     "pages": [
+      12
+     ],
+     "tokens": 290
+    },
+    {
+     "source_id": "2056-2023",
+     "pages": [
+      9
+     ],
+     "tokens": 758
+    },
+    {
+     "source_id": "2056-2023",
+     "pages": [
+      19
+     ],
+     "tokens": 353
+    },
+    {
+     "source_id": "6459-2025",
+     "pages": [
+      5
+     ],
+     "tokens": 371
+    },
+    {
+     "source_id": "2056-2023",
+     "pages": [
+      17
+     ],
+     "tokens": 252
+    },
+    {
+     "source_id": "2056-2023",
+     "pages": [
+      14
+     ],
+     "tokens": 244
+    },
+    {
+     "source_id": "2056-2023",
+     "pages": [
+      8
+     ],
+     "tokens": 265
+    },
+    {
+     "source_id": "2056-2023",
+     "pages": [
+      1
+     ],
+     "tokens": 295
+    },
+    {
+     "source_id": "2056-2023",
+     "pages": [
+      2
+     ],
+     "tokens": 373
+    },
+    {
+     "source_id": "6459-2025",
+     "pages": [
+      12
+     ],
+     "tokens": 374
+    },
+    {
+     "source_id": "2056-2023",
+     "pages": [
+      16
+     ],
+     "tokens": 916
+    }
+   ],
+   "latency_ms": 269.6
+  },
+  {
+   "id": "visual-02",
+   "type": "visual",
+   "question": "T-shaped arm made of round white tubes with a sprocket on each side",
+   "score": 1.0,
+   "score_by_budget": {
+    "1000": 1.0,
+    "2000": 1.0,
+    "6000": 1.0
+   },
+   "abstained": false,
+   "facts": [
+    {
+     "source_id": "6459-2025",
+     "fact": "6459's welded T-shaped arm",
+     "found": true,
+     "citation": 1.0
+    }
+   ],
+   "wrong_context": null,
+   "right_robots": 1,
+   "robots": 1,
+   "uses_image_only_binder": false,
+   "delivered": [
+    {
+     "source_id": "6459-2025",
+     "pages": [
+      13
+     ],
+     "tokens": 372
+    },
+    {
+     "source_id": "2056-2023",
+     "pages": [
+      9
+     ],
+     "tokens": 758
+    },
+    {
+     "source_id": "2056-2023",
+     "pages": [
+      18
+     ],
+     "tokens": 787
+    },
+    {
+     "source_id": "6459-2025",
+     "pages": [
+      12
+     ],
+     "tokens": 374
+    },
+    {
+     "source_id": "2056-2023",
+     "pages": [
+      3
+     ],
+     "tokens": 320
+    }
+   ],
+   "latency_ms": 242.1
+  },
+  {
+   "id": "visual-03",
+   "type": "visual",
+   "question": "slanted elevator leaning forward, with two black rollers between clear plastic side plates at the end",
+   "score": 1.0,
+   "score_by_budget": {
+    "1000": 1.0,
+    "2000": 1.0,
+    "6000": 1.0
+   },
+   "abstained": false,
+   "facts": [
+    {
+     "source_id": "972-2023",
+     "fact": "972's 2023 angled elevator and roller manipulator",
+     "found": true,
+     "citation": 1.0
+    }
+   ],
+   "wrong_context": null,
+   "right_robots": 1,
+   "robots": 1,
+   "uses_image_only_binder": false,
+   "delivered": [
+    {
+     "source_id": "254-2024",
+     "pages": [
+      15
+     ],
+     "tokens": 691
+    },
+    {
+     "source_id": "972-2023",
+     "pages": [
+      9
+     ],
+     "tokens": 660
+    },
+    {
+     "source_id": "6459-2025",
+     "pages": [
+      1
+     ],
+     "tokens": 324
+    },
+    {
+     "source_id": "972-2023",
+     "pages": [
+      7
+     ],
+     "tokens": 778
+    },
+    {
+     "source_id": "254-2023",
+     "pages": [
+      13
+     ],
+     "tokens": 261
+    },
+    {
+     "source_id": "1323-2025",
+     "pages": [
+      2
+     ],
+     "tokens": 339
+    }
+   ],
+   "latency_ms": 249.1
+  },
+  {
+   "id": "spec-01",
+   "type": "spec",
+   "question": "How fast was team 2056's 2023 swerve drive and which modules did they use?",
+   "score": 1.0,
+   "score_by_budget": {
+    "1000": 1.0,
+    "2000": 1.0,
+    "6000": 1.0
+   },
+   "abstained": false,
+   "facts": [
+    {
+     "source_id": "2056-2023",
+     "fact": "15 ft/s",
+     "found": true,
+     "citation": 1.0
+    },
+    {
+     "source_id": "2056-2023",
+     "fact": "SDS MK4i modules with L2 gearing",
+     "found": true,
+     "citation": 1.0
+    }
+   ],
+   "wrong_context": 0.75,
+   "right_robots": 1,
+   "robots": 1,
+   "uses_image_only_binder": false,
+   "delivered": [
+    {
+     "source_id": "2056-2023",
+     "pages": [
+      5
+     ],
+     "tokens": 797
+    },
+    {
+     "source_id": "2056-2024",
+     "pages": [
+      6
+     ],
+     "tokens": 635
+    },
+    {
+     "source_id": "2056-2024",
+     "pages": [
+      4
+     ],
+     "tokens": 739
+    },
+    {
+     "source_id": "2056-2023",
+     "pages": [
+      22
+     ],
+     "tokens": 706
+    },
+    {
+     "source_id": "254-2023",
+     "pages": [
+      11
+     ],
+     "tokens": 298
+    },
+    {
+     "source_id": "972-2023",
+     "pages": [
+      6
+     ],
+     "tokens": 659
+    },
+    {
+     "source_id": "972-2023",
+     "pages": [
+      4
+     ],
+     "tokens": 913
+    },
+    {
+     "source_id": "2056-2024",
+     "pages": [
+      20
+     ],
+     "tokens": 1253
+    }
+   ],
+   "latency_ms": 307.3
+  },
+  {
+   "id": "spec-02",
+   "type": "spec",
+   "question": "travel and mounting angle of team 972's 2023 elevator",
+   "score": 1.0,
+   "score_by_budget": {
+    "1000": 1.0,
+    "2000": 1.0,
+    "6000": 1.0
+   },
+   "abstained": false,
+   "facts": [
+    {
+     "source_id": "972-2023",
+     "fact": "52 in of travel",
+     "found": true,
+     "citation": 1.0
+    },
+    {
+     "source_id": "972-2023",
+     "fact": "Mounted at 55 degrees",
+     "found": true,
+     "citation": 1.0
+    }
+   ],
+   "wrong_context": 0.25,
+   "right_robots": 1,
+   "robots": 1,
+   "uses_image_only_binder": false,
+   "delivered": [
+    {
+     "source_id": "972-2023",
+     "pages": [
+      7
+     ],
+     "tokens": 778
+    },
+    {
+     "source_id": "972-2023",
+     "pages": [
+      21
+     ],
+     "tokens": 584
+    },
+    {
+     "source_id": "972-2023",
+     "pages": [
+      13
+     ],
+     "tokens": 445
+    },
+    {
+     "source_id": "972-2023",
+     "pages": [
+      1
+     ],
+     "tokens": 383
+    },
+    {
+     "source_id": "972-2023",
+     "pages": [
+      5
+     ],
+     "tokens": 353
+    },
+    {
+     "source_id": "972-2023",
+     "pages": [
+      8
+     ],
+     "tokens": 558
+    },
+    {
+     "source_id": "254-2023",
+     "pages": [
+      13
+     ],
+     "tokens": 261
+    },
+    {
+     "source_id": "254-2023",
+     "pages": [
+      12
+     ],
+     "tokens": 344
+    }
+   ],
+   "latency_ms": 239.6
+  },
+  {
+   "id": "spec-03",
+   "type": "spec",
+   "question": "What reduction and output torque does team 6459 list for their 2025 arm gearbox?",
+   "score": 1.0,
+   "score_by_budget": {
+    "1000": 1.0,
+    "2000": 1.0,
+    "6000": 1.0
+   },
+   "abstained": false,
+   "facts": [
+    {
+     "source_id": "6459-2025",
+     "fact": "51.54:1 reduction",
+     "found": true,
+     "citation": 1.0
+    },
+    {
+     "source_id": "6459-2025",
+     "fact": "365.41 N/m as printed",
+     "found": true,
+     "citation": 1.0
+    }
+   ],
+   "wrong_context": 0.1,
+   "right_robots": 1,
+   "robots": 1,
+   "uses_image_only_binder": false,
+   "delivered": [
+    {
+     "source_id": "6459-2025",
+     "pages": [
+      12
+     ],
+     "tokens": 374
+    },
+    {
+     "source_id": "6459-2025",
+     "pages": [
+      14
+     ],
+     "tokens": 509
+    },
+    {
+     "source_id": "6459-2025",
+     "pages": [
+      7
+     ],
+     "tokens": 626
+    },
+    {
+     "source_id": "6459-2025",
+     "pages": [
+      10
+     ],
+     "tokens": 451
+    },
+    {
+     "source_id": "6459-2025",
+     "pages": [
+      8
+     ],
+     "tokens": 536
+    },
+    {
+     "source_id": "6459-2025",
+     "pages": [
+      6
+     ],
+     "tokens": 523
+    },
+    {
+     "source_id": "6459-2025",
+     "pages": [
+      9
+     ],
+     "tokens": 516
+    },
+    {
+     "source_id": "6459-2025",
+     "pages": [
+      5
+     ],
+     "tokens": 371
+    },
+    {
+     "source_id": "6459-2025",
+     "pages": [
+      13
+     ],
+     "tokens": 372
+    },
+    {
+     "source_id": "2056-2023",
+     "pages": [
+      13
+     ],
+     "tokens": 676
+    }
+   ],
+   "latency_ms": 270.8
+  },
+  {
+   "id": "spec-04",
+   "type": "spec",
+   "question": "low gear and high gear speeds of 254's 2018 drive gearbox",
+   "score": 1.0,
+   "score_by_budget": {
+    "1000": 1.0,
+    "2000": 1.0,
+    "6000": 1.0
+   },
+   "abstained": false,
+   "facts": [
+    {
+     "source_id": "254-2018",
+     "fact": "Low gear: 13.89 ft/s",
+     "found": true,
+     "citation": 1.0
+    },
+    {
+     "source_id": "254-2018",
+     "fact": "High gear: 18.34 ft/s",
+     "found": true,
+     "citation": 1.0
+    }
+   ],
+   "wrong_context": 0.2,
+   "right_robots": 1,
+   "robots": 1,
+   "uses_image_only_binder": false,
+   "delivered": [
+    {
+     "source_id": "254-2018",
+     "pages": [
+      11
+     ],
+     "tokens": 525
+    },
+    {
+     "source_id": "254-2018",
+     "pages": [
+      13
+     ],
+     "tokens": 595
+    },
+    {
+     "source_id": "254-2018",
+     "pages": [
+      7
+     ],
+     "tokens": 1068
+    },
+    {
+     "source_id": "254-2018",
+     "pages": [
+      14
+     ],
+     "tokens": 602
+    },
+    {
+     "source_id": "254-2025",
+     "pages": [
+      13
+     ],
+     "tokens": 856
+    }
+   ],
+   "latency_ms": 285.1
+  },
+  {
+   "id": "best-01",
+   "type": "best",
+   "question": "best 2023 robots for scoring cones on the high nodes",
+   "score": 0.1111111111111111,
+   "score_by_budget": {
+    "1000": 0.0,
+    "2000": 0.0,
+    "6000": 0.3333333333333333
+   },
+   "abstained": false,
+   "facts": [
+    {
+     "source_id": "254-2023",
+     "fact": "254's elevator and laterator",
+     "found": true,
+     "citation": 1.0
+    },
+    {
+     "source_id": "2056-2023",
+     "fact": "2056's double jointed arm",
+     "found": false,
+     "citation": null
+    },
+    {
+     "source_id": "972-2023",
+     "fact": "972's angled elevator",
+     "found": false,
+     "citation": null
+    }
+   ],
+   "wrong_context": 0.0,
+   "right_robots": 1,
+   "robots": 3,
+   "uses_image_only_binder": true,
+   "delivered": [
+    {
+     "source_id": "972-2023",
+     "pages": [
+      18
+     ],
+     "tokens": 656
+    },
+    {
+     "source_id": "972-2023",
+     "pages": [
+      16
+     ],
+     "tokens": 663
+    },
+    {
+     "source_id": "972-2023",
+     "pages": [
+      19
+     ],
+     "tokens": 770
+    },
+    {
+     "source_id": "972-2023",
+     "pages": [
+      17
+     ],
+     "tokens": 644
+    },
+    {
+     "source_id": "972-2023",
+     "pages": [
+      4
+     ],
+     "tokens": 913
+    },
+    {
+     "source_id": "2056-2023",
+     "pages": [
+      19
+     ],
+     "tokens": 353
+    },
+    {
+     "source_id": "2056-2023",
+     "pages": [
+      15
+     ],
+     "tokens": 450
+    },
+    {
+     "source_id": "2056-2023",
+     "pages": [
+      8
+     ],
+     "tokens": 265
+    },
+    {
+     "source_id": "2056-2023",
+     "pages": [
+      22
+     ],
+     "tokens": 706
+    },
+    {
+     "source_id": "254-2023",
+     "pages": [
+      15
+     ],
+     "tokens": 287
+    },
+    {
+     "source_id": "254-2023",
+     "pages": [
+      8
+     ],
+     "tokens": 293
+    }
+   ],
+   "latency_ms": 231.7
+  },
+  {
+   "id": "best-02",
+   "type": "best",
+   "question": "who had the best power cube intake in 2018 and how did it work",
+   "score": 1.0,
+   "score_by_budget": {
+    "1000": 1.0,
+    "2000": 1.0,
+    "6000": 1.0
+   },
+   "abstained": false,
+   "facts": [
+    {
+     "source_id": "254-2018",
+     "fact": "254's wristed intake",
+     "found": true,
+     "citation": 1.0
+    },
+    {
+     "source_id": "254-2018",
+     "fact": "Compliant wheels at 32 ft/s surface speed",
+     "found": true,
+     "citation": 1.0
+    },
+    {
+     "source_id": "254-2018",
+     "fact": "Two 775 Pros with a 5:1 reduction",
+     "found": true,
+     "citation": 1.0
+    }
+   ],
+   "wrong_context": 0.0,
+   "right_robots": 1,
+   "robots": 1,
+   "uses_image_only_binder": false,
+   "delivered": [
+    {
+     "source_id": "254-2018",
+     "pages": [
+      14
+     ],
+     "tokens": 602
+    },
+    {
+     "source_id": "254-2018",
+     "pages": [
+      7
+     ],
+     "tokens": 1068
+    },
+    {
+     "source_id": "254-2018",
+     "pages": [
+      13
+     ],
+     "tokens": 595
+    },
+    {
+     "source_id": "254-2018",
+     "pages": [
+      8
+     ],
+     "tokens": 286
+    },
+    {
+     "source_id": "254-2018",
+     "pages": [
+      19
+     ],
+     "tokens": 634
+    },
+    {
+     "source_id": "254-2018",
+     "pages": [
+      11
+     ],
+     "tokens": 525
+    }
+   ],
+   "latency_ms": 273.0
+  },
+  {
+   "id": "comparison-01",
+   "type": "comparison",
+   "question": "compare 254's swerve drivebase in 2023 and 2024: motors and frame size",
+   "score": 0.8333333333333334,
+   "score_by_budget": {
+    "1000": 0.5,
+    "2000": 1.0,
+    "6000": 1.0
+   },
+   "abstained": false,
+   "facts": [
+    {
+     "source_id": "254-2023",
+     "fact": "2023: Falcon 500 motors",
+     "found": true,
+     "citation": 1.0
+    },
+    {
+     "source_id": "254-2023",
+     "fact": "2023: 26 x 26 in frame",
+     "found": true,
+     "citation": 1.0
+    },
+    {
+     "source_id": "254-2024",
+     "fact": "2024: Kraken motors",
+     "found": true,
+     "citation": 1.0
+    },
+    {
+     "source_id": "254-2024",
+     "fact": "2024: 27 x 27 in frame",
+     "found": true,
+     "citation": 1.0
+    }
+   ],
+   "wrong_context": 0.6,
+   "right_robots": 2,
+   "robots": 2,
+   "uses_image_only_binder": true,
+   "delivered": [
+    {
+     "source_id": "254-2024",
+     "pages": [
+      10
+     ],
+     "tokens": 655
+    },
+    {
+     "source_id": "254-2025",
+     "pages": [
+      12
+     ],
+     "tokens": 717
+    },
+    {
+     "source_id": "254-2023",
+     "pages": [
+      11
+     ],
+     "tokens": 298
+    },
+    {
+     "source_id": "6459-2025",
+     "pages": [
+      6
+     ],
+     "tokens": 523
+    },
+    {
+     "source_id": "972-2023",
+     "pages": [
+      6
+     ],
+     "tokens": 659
+    },
+    {
+     "source_id": "2056-2023",
+     "pages": [
+      5
+     ],
+     "tokens": 797
+    },
+    {
+     "source_id": "2056-2024",
+     "pages": [
+      4
+     ],
+     "tokens": 739
+    },
+    {
+     "source_id": "1323-2025",
+     "pages": [
+      4
+     ],
+     "tokens": 539
+    },
+    {
+     "source_id": "254-2024",
+     "pages": [
+      1
+     ],
+     "tokens": 279
+    },
+    {
+     "source_id": "254-2024",
+     "pages": [
+      8
+     ],
+     "tokens": 794
+    }
+   ],
+   "latency_ms": 249.4
+  },
+  {
+   "id": "comparison-02",
+   "type": "comparison",
+   "question": "254 vs 2056 note intakes: what rollers and speeds did each use?",
+   "score": 0.6666666666666666,
+   "score_by_budget": {
+    "1000": 0.0,
+    "2000": 1.0,
+    "6000": 1.0
+   },
+   "abstained": false,
+   "facts": [
+    {
+     "source_id": "254-2024",
+     "fact": "254: about 15 ft/s surface speed",
+     "found": true,
+     "citation": 1.0
+    },
+    {
+     "source_id": "254-2024",
+     "fact": "254: 1.125 in OD silicone covered kicker and upper rollers",
+     "found": true,
+     "citation": 1.0
+    },
+    {
+     "source_id": "2056-2024",
+     "fact": "2056: 1 in polyurethane tube over hex shafts",
+     "found": true,
+     "citation": 1.0
+    }
+   ],
+   "wrong_context": 0.375,
+   "right_robots": 2,
+   "robots": 2,
+   "uses_image_only_binder": false,
+   "delivered": [
+    {
+     "source_id": "254-2025",
+     "pages": [
+      13
+     ],
+     "tokens": 856
+    },
+    {
+     "source_id": "254-2024",
+     "pages": [
+      11
+     ],
+     "tokens": 739
+    },
+    {
+     "source_id": "2056-2024",
+     "pages": [
+      8
+     ],
+     "tokens": 833
+    },
+    {
+     "source_id": "254-2018",
+     "pages": [
+      14
+     ],
+     "tokens": 602
+    },
+    {
+     "source_id": "2056-2024",
+     "pages": [
+      14
+     ],
+     "tokens": 990
+    },
+    {
+     "source_id": "2056-2023",
+     "pages": [
+      16
+     ],
+     "tokens": 916
+    },
+    {
+     "source_id": "254-2024",
+     "pages": [
+      13
+     ],
+     "tokens": 645
+    },
+    {
+     "source_id": "254-2024",
+     "pages": [
+      14
+     ],
+     "tokens": 419
+    }
+   ],
+   "latency_ms": 228.3
+  },
+  {
+   "id": "comparison-03",
+   "type": "comparison",
+   "question": "compare the pivot reductions on 2056's shoulder and elbow with 972's wrist in 2023",
+   "score": 0.5555555555555556,
+   "score_by_budget": {
+    "1000": 0.3333333333333333,
+    "2000": 0.6666666666666666,
+    "6000": 0.6666666666666666
+   },
+   "abstained": false,
+   "facts": [
+    {
+     "source_id": "2056-2023",
+     "fact": "2056 shoulder: 133:1",
+     "found": true,
+     "citation": 1.0
+    },
+    {
+     "source_id": "2056-2023",
+     "fact": "2056 elbow: 138:1",
+     "found": false,
+     "citation": null
+    },
+    {
+     "source_id": "972-2023",
+     "fact": "972 wrist: 97.25:1",
+     "found": true,
+     "citation": 1.0
+    }
+   ],
+   "wrong_context": 0.25,
+   "right_robots": 2,
+   "robots": 2,
+   "uses_image_only_binder": false,
+   "delivered": [
+    {
+     "source_id": "2056-2023",
+     "pages": [
+      9
+     ],
+     "tokens": 758
+    },
+    {
+     "source_id": "2056-2023",
+     "pages": [
+      11
+     ],
+     "tokens": 767
+    },
+    {
+     "source_id": "972-2023",
+     "pages": [
+      8
+     ],
+     "tokens": 558
+    },
+    {
+     "source_id": "2056-2024",
+     "pages": [
+      11
+     ],
+     "tokens": 732
+    }
+   ],
+   "latency_ms": 291.4
+  },
+  {
+   "id": "iteration-01",
+   "type": "iteration",
+   "question": "what intake prototypes did 254 try in 2023?",
+   "score": 1.0,
+   "score_by_budget": {
+    "1000": 1.0,
+    "2000": 1.0,
+    "6000": 1.0
+   },
+   "abstained": false,
+   "facts": [
+    {
+     "source_id": "254-2023",
+     "fact": "2-roller claw",
+     "found": true,
+     "citation": 1.0
+    },
+    {
+     "source_id": "254-2023",
+     "fact": "Pinchy claw",
+     "found": true,
+     "citation": 1.0
+    },
+    {
+     "source_id": "254-2023",
+     "fact": "Articulating roller claw",
+     "found": true,
+     "citation": 1.0
+    },
+    {
+     "source_id": "254-2023",
+     "fact": "2-roller floor intake",
+     "found": true,
+     "citation": 1.0
+    }
+   ],
+   "wrong_context": 0.5384615384615384,
+   "right_robots": 1,
+   "robots": 1,
+   "uses_image_only_binder": true,
+   "delivered": [
+    {
+     "source_id": "254-2023",
+     "pages": [
+      14
+     ],
+     "tokens": 295
+    },
+    {
+     "source_id": "254-2023",
+     "pages": [
+      16
+     ],
+     "tokens": 281
+    },
+    {
+     "source_id": "254-2023",
+     "pages": [
+      15
+     ],
+     "tokens": 287
+    },
+    {
+     "source_id": "254-2023",
+     "pages": [
+      5
+     ],
+     "tokens": 210
+    },
+    {
+     "source_id": "254-2023",
+     "pages": [
+      9
+     ],
+     "tokens": 298
+    },
+    {
+     "source_id": "254-2025",
+     "pages": [
+      21
+     ],
+     "tokens": 364
+    },
+    {
+     "source_id": "254-2023",
+     "pages": [
+      8
+     ],
+     "tokens": 337
+    },
+    {
+     "source_id": "254-2025",
+     "pages": [
+      22
+     ],
+     "tokens": 753
+    },
+    {
+     "source_id": "254-2024",
+     "pages": [
+      11
+     ],
+     "tokens": 739
+    },
+    {
+     "source_id": "254-2025",
+     "pages": [
+      13
+     ],
+     "tokens": 856
+    },
+    {
+     "source_id": "254-2025",
+     "pages": [
+      20
+     ],
+     "tokens": 473
+    },
+    {
+     "source_id": "2056-2023",
+     "pages": [
+      16
+     ],
+     "tokens": 916
+    },
+    {
+     "source_id": "254-2025",
+     "pages": [
+      15
+     ],
+     "tokens": 191
+    }
+   ],
+   "latency_ms": 285.8
+  },
+  {
+   "id": "iteration-02",
+   "type": "iteration",
+   "question": "which 2023 robots had to add steel down low to stay stable?",
+   "score": 0.8333333333333334,
+   "score_by_budget": {
+    "1000": 0.5,
+    "2000": 1.0,
+    "6000": 1.0
+   },
+   "abstained": false,
+   "facts": [
+    {
+     "source_id": "254-2023",
+     "fact": "254 added two 15.5 lb steel bellypans",
+     "found": true,
+     "citation": 1.0
+    },
+    {
+     "source_id": "2056-2023",
+     "fact": "2056 later added a steel bar at the rear of the chassis",
+     "found": true,
+     "citation": 1.0
+    }
+   ],
+   "wrong_context": 0.3333333333333333,
+   "right_robots": 2,
+   "robots": 2,
+   "uses_image_only_binder": true,
+   "delivered": [
+    {
+     "source_id": "2056-2023",
+     "pages": [
+      5
+     ],
+     "tokens": 797
+    },
+    {
+     "source_id": "254-2023",
+     "pages": [
+      11
+     ],
+     "tokens": 298
+    },
+    {
+     "source_id": "2056-2024",
+     "pages": [
+      4
+     ],
+     "tokens": 739
+    }
+   ],
+   "latency_ms": 216.2
+  },
+  {
+   "id": "iteration-03",
+   "type": "iteration",
+   "question": "did 254 decide against picking up tipped over cones in 2023, and why?",
+   "score": 0.5,
+   "score_by_budget": {
+    "1000": 0.5,
+    "2000": 0.5,
+    "6000": 0.5
+   },
+   "abstained": false,
+   "facts": [
+    {
+     "source_id": "254-2023",
+     "fact": "254 chose not to pick up sideways cones from the ground.",
+     "found": true,
+     "citation": 1.0
+    },
+    {
+     "source_id": "254-2023",
+     "fact": "254 considered picking up sideways cones mechanically difficult.",
+     "found": false,
+     "citation": null
+    }
+   ],
+   "wrong_context": 0.0,
+   "right_robots": 1,
+   "robots": 1,
+   "uses_image_only_binder": true,
+   "delivered": [
+    {
+     "source_id": "254-2023",
+     "pages": [
+      8
+     ],
+     "tokens": 337
+    }
+   ],
+   "latency_ms": 210.2
+  },
+  {
+   "id": "cad-01",
+   "type": "cad",
+   "question": "I'm modeling rollers like team 972's 2023 game piece manipulator. Tube size, reduction, and intake width?",
+   "score": 1.0,
+   "score_by_budget": {
+    "1000": 1.0,
+    "2000": 1.0,
+    "6000": 1.0
+   },
+   "abstained": false,
+   "facts": [
+    {
+     "source_id": "972-2023",
+     "fact": "2 in OD, 1/8 in wall polycarbonate rollers",
+     "found": true,
+     "citation": 1.0
+    },
+    {
+     "source_id": "972-2023",
+     "fact": "3:1 reduction",
+     "found": true,
+     "citation": 1.0
+    },
+    {
+     "source_id": "972-2023",
+     "fact": "22 in wide intake area",
+     "found": true,
+     "citation": 1.0
+    }
+   ],
+   "wrong_context": 0.75,
+   "right_robots": 1,
+   "robots": 1,
+   "uses_image_only_binder": false,
+   "delivered": [
+    {
+     "source_id": "972-2023",
+     "pages": [
+      9
+     ],
+     "tokens": 660
+    },
+    {
+     "source_id": "254-2024",
+     "pages": [
+      15
+     ],
+     "tokens": 691
+    },
+    {
+     "source_id": "254-2023",
+     "pages": [
+      15
+     ],
+     "tokens": 287
+    },
+    {
+     "source_id": "254-2025",
+     "pages": [
+      13
+     ],
+     "tokens": 856
+    },
+    {
+     "source_id": "972-2023",
+     "pages": [
+      7
+     ],
+     "tokens": 778
+    },
+    {
+     "source_id": "2056-2024",
+     "pages": [
+      8
+     ],
+     "tokens": 833
+    },
+    {
+     "source_id": "254-2018",
+     "pages": [
+      14
+     ],
+     "tokens": 602
+    },
+    {
+     "source_id": "2056-2023",
+     "pages": [
+      16
+     ],
+     "tokens": 916
+    }
+   ],
+   "latency_ms": 313.8
+  },
+  {
+   "id": "cad-02",
+   "type": "cad",
+   "question": "tube sizes, pivot axle diameter and chain for a double jointed arm like 2056's 2023 robot",
+   "score": 0.8888888888888888,
+   "score_by_budget": {
+    "1000": 0.6666666666666666,
+    "2000": 1.0,
+    "6000": 1.0
+   },
+   "abstained": false,
+   "facts": [
+    {
+     "source_id": "2056-2023",
+     "fact": "2 x 2 x 1/8 in aluminum tube",
+     "found": true,
+     "citation": 1.0
+    },
+    {
+     "source_id": "2056-2023",
+     "fact": "7/8 in dead axle",
+     "found": true,
+     "citation": 1.0
+    },
+    {
+     "source_id": "2056-2023",
+     "fact": "#35 chain final stage",
+     "found": true,
+     "citation": 1.0
+    }
+   ],
+   "wrong_context": 0.45454545454545453,
+   "right_robots": 1,
+   "robots": 1,
+   "uses_image_only_binder": false,
+   "delivered": [
+    {
+     "source_id": "2056-2023",
+     "pages": [
+      9
+     ],
+     "tokens": 758
+    },
+    {
+     "source_id": "6459-2025",
+     "pages": [
+      13
+     ],
+     "tokens": 372
+    },
+    {
+     "source_id": "2056-2023",
+     "pages": [
+      7
+     ],
+     "tokens": 616
+    },
+    {
+     "source_id": "2056-2023",
+     "pages": [
+      13
+     ],
+     "tokens": 676
+    },
+    {
+     "source_id": "2056-2024",
+     "pages": [
+      10
+     ],
+     "tokens": 685
+    },
+    {
+     "source_id": "2056-2023",
+     "pages": [
+      19
+     ],
+     "tokens": 353
+    },
+    {
+     "source_id": "2056-2023",
+     "pages": [
+      11
+     ],
+     "tokens": 767
+    },
+    {
+     "source_id": "254-2024",
+     "pages": [
+      16
+     ],
+     "tokens": 531
+    },
+    {
+     "source_id": "2056-2023",
+     "pages": [
+      10
+     ],
+     "tokens": 259
+    },
+    {
+     "source_id": "972-2023",
+     "pages": [
+      8
+     ],
+     "tokens": 558
+    },
+    {
+     "source_id": "1323-2025",
+     "pages": [
+      6
+     ],
+     "tokens": 425
+    }
+   ],
+   "latency_ms": 354.3
+  },
+  {
+   "id": "cad-03",
+   "type": "cad",
+   "question": "material thicknesses in mm for team 6459's 2025 chassis and intake plates",
+   "score": 1.0,
+   "score_by_budget": {
+    "1000": 1.0,
+    "2000": 1.0,
+    "6000": 1.0
+   },
+   "abstained": false,
+   "facts": [
+    {
+     "source_id": "6459-2025",
+     "fact": "25 x 50 x 2 mm 6061-T6 chassis tube",
+     "found": true,
+     "citation": 1.0
+    },
+    {
+     "source_id": "6459-2025",
+     "fact": "5 mm 6061-T6 aluminum plates",
+     "found": true,
+     "citation": 1.0
+    },
+    {
+     "source_id": "6459-2025",
+     "fact": "6 mm polycarbonate intake plates",
+     "found": true,
+     "citation": 1.0
+    }
+   ],
+   "wrong_context": 0.0,
+   "right_robots": 1,
+   "robots": 1,
+   "uses_image_only_binder": false,
+   "delivered": [
+    {
+     "source_id": "6459-2025",
+     "pages": [
+      7
+     ],
+     "tokens": 626
+    },
+    {
+     "source_id": "6459-2025",
+     "pages": [
+      6
+     ],
+     "tokens": 523
+    },
+    {
+     "source_id": "6459-2025",
+     "pages": [
+      8
+     ],
+     "tokens": 536
+    }
+   ],
+   "latency_ms": 588.8
+  },
+  {
+   "id": "unanswerable-01",
+   "type": "unanswerable",
+   "question": "Rapid React cargo shooter with an adjustable hood",
+   "score": 0.0,
+   "score_by_budget": {
+    "1000": 0.0,
+    "2000": 0.0,
+    "6000": 0.0
+   },
+   "abstained": false,
+   "facts": [],
+   "wrong_context": null,
+   "right_robots": 0,
+   "robots": 0,
+   "uses_image_only_binder": false,
+   "delivered": [
+    {
+     "source_id": "254-2024",
+     "pages": [
+      14
+     ],
+     "tokens": 684
+    },
+    {
+     "source_id": "2056-2024",
+     "pages": [
+      13
+     ],
+     "tokens": 457
+    }
+   ],
+   "latency_ms": 255.8
+  },
+  {
+   "id": "unanswerable-02",
+   "type": "unanswerable",
+   "question": "show me team 118's 2023 intake",
+   "score": 1.0,
+   "score_by_budget": {
+    "1000": 1.0,
+    "2000": 1.0,
+    "6000": 1.0
+   },
+   "abstained": true,
+   "facts": [],
+   "wrong_context": null,
+   "right_robots": 0,
+   "robots": 0,
+   "uses_image_only_binder": false,
+   "delivered": [],
+   "latency_ms": 252.9
+  },
+  {
+   "id": "unanswerable-03",
+   "type": "unanswerable",
+   "question": "which robot had the highest OPR in 2023?",
+   "score": 1.0,
+   "score_by_budget": {
+    "1000": 1.0,
+    "2000": 1.0,
+    "6000": 1.0
+   },
+   "abstained": true,
+   "facts": [],
+   "wrong_context": null,
+   "right_robots": 0,
+   "robots": 0,
+   "uses_image_only_binder": false,
+   "delivered": [],
+   "latency_ms": 268.6
+  },
+  {
+   "id": "unanswerable-04",
+   "type": "unanswerable",
+   "question": "what hydration should I use for neapolitan pizza dough?",
+   "score": 1.0,
+   "score_by_budget": {
+    "1000": 1.0,
+    "2000": 1.0,
+    "6000": 1.0
+   },
+   "abstained": true,
+   "facts": [],
+   "wrong_context": null,
+   "right_robots": 0,
+   "robots": 0,
+   "uses_image_only_binder": false,
+   "delivered": [],
+   "latency_ms": 290.6
+  }
+ ]
+}

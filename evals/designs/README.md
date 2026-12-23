@@ -67,11 +67,58 @@ questions rather than another run on these.
 answered. With 51 questions the interval will be roughly 0.1 wide on each side, so a real but
 small gain will probably come out undecided.
 
+## Page search baseline
+
+Run before any record result existed, on the 10 pilot binders.
+
+| Question type | Held-out questions | Development | Held-out | Held-out with filters |
+| --- | --- | --- | --- | --- |
+| Mechanism lookup | 7 | 1.00 | 1.00 | 1.00 |
+| Visual description | 6 | 1.00 | 0.94 | 0.94 |
+| Specific spec | 7 | 1.00 | 1.00 | 1.00 |
+| "Best" with a season | 6 | 0.56 | 0.86 | 0.86 |
+| Comparison | 6 | 0.69 | 0.93 | 0.93 |
+| Iteration or failure | 5 | 0.78 | 0.91 | 0.91 |
+| CAD-agent task | 6 | 0.96 | 1.00 | 1.00 |
+| Unanswerable | 8 | 0.75 | 0.50 | 0.88 |
+| **All** | **51** | **0.86** | **0.88** | **0.94** |
+
+- Held-out score by budget: 0.82 at 1,000 tokens, 0.90 at 2,000, and 0.92 at 6,000.
+- Page search is weak at saying no. It returned results for 4 of the 8 unanswerable held-out
+  questions, including "which 2025 teams won championship with an L4 coral elevator".
+- 0.24 of held-out results come from a team or season the question did not name.
+- "With filters" passes the teams and seasons a question names. It fixes 3 of those 4 failures and
+  all wrong context, without records. It does not decide, but if records win without filters and
+  not with them, better filter use is the cheaper change.
+
+The index stored team 2056's binders with the year 2056. In the copy used here, the year, game,
+text embedding, and BM25 vector of those 87 pages were corrected, plus one search term that said
+"2022 Rapid React" for the 2024 robot. Their descriptions were still written by a model that was
+told the season was 2056, and a few keep small mistakes, such as "over the bumper intake" as a
+search term on the 2024 under-bumper intake.
+
+## Running it
+
+```bash
+python -m app.designs.eval check       # labels agree with the PDFs in DATA_DIR
+python -m app.designs.eval agreement   # model judge against the hand labels
+
+python -m app.designs.eval run --system records --name records-held-out --split held_out \
+  && python -m app.designs.eval compare pages-held-out records-held-out
+```
+
+Runs land in `runs/` with every fact, citation, and delivered page. The responses themselves stay
+in `RAG_STATE_DIR` because they contain binder text. A run costs a few cents.
+
+The judge agrees with 36 of 38 hand labels (Cohen's kappa 0.89). Both disagreements are facts it
+wrongly rejected. It decides 18 of the 161 facts. The rest are matched without a model.
+
 ## Limits
 
 - The author of the questions and labels is Claude, reading the rendered pages. No FRC mentor has
   checked them. Claude also describes pages for the index, and may write the records.
 - 10 binders, 6 teams, and 4 seasons. Four binders are from team 254.
+- The hand labels for the judge are by the same author, and most use the binders' own wording.
 - Development questions lean towards 2023 and held-out ones towards 2025. Both splits use the same
   robots, so held-out measures new questions, not new binders.
 - Only text is scored. Both systems also return image links that a caller with vision could open,

@@ -132,6 +132,17 @@ Grades are cached in `evals/judgments.jsonl` and shared by every run, so only pa
 surfaced before cost a judge call. Rankings made elsewhere can be scored with
 `python -m app.rag.eval score --rankings file.json`.
 
+### Page search against design records
+
+`evals/designs/` holds a second, independent set: 76 questions with facts read off the pages of 10
+binders. It scores what a caller receives within a token budget, so systems that return different
+units can be compared. [Its README](evals/designs/README.md) has the decision rule, the page
+baseline, and the held-out policy.
+
+```bash
+python -m app.designs.eval run --system pages --name my-change
+```
+
 ## Tests
 
 ```bash
