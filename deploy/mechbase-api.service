@@ -1,0 +1,18 @@
+[Unit]
+Description=mechbase REST API and MCP server
+RequiresMountsFor=/mnt/block-volume
+Requires=mechbase-qdrant.service
+After=mechbase-qdrant.service network-online.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/mnt/block-volume/mechbase/repo
+EnvironmentFile=/mnt/block-volume/mechbase/api.env
+# One worker: search caches and per-user MCP limits live in the process.
+ExecStart=/mnt/block-volume/mechbase/venv/bin/uvicorn app.api.main:app --host 127.0.0.1 --port 8642 --proxy-headers
+Restart=always
+RestartSec=2
+MemoryMax=2G
+
+[Install]
+WantedBy=multi-user.target

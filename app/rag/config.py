@@ -52,6 +52,9 @@ class Settings(BaseSettings):
     rate_limit_enabled: bool = Field(default=True, alias="RATE_LIMIT_ENABLED")
     rate_limit_max_requests: int = Field(default=20, alias="RATE_LIMIT_MAX_REQUESTS")
     rate_limit_window_seconds: int = Field(default=60, alias="RATE_LIMIT_WINDOW_SECONDS")
+    # New searches one MCP user can run per day, on top of the shorter window above. See
+    # app/mcp/limits.py.
+    mcp_daily_searches: int = Field(default=300, ge=1, alias="MCP_DAILY_SEARCHES")
     mcp_public_base_url: AnyHttpUrl = Field(
         default="https://api-frcrag-v2.johari-dev.com",
         alias="MCP_PUBLIC_BASE_URL",

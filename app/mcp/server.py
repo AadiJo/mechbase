@@ -6,9 +6,11 @@ import unicodedata
 from typing import Annotated
 from urllib.parse import urlparse
 
+from mcp.server.auth.middleware.auth_context import get_access_token
 from mcp.server.auth.provider import TokenVerifier
 from mcp.server.auth.settings import AuthSettings
 from mcp.server.mcpserver import MCPServer
+from mcp.server.mcpserver.exceptions import ToolError
 from mcp.server.transport_security import TransportSecuritySettings
 from mcp.types import Annotations, CallToolResult, ImageContent, TextContent, ToolAnnotations
 from pydantic import Field
@@ -30,6 +32,7 @@ from app.mcp.images import (
     candidate_asset_sources,
     load_preview_url,
 )
+from app.mcp.limits import SearchLimiter
 from app.mcp.results import (
     MAX_NORMALIZED_SECTION_LENGTH,
     BrowseCursor,
@@ -134,6 +137,7 @@ def create_mcp_server(
         token_verifier=verifier,
     )
     public_base_url = str(settings.mcp_public_base_url)
+    limiter = SearchLimiter(settings)
     search_cache: TTLCache[str, SearchResponse] = TTLCache(ttl_seconds=15 * 60)
     similar_cache: TTLCache[str, SimilarPagesResponse | None] = TTLCache(ttl_seconds=60 * 60)
     source_cache: TTLCache[str, list[SourceSummary]] = TTLCache(ttl_seconds=5 * 60)
@@ -142,7 +146,13 @@ def create_mcp_server(
 
     def cached_search(request: SearchRequest) -> SearchResponse:
         key = f"{retrieval.revision()}:{request.model_dump_json()}"
-        return search_cache.get_or_compute(key, lambda: retrieval.search(request))
+
+        def paid_search() -> SearchResponse:
+            token = get_access_token()
+            limiter.charge((token.subject or token.client_id) if token else "anonymous")
+            return retrieval.search(request)
+
+        return search_cache.get_or_compute(key, paid_search)
 
     def cached_sources(
         team_numbers: list[str], years: list[int], source_ids: list[str]
@@ -263,7 +273,7 @@ def create_mcp_server(
         found = views(unique_ids)
         missing_ids = [result_id for result_id in unique_ids if result_id not in found]
         if not found:
-            raise ValueError("None of the supplied result ids could be found.")
+            raise ToolError("None of the supplied result ids could be found.")
 
         loaded: dict[str, list[PreviewAsset]] = {
             result_id: _load_assets(view, settings, include_assets=include_assets)
@@ -373,7 +383,7 @@ def create_mcp_server(
     ) -> FetchOutput:
         page = retrieval.page(id)
         if page is None:
-            raise ValueError(f"No result found for id {id!r}; search again for current ids.")
+            raise ToolError(f"No result found for id {id!r}; search again for current ids.")
         neighbors = (
             [
                 neighbor
@@ -417,7 +427,7 @@ def create_mcp_server(
             lambda: retrieval.similar(id, top_k, **filters),
         )
         if response is None:
-            raise ValueError(f"No result found for id {id!r}; search again for current ids.")
+            raise ToolError(f"No result found for id {id!r}; search again for current ids.")
         return similar_output(response, public_base_url)
 
     @server.tool(
@@ -444,7 +454,7 @@ def create_mcp_server(
         missing_ids = [result_id for result_id, _ in requested if result_id not in found]
         if missing_ids:
             missing = ", ".join(repr(result_id) for result_id in dict.fromkeys(missing_ids))
-            raise ValueError(f"No result found for id(s): {missing}.")
+            raise ToolError(f"No result found for id(s): {missing}.")
         items = []
         missing_assets = []
         for result_id, asset_id in requested:
@@ -462,7 +472,7 @@ def create_mcp_server(
                 continue
             items.append(render_item(view, asset, public_base_url))
         if missing_assets:
-            raise ValueError(
+            raise ToolError(
                 f"No inspected asset found for selection(s): {', '.join(missing_assets)}."
             )
         return RenderOutput(results=items)
@@ -527,35 +537,35 @@ def create_mcp_server(
         include_previews: bool = True,
     ) -> BrowseSourceOutput:
         if (start_page is None) != (end_page is None):
-            raise ValueError("Provide both start_page and end_page, or neither.")
+            raise ToolError("Provide both start_page and end_page, or neither.")
         has_range = start_page is not None and end_page is not None
         if has_range:
             if end_page < start_page:
-                raise ValueError("end_page must be greater than or equal to start_page.")
+                raise ToolError("end_page must be greater than or equal to start_page.")
             if end_page - start_page + 1 > BROWSE_MAX_PAGES:
-                raise ValueError("browse_source can return at most 10 pages per call.")
+                raise ToolError("browse_source can return at most 10 pages per call.")
             if cursor is not None:
-                raise ValueError("cursor cannot be combined with an explicit page range.")
+                raise ToolError("cursor cannot be combined with an explicit page range.")
         needle = _normalize(section) if section else None
         if section is not None and not needle:
-            raise ValueError("section must contain at least one letter or number.")
+            raise ToolError("section must contain at least one letter or number.")
         if needle is not None and len(needle) > MAX_NORMALIZED_SECTION_LENGTH:
-            raise ValueError(
+            raise ToolError(
                 "section expands beyond the normalized query limit; use a shorter phrase."
             )
         if cursor is not None and cursor.source_id != source_id:
-            raise ValueError("The browse cursor belongs to a different source.")
+            raise ToolError("The browse cursor belongs to a different source.")
         if cursor is not None and cursor.section != needle:
-            raise ValueError(
+            raise ToolError(
                 "The browse cursor belongs to a different section query; repeat the original "
                 "section or restart browse_source without a cursor."
             )
 
         source = next(iter(cached_sources([], [], [source_id])), None)
         if source is None:
-            raise ValueError(f"No indexed source found for source_id {source_id!r}.")
+            raise ToolError(f"No indexed source found for source_id {source_id!r}.")
         if cursor is not None and cursor.source_version != source.source_version:
-            raise ValueError(
+            raise ToolError(
                 "The binder was re-indexed after this browse cursor was issued; restart "
                 "browse_source without a cursor."
             )
@@ -647,7 +657,7 @@ def create_mcp_server(
         years = [year] if year is not None else []
         query = mechanism_query.strip() if mechanism_query is not None else None
         if mechanism_query is not None and not query:
-            raise ValueError("mechanism_query must contain non-whitespace text.")
+            raise ToolError("mechanism_query must contain non-whitespace text.")
 
         sources = cached_sources([team], years, [])
         mechanism_search = None

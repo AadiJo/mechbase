@@ -22,6 +22,8 @@ Failure modes covered:
 - credit and results: a cataloged binder lacks its team name, release page, PDF, or CAD, an
   uncataloged or edited binder is credited to someone, results repeat for every page of a robot,
   a season without results is silent, team context sends models to browse for local data
+- MCP limits: one user can run unlimited paid searches, a cached repeat is charged, a second tool
+  gets around the limit, free tools are blocked too
 - MCP: search -> inspect -> render does not round-trip ids and asset ids, fetch misses
   neighbors, browse cannot find a section
 - re-ingestion: ids from a replaced binder still resolve, renders of stale assets succeed,
@@ -429,11 +431,13 @@ def test_question_about_winning_says_binders_cannot_answer_it(env) -> None:
 
 
 @asynccontextmanager
-async def mcp_session(env) -> AsyncIterator[ClientSession]:
+async def mcp_session(env, **overrides) -> AsyncIterator[ClientSession]:
     """An initialized MCP client talking to the app over its real HTTP transport."""
     # An app's MCP session manager can only be started once.
     app = create_app(
-        env["settings"], retriever=env["retriever"], token_verifier=FakeTokenVerifier()
+        env["settings"].model_copy(update=overrides),
+        retriever=env["retriever"],
+        token_verifier=FakeTokenVerifier(),
     )
     async with (
         app.router.lifespan_context(app),
@@ -479,6 +483,9 @@ def test_mcp_search_inspect_render_fetch_and_browse(env) -> None:
             )
             assert rendered.structured_content["results"][0]["asset_kind"] == "figure"
 
+            stale = await session.call_tool("fetch", {"id": "9999-2025:0000000000000000:p1"})
+            assert stale.is_error and "search again" in stale.content[0].text
+
             fetched = await session.call_tool("fetch", {"id": result_id, "adjacent_pages": 1})
             assert [page["page"] for page in fetched.structured_content["pages"]] == [2, 3, 4]
 
@@ -488,6 +495,35 @@ def test_mcp_search_inspect_render_fetch_and_browse(env) -> None:
             assert [page["page"] for page in browsed.structured_content["pages"]] == [4]
 
     anyio.run(run)
+
+
+def test_mcp_limits_paid_searches_per_user(env) -> None:
+    """Every search that reaches the paid models counts, through any tool. Repeats are cached."""
+
+    async def run(**limits) -> list[bool]:
+        async with mcp_session(env, **limits) as session:
+
+            async def refused(tool: str, **arguments) -> bool:
+                result = await session.call_tool(tool, arguments)
+                if result.is_error:
+                    assert "try again in" in result.content[0].text.lower()
+                return result.is_error
+
+            return [
+                await refused("search", query="cascade elevator"),
+                await refused("search", query="ground intake"),
+                await refused("search", query="cascade elevator"),
+                await refused("search", query="deep cage climber"),
+                await refused(
+                    "get_team_context", team_number=9999, year=2025, mechanism_query="winch"
+                ),
+                await refused("list_sources"),
+            ]
+
+    expected = [False, False, False, True, True, False]
+    assert anyio.run(lambda: run(rate_limit_max_requests=2)) == expected
+    assert anyio.run(lambda: run(mcp_daily_searches=2)) == expected
+    assert not any(anyio.run(lambda: run(rate_limit_max_requests=2, rate_limit_enabled=False)))
 
 
 def test_mcp_grounds_results_like_rest(env) -> None:
