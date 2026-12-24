@@ -27,6 +27,9 @@ class Settings(BaseSettings):
     # Private ingestion state: model-output caches and the ingestion lock.
     rag_state_dir: Path = Field(default=Path("rag_state"), alias="RAG_STATE_DIR")
 
+    # Read only by `python -m app.results.snapshot`. The API server never calls The Blue Alliance.
+    tba_api_key: str | None = Field(default=None, alias="TBA_API_KEY")
+
     text_model: str = Field(default="voyage-4", alias="TEXT_MODEL")
     multimodal_model: str = Field(default="voyage-multimodal-3.5", alias="MULTIMODAL_MODEL")
     rerank_model: str = Field(default="rerank-2.5", alias="RERANK_MODEL")
