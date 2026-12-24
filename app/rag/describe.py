@@ -12,6 +12,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import anthropic
+from pydantic import BaseModel, TypeAdapter
 
 from app.rag.cache import DiskCache, cache_key, file_digest
 from app.rag.config import Settings
@@ -42,11 +43,33 @@ class PageToDescribe:
     team: str | None
     season: str
 
+    def input_key(self) -> str:
+        """Identify the exact page and prompt inputs, independent of the producing model."""
+        return cache_key(
+            PROMPT_VERSION,
+            file_digest(self.image),
+            self.text[:MAX_PAGE_TEXT_CHARS],
+            self.team,
+            self.season,
+            self.page,
+            self.page_count,
+        )
+
+
+class SavedDescription(BaseModel):
+    model: str
+    description: PageDescription
+
+
+DESCRIPTION_FILE = TypeAdapter(dict[str, SavedDescription])
+
 
 class Describer:
     def __init__(self, settings: Settings) -> None:
         self.settings = settings
-        self.client = anthropic.Anthropic()
+        path = settings.page_descriptions_path
+        self.saved = DESCRIPTION_FILE.validate_json(path.read_bytes()) if path else {}
+        self.client = None if path else anthropic.Anthropic()
         self.cache = DiskCache(settings.rag_state_dir, "describe")
 
     def describe_all(self, pages: list[PageToDescribe]) -> list[PageDescription]:
@@ -59,6 +82,11 @@ class Describer:
         if failures:
             for page, error in failures[:10]:
                 print(f"describe failed for {page.image}: {error}", file=sys.stderr)
+            if self.client is None:
+                raise RuntimeError(
+                    f"{len(failures)} pages missing from {self.settings.page_descriptions_path}. "
+                    "Regenerate the offline descriptions for these inputs."
+                )
             raise RuntimeError(f"{len(failures)} page descriptions failed; rerun to retry them.")
         return [result for result in results if isinstance(result, PageDescription)]
 
@@ -69,6 +97,12 @@ class Describer:
             return error
 
     def describe(self, page: PageToDescribe) -> PageDescription:
+        if self.client is None:
+            entry = self.saved.get(page.input_key())
+            if entry is None:
+                raise RuntimeError(f"No matching saved description for {page.image}")
+            return entry.description
+
         text = page.text[:MAX_PAGE_TEXT_CHARS]
         key = cache_key(
             PROMPT_VERSION,

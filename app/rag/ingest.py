@@ -45,8 +45,8 @@ PAYLOAD_INDEXES = {
 }
 
 
-def build_pages(settings: Settings, describer: Describer) -> list[Page]:
-    """Extract and describe every page of every binder in DATA_DIR."""
+def extract_pages(settings: Settings) -> list[Page]:
+    """Render the same pages for offline preparation and for index builds."""
     indexed_at = datetime.now(UTC).isoformat()
     pages: list[Page] = []
     for source in iter_pdfs(settings.data_dir, load_catalog(settings.catalog_path)):
@@ -72,20 +72,25 @@ def build_pages(settings: Settings, describer: Describer) -> list[Page]:
                     indexed_at=indexed_at,
                 )
             )
-    print(f"describing {len(pages)} pages", file=sys.stderr)
-    descriptions = describer.describe_all(
-        [
-            PageToDescribe(
-                image=settings.artifact_dir / page.page_image,
-                text=page.text,
-                page=page.page,
-                page_count=page.page_count,
-                team=page.team,
-                season=" ".join(str(part) for part in (page.year, page.game) if part) or "unknown",
-            )
-            for page in pages
-        ]
+    return pages
+
+
+def description_input(settings: Settings, page: Page) -> PageToDescribe:
+    return PageToDescribe(
+        image=settings.artifact_dir / page.page_image,
+        text=page.text,
+        page=page.page,
+        page_count=page.page_count,
+        team=page.team,
+        season=" ".join(str(part) for part in (page.year, page.game) if part) or "unknown",
     )
+
+
+def build_pages(settings: Settings, describer: Describer) -> list[Page]:
+    """Extract and describe every page of every binder in DATA_DIR."""
+    pages = extract_pages(settings)
+    print(f"describing {len(pages)} pages", file=sys.stderr)
+    descriptions = describer.describe_all([description_input(settings, page) for page in pages])
     return [
         page.model_copy(update={"description": description})
         for page, description in zip(pages, descriptions, strict=True)
