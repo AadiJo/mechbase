@@ -1,0 +1,770 @@
+[
+  {
+    "id": "comparison-01",
+    "type": "comparison",
+    "question": "Compare how teams 294 and 1987 geared their 2025 elevators.",
+    "facts": [
+      {
+        "source_id": "294-2025",
+        "page": 8,
+        "match": [
+          [
+            "5:1"
+          ]
+        ]
+      },
+      {
+        "source_id": "1987-2025",
+        "page": 8,
+        "match": [
+          [
+            "6.75:1"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "comparison-02",
+    "type": "comparison",
+    "question": "4607 vs 2046 elevator in 2025: what reduction did each run?",
+    "facts": [
+      {
+        "source_id": "4607-2025",
+        "page": 6,
+        "match": [
+          [
+            "8.25:1"
+          ]
+        ]
+      },
+      {
+        "source_id": "2046-2025",
+        "page": 22,
+        "match": [
+          [
+            "4.33:1"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "comparison-03",
+    "type": "comparison",
+    "question": "What reduction did 254 and 4265 use to spin their 2022 turrets?",
+    "facts": [
+      {
+        "source_id": "254-2022",
+        "page": 16,
+        "match": [
+          [
+            "45:1"
+          ]
+        ]
+      },
+      {
+        "source_id": "4265-2022",
+        "page": 6,
+        "match": [
+          [
+            "54.5:1"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "comparison-04",
+    "type": "comparison",
+    "question": "Compare the deep cage climber reductions on 1156, 3255 and 8159 in 2025.",
+    "facts": [
+      {
+        "source_id": "1156-2025",
+        "page": 14,
+        "match": [
+          [
+            "250:1"
+          ]
+        ]
+      },
+      {
+        "source_id": "3255-2025",
+        "page": 7,
+        "match": [
+          [
+            "41.5:1"
+          ]
+        ]
+      },
+      {
+        "source_id": "8159-2025",
+        "page": 13,
+        "match": [
+          [
+            "80:1"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "comparison-05",
+    "type": "comparison",
+    "question": "How do 254's and 3647's 2019 elevator gearboxes differ?",
+    "facts": [
+      {
+        "source_id": "254-2019",
+        "page": 20,
+        "match": [
+          [
+            "29.87:1"
+          ]
+        ]
+      },
+      {
+        "source_id": "3647-2019",
+        "page": 7,
+        "match": [
+          [
+            "12:80"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "comparison-06",
+    "type": "comparison",
+    "question": "How many degrees of travel does the hood have on each of team 9450's two 2026 robots?",
+    "facts": [
+      {
+        "source_id": "9450-1-2026",
+        "page": 15,
+        "match": [
+          [
+            "27.5 degrees"
+          ]
+        ]
+      },
+      {
+        "source_id": "9450-2-2026",
+        "page": 7,
+        "match": [
+          [
+            "30 degrees"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "comparison-07",
+    "type": "comparison",
+    "question": "Compare note intake gearing on 118, 5419 and 166 in 2024.",
+    "facts": [
+      {
+        "source_id": "118-2024",
+        "page": 8,
+        "match": [
+          [
+            "2.25:1"
+          ]
+        ]
+      },
+      {
+        "source_id": "5419-2024",
+        "page": 9,
+        "match": [
+          [
+            "4:1"
+          ]
+        ]
+      },
+      {
+        "source_id": "166-2024",
+        "page": 8,
+        "match": [
+          [
+            "2.2:1"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "comparison-08",
+    "type": "comparison",
+    "question": "How fast are the 2024 swerve drives of teams 323 and 2485?",
+    "facts": [
+      {
+        "source_id": "323-2024",
+        "page": 9,
+        "match": [
+          [
+            "18.57"
+          ]
+        ]
+      },
+      {
+        "source_id": "2485-2024",
+        "page": 4,
+        "match": [
+          [
+            "16.5"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "comparison-09",
+    "type": "comparison",
+    "question": "What were 254's drivetrain speeds in low and high gear in 2017 and 2019?",
+    "facts": [
+      {
+        "source_id": "254-2017",
+        "page": 13,
+        "match": [
+          [
+            "19.6"
+          ]
+        ]
+      },
+      {
+        "source_id": "254-2019",
+        "page": 18,
+        "match": [
+          [
+            "8.32"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "comparison-10",
+    "type": "comparison",
+    "question": "Compare the arm pivot reductions on 5419, 2485 and 166 from 2024.",
+    "facts": [
+      {
+        "source_id": "5419-2024",
+        "page": 11,
+        "match": [
+          [
+            "40:1"
+          ]
+        ]
+      },
+      {
+        "source_id": "2485-2024",
+        "page": 7,
+        "match": [
+          [
+            "75:1"
+          ]
+        ]
+      },
+      {
+        "source_id": "166-2024",
+        "page": 10,
+        "match": [
+          [
+            "240:1"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "comparison-11",
+    "type": "comparison",
+    "question": "How are the telescoping climbers on 341 and 6459 built in 2024? I need tube size and gearing.",
+    "facts": [
+      {
+        "source_id": "341-2024",
+        "page": 42,
+        "match": [
+          [
+            "0.125"
+          ]
+        ]
+      },
+      {
+        "source_id": "6459-2024",
+        "page": 16,
+        "match": [
+          [
+            "15.1:1"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "comparison-12",
+    "type": "comparison",
+    "question": "What did teams 6036 and 3255 use to drive their 2024 turrets?",
+    "facts": [
+      {
+        "source_id": "6036-2024",
+        "page": 6,
+        "match": [
+          [
+            "43.6:1"
+          ]
+        ]
+      },
+      {
+        "source_id": "3255-2024",
+        "page": 8,
+        "match": [
+          [
+            "156:1"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "comparison-13",
+    "type": "comparison",
+    "question": "Compare the 2026 climbers from 687 and 1156. What gear reduction is on each?",
+    "facts": [
+      {
+        "source_id": "687-2026",
+        "page": 24,
+        "match": [
+          [
+            "1:125"
+          ]
+        ]
+      },
+      {
+        "source_id": "1156-2026",
+        "page": 22,
+        "match": [
+          [
+            "45:1"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "comparison-14",
+    "type": "comparison",
+    "question": "3128 and 3255 both picked up algae in 2025. How is the pivot geared on each?",
+    "facts": [
+      {
+        "source_id": "3128-2025",
+        "page": 9,
+        "match": [
+          [
+            "48:1"
+          ]
+        ]
+      },
+      {
+        "source_id": "3255-2025",
+        "page": 6,
+        "match": [
+          [
+            "37:1"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "comparison-15",
+    "type": "comparison",
+    "question": "How did 3255's elevator gearbox change between 2023 and 2024?",
+    "facts": [
+      {
+        "source_id": "3255-2023",
+        "page": 4,
+        "match": [
+          [
+            "5:1"
+          ]
+        ]
+      },
+      {
+        "source_id": "3255-2024",
+        "page": 10,
+        "match": [
+          [
+            "18.56:1"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "comparison-16",
+    "type": "comparison",
+    "question": "How high do the 2025 elevators on 6800 and 2220 go, and how far does each stage move?",
+    "facts": [
+      {
+        "source_id": "6800-2025",
+        "page": 12,
+        "match": [
+          [
+            "approximately 28",
+            "28 in",
+            "28 inches",
+            "28 per"
+          ]
+        ]
+      },
+      {
+        "source_id": "2220-2025",
+        "page": 11,
+        "match": [
+          [
+            "88"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "comparison-17",
+    "type": "comparison",
+    "question": "Compare flywheel sizes on the 2022 shooters from 254 and 4265.",
+    "facts": [
+      {
+        "source_id": "254-2022",
+        "page": 17,
+        "match": [
+          [
+            "9 diameter",
+            "9 in",
+            "9 inch",
+            "9 billet"
+          ]
+        ]
+      },
+      {
+        "source_id": "4265-2022",
+        "page": 7,
+        "match": [
+          [
+            "2.5 wheel",
+            "2.5 in",
+            "2.5 inch",
+            "2.5 top"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "comparison-18",
+    "type": "comparison",
+    "question": "5987 and 226 climbed the HAB in 2019. What motors and reductions did they use?",
+    "facts": [
+      {
+        "source_id": "5987-2019",
+        "page": 17,
+        "match": [
+          [
+            "5:1"
+          ],
+          [
+            "775pro"
+          ]
+        ]
+      },
+      {
+        "source_id": "226-2019",
+        "page": 10,
+        "match": [
+          [
+            "47:1"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "spec-01",
+    "type": "spec",
+    "question": "What gearing moves the adjustable hood on 254's 2022 shooter and how far does it travel?",
+    "facts": [
+      {
+        "source_id": "254-2022",
+        "page": 17,
+        "match": [
+          [
+            "14:510"
+          ]
+        ]
+      },
+      {
+        "source_id": "254-2022",
+        "page": 17,
+        "match": [
+          [
+            "35° stroke",
+            "35 degree",
+            "35 degrees",
+            "35-degree",
+            "35°"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "spec-02",
+    "type": "spec",
+    "question": "What reduction do the intake rollers run on team 10542's 2026 robot?",
+    "facts": [
+      {
+        "source_id": "10542-2026",
+        "page": 4,
+        "match": [
+          [
+            "4:1"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "spec-03",
+    "type": "spec",
+    "question": "What intake ratio did 1389 end up with in 2020 and what did they start from?",
+    "facts": [
+      {
+        "source_id": "1389-2020",
+        "page": 8,
+        "match": [
+          [
+            "30:1"
+          ],
+          [
+            "15:1"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "spec-04",
+    "type": "spec",
+    "question": "How fast does the 2485 note intake pull a note in, and at what current?",
+    "facts": [
+      {
+        "source_id": "2485-2024",
+        "page": 5,
+        "match": [
+          [
+            "30 ft"
+          ]
+        ]
+      },
+      {
+        "source_id": "2485-2024",
+        "page": 5,
+        "match": [
+          [
+            "20A"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "spec-05",
+    "type": "spec",
+    "question": "What bearings carry the motor shafts in 4788's 2025 elevator gearbox?",
+    "facts": [
+      {
+        "source_id": "4788-2025",
+        "page": 8,
+        "match": [
+          [
+            "8 x 16"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "spec-06",
+    "type": "spec",
+    "question": "How fast is 5940's 2018 drivetrain in high gear?",
+    "facts": [
+      {
+        "source_id": "5940-2018",
+        "page": 11,
+        "match": [
+          [
+            "13 fps"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "spec-07",
+    "type": "spec",
+    "question": "What reductions did 2046 use on the 2025 arm pivot and on the end effector?",
+    "facts": [
+      {
+        "source_id": "2046-2025",
+        "page": 23,
+        "match": [
+          [
+            "62.5:1"
+          ]
+        ]
+      },
+      {
+        "source_id": "2046-2025",
+        "page": 23,
+        "match": [
+          [
+            "3.25:1"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "spec-08",
+    "type": "spec",
+    "question": "What offsets the weight of the shooter pivot on 5940's 2024 robot?",
+    "facts": [
+      {
+        "source_id": "5940-1-2024",
+        "page": 10,
+        "match": [
+          [
+            "50 lb"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "spec-09",
+    "type": "spec",
+    "question": "What is the wrist joint reduction on 2530's 2024 double jointed arm?",
+    "facts": [
+      {
+        "source_id": "2530-2024",
+        "page": 11,
+        "match": [
+          [
+            "30:1"
+          ],
+          [
+            "54:18"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "spec-10",
+    "type": "spec",
+    "question": "What top wheel speed did team 6672 plan for on the 2020 shooter?",
+    "facts": [
+      {
+        "source_id": "6672-2020",
+        "page": 33,
+        "match": [
+          [
+            "9000 RPM"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "spec-11",
+    "type": "spec",
+    "question": "Gear ratios for the hood and flywheels on 3255's 2024 turreted shooter",
+    "facts": [
+      {
+        "source_id": "3255-2024",
+        "page": 8,
+        "match": [
+          [
+            "186:1"
+          ]
+        ]
+      },
+      {
+        "source_id": "3255-2024",
+        "page": 8,
+        "match": [
+          [
+            "1.25:1"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "spec-12",
+    "type": "spec",
+    "question": "How much compression and what ratio is on 8159's 2025 algae intake wheels?",
+    "facts": [
+      {
+        "source_id": "8159-2025",
+        "page": 9,
+        "match": [
+          [
+            "6 cm"
+          ]
+        ]
+      },
+      {
+        "source_id": "8159-2025",
+        "page": 9,
+        "match": [
+          [
+            "4.75:1"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "spec-13",
+    "type": "spec",
+    "question": "How much load can the rope on 6800's 2025 elevator take?",
+    "facts": [
+      {
+        "source_id": "6800-2025",
+        "page": 12,
+        "match": [
+          [
+            "450"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "spec-14",
+    "type": "spec",
+    "question": "What reduction drives the hatch flex wheels on 254's 2019 intake?",
+    "facts": [
+      {
+        "source_id": "254-2019",
+        "page": 25,
+        "match": [
+          [
+            "10.125:1"
+          ]
+        ]
+      }
+    ]
+  }
+]

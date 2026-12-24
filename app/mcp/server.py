@@ -102,7 +102,8 @@ def create_mcp_server(
         instructions=(
             "Mechbase searches technical binders that FRC teams published. "
             "Credit: whenever you describe or show a design, name the team and link "
-            "credit.release_url, and offer credit.cad links when there are any. If credit.note "
+            "credit.release_url, and offer credit.cad links when there are any. search and "
+            "find_similar list credit once per binder in credits, by source_id. If credit.note "
             "says the source is unknown, say that instead of guessing a link. "
             "Limits: read unanswered, abstention_reason, and evidence_limits before the results, "
             "and pass on the ones that affect the answer. Binders do not show who won. Season "
@@ -205,8 +206,11 @@ def create_mcp_server(
         title="Search FRC mechanisms",
         description=(
             "Search FRC technical binders for mechanism designs. Each result is one binder page "
-            "with a short summary of what the page shows, credit for the team that published it, "
-            "and the CAD they shared. Use team_numbers, years, and source_ids whenever the user "
+            "with a summary of what it shows and the page's own text. credits has the team that "
+            "published each binder and the CAD they shared. A search that names several teams, "
+            "seasons, or binders returns the best page of each one first, and evidence_limits "
+            "says when one of them only has a weak match. components_in_image was read from an "
+            "image, so check it with inspect_candidates before quoting a number. Use team_numbers, years, and source_ids whenever the user "
             "names exact teams, seasons, or binders. Teams and seasons left out are read from the "
             "query when it clearly names them; applied_filters.origins shows which. "
             "mechanism_types is an exact filter on pages tagged with that mechanism; leave it "

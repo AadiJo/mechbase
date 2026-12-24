@@ -14,12 +14,18 @@ from app.rag.models import (
     ScoreBand,
     SearchResponse,
     SearchResult,
+    SeasonResults,
     SimilarPagesResponse,
     SourceCredit,
     SourceSummary,
 )
 
+# Holds the whole text of 97% of mechanism pages.
+MAX_RESULT_TEXT = 2000
 SIMILARITY_LIMIT = "Similarity means related design evidence, not quality or performance."
+
+
+CREDITS = "Who published each returned binder and where, by source_id."
 
 
 class EvidenceClassification(BaseModel):
@@ -29,26 +35,30 @@ class EvidenceClassification(BaseModel):
 
 
 class SearchItem(BaseModel):
+    """One page. Fields that repeat for every page of a binder belong in `credits` instead."""
+
     id: str
     title: str
     url: str
     source_id: str
-    source_version: str
-    source_pdf: str
     team: str | None = None
     year: int | None = None
     page: int
     section: str | None = None
     mechanism_types: list[MechanismType] = Field(default_factory=list)
     summary: str = ""
-    snippet: str = ""
+    text: str = Field(default="", description="The page's own text.")
+    components_in_image: list[str] = Field(
+        default_factory=list,
+        description=PageView.model_fields["components_in_image"].description,
+    )
     score_band: ScoreBand
-    evidence: EvidenceClassification
-    credit: SourceCredit
 
 
 class SearchOutput(Grounding):
     results: list[SearchItem]
+    credits: dict[str, SourceCredit] = Field(description=CREDITS)
+    season_results: SeasonResults
 
 
 class FetchedPage(BaseModel):
@@ -78,6 +88,8 @@ class SimilarItem(SearchItem):
 class SimilarOutput(Grounding):
     seed: dict[str, str | int | None]
     results: list[SimilarItem]
+    credits: dict[str, SourceCredit] = Field(description=CREDITS)
+    season_results: SeasonResults
 
 
 class BrowsePage(BaseModel):
@@ -199,18 +211,15 @@ def search_item(result: SearchResult, public_base_url: str) -> SearchItem:
         title=result_title(result),
         url=absolute_url(public_base_url, result.page_image_url),
         source_id=result.source_id,
-        source_version=result.source_version,
-        source_pdf=result.source_pdf,
         team=result.team,
         year=result.year,
         page=result.page,
         section=result.section,
         mechanism_types=result.mechanism_types,
         summary=result.summary or "",
-        snippet=_truncate(result.text.strip(), 500),
+        text=_truncate(result.text.strip(), MAX_RESULT_TEXT),
+        components_in_image=result.components_in_image,
         score_band=result.score_band,
-        evidence=_evidence(result),
-        credit=result.credit,
     )
 
 
@@ -218,6 +227,8 @@ def search_output(response: SearchResponse, public_base_url: str) -> SearchOutpu
     return SearchOutput(
         **_grounding(response),
         results=[search_item(result, public_base_url) for result in response.results],
+        credits=_credits(response.results),
+        season_results=response.season_results,
     )
 
 
@@ -277,6 +288,8 @@ def similar_output(response: SimilarPagesResponse, public_base_url: str) -> Simi
             )
             for result in response.results
         ],
+        credits=_credits(response.results),
+        season_results=response.season_results,
     )
 
 
@@ -417,6 +430,10 @@ def credit_line(credit: SourceCredit) -> str:
 
 def _grounding(response: Grounding) -> dict:
     return {name: getattr(response, name) for name in Grounding.model_fields}
+
+
+def _credits(results: list[SearchResult]) -> dict[str, SourceCredit]:
+    return {result.source_id: result.credit for result in results}
 
 
 def result_title(view: PageView) -> str:
