@@ -75,7 +75,7 @@ BINDERS = {
             None,
         ),
     ],
-    "8888-2024.pdf": [
+    "2099-2024.pdf": [
         (
             "Shooter",
             (
@@ -169,9 +169,9 @@ def test_ingestion_indexes_every_page_with_figures(env) -> None:
     response = env["http"].get("/sources", headers=HEADERS)
     sources = {source["source_id"]: source for source in response.json()["sources"]}
     assert sources["9999-2025"]["page_count"] == 4
-    assert sources["8888-2024"]["page_count"] == 2
+    assert sources["2099-2024"]["page_count"] == 2
     assert sources["9999-2025"]["figure_count"] == 2
-    assert sources["8888-2024"]["game"] == "Crescendo"
+    assert sources["2099-2024"]["game"] == "Crescendo"
     assert env["retriever"].revision() == env["first_collection"]
 
 
@@ -188,7 +188,7 @@ def test_search_ranks_the_matching_page_first_and_serves_its_image(env) -> None:
     assert env["http"].get(manifest_url).status_code == 404
 
     swerve = search(env, "MK4i swerve modules")["results"][0]
-    assert (swerve["source_id"], swerve["page"]) == ("8888-2024", 2)
+    assert (swerve["source_id"], swerve["page"]) == ("2099-2024", 2)
 
 
 def test_off_domain_queries_abstain(env) -> None:
@@ -198,8 +198,8 @@ def test_off_domain_queries_abstain(env) -> None:
 
 
 def test_filters_are_exact(env) -> None:
-    team = search(env, "elevator", team_numbers=["8888"])
-    assert {result["team"] for result in team["results"]} <= {"8888"}
+    team = search(env, "elevator", team_numbers=["2099"])
+    assert {result["team"] for result in team["results"]} <= {"2099"}
     climber = search(env, "robot mechanism", mechanism_types=["climber"], top_k=10)
     assert [(r["source_id"], r["page"]) for r in climber["results"]] == [("9999-2025", 4)]
 

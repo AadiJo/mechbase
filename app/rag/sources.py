@@ -29,9 +29,12 @@ GAME_NAMES = {
 
 
 def parse_source(path: Path, source_url: str | None = None) -> SourceDoc:
-    """Read team and season from names like `254-2024.pdf` or `4607-1-2024.pdf`."""
+    """Read team and season from names like `254-2024.pdf` or `4607-1-2024.pdf`.
+
+    The season is the last part: team numbers such as 2056 also look like years.
+    """
     stem = path.stem
-    year_match = re.search(r"(20\d{2})", stem)
+    year_match = re.search(r"-(20\d{2})$", stem)
     team_match = re.match(r"(\d+)", stem)
     return SourceDoc(
         path=path,
