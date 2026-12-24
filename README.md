@@ -184,7 +184,7 @@ drive team. It does not show that one mechanism caused it.
 | --- | --- | --- |
 | 2010-2020, 2022, 2023 | [Statbotics](https://www.statbotics.io) [CSV export](https://github.com/avgupta456/statbotics-csvs) (MIT) | Record, EPA, EPA percentile |
 | 2021 | None. There was no in-person season | None |
-| 2024 on | [The Blue Alliance](https://www.thebluealliance.com) API. Not in the snapshot yet | Record, team awards |
+| 2024-2026 | [The Blue Alliance](https://www.thebluealliance.com) API | Record, team awards |
 
 - **Record** counts official qualification and playoff matches, not offseason events. It is null
   for 2015, when most matches had no winner.
