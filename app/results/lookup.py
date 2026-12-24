@@ -10,7 +10,7 @@ from typing import Literal, NamedTuple
 
 from pydantic import BaseModel, Field
 
-from app.designs.models import SeasonResult
+from app.results.models import SeasonResult
 
 SNAPSHOT_PATH = Path(__file__).resolve().parents[2] / "catalog" / "results.json"
 

@@ -8,16 +8,18 @@ from pydantic import BaseModel, Field
 
 from app.mcp.images import CandidateAssetSource, PreviewImage
 from app.rag.models import (
+    Grounding,
     MechanismType,
     PageView,
     ScoreBand,
-    SearchCoverage,
     SearchResponse,
     SearchResult,
-    SearchSort,
     SimilarPagesResponse,
+    SourceCredit,
     SourceSummary,
 )
+
+SIMILARITY_LIMIT = "Similarity means related design evidence, not quality or performance."
 
 
 class EvidenceClassification(BaseModel):
@@ -42,27 +44,11 @@ class SearchItem(BaseModel):
     snippet: str = ""
     score_band: ScoreBand
     evidence: EvidenceClassification
+    credit: SourceCredit
 
 
-class AppliedSearchFilters(BaseModel):
-    team_numbers: list[str] = Field(default_factory=list)
-    years: list[int] = Field(default_factory=list)
-    source_ids: list[str] = Field(default_factory=list)
-    mechanism_types: list[MechanismType] = Field(default_factory=list)
-    sort: SearchSort = "relevance"
-
-
-class SearchOutput(BaseModel):
+class SearchOutput(Grounding):
     results: list[SearchItem]
-    applied_filters: AppliedSearchFilters = Field(default_factory=AppliedSearchFilters)
-    coverage: SearchCoverage = Field(default_factory=SearchCoverage)
-    abstention_reason: str | None = None
-    evidence_limits: list[str] = Field(
-        default_factory=lambda: [
-            "Binder evidence does not independently verify competition performance.",
-            "Search relevance does not establish comparative design quality.",
-        ]
-    )
 
 
 class FetchedPage(BaseModel):
@@ -81,6 +67,7 @@ class FetchOutput(BaseModel):
     text: str
     url: str
     metadata: dict[str, str | int | list[str] | None]
+    credit: SourceCredit
     pages: list[FetchedPage] = Field(default_factory=list)
 
 
@@ -88,17 +75,9 @@ class SimilarItem(SearchItem):
     similarity_reason: str
 
 
-class SimilarOutput(BaseModel):
+class SimilarOutput(Grounding):
     seed: dict[str, str | int | None]
     results: list[SimilarItem]
-    applied_filters: AppliedSearchFilters = Field(default_factory=AppliedSearchFilters)
-    coverage: SearchCoverage = Field(default_factory=SearchCoverage)
-    abstention_reason: str | None = None
-    evidence_limits: list[str] = Field(
-        default_factory=lambda: [
-            "Similarity means related design evidence, not quality or performance.",
-        ]
-    )
 
 
 class BrowsePage(BaseModel):
@@ -127,6 +106,7 @@ class BrowseSourceOutput(BaseModel):
     source_pdf: str
     team: str | None = None
     year: int | None = None
+    credit: SourceCredit
     pages: list[BrowsePage]
     missing_pages: list[int] = Field(default_factory=list)
     scanned_pages: int = 0
@@ -146,6 +126,7 @@ class SourceItem(BaseModel):
     sample_image_urls: list[str] = Field(default_factory=list)
     indexed_at: str
     source_url: str | None = None
+    credit: SourceCredit
 
 
 class SourceOutput(BaseModel):
@@ -179,6 +160,7 @@ class VisualCandidate(BaseModel):
     year: int | None = None
     page: int
     has_image: bool
+    credit: SourceCredit
     assets: list[VisualAsset] = Field(default_factory=list)
 
 
@@ -204,6 +186,7 @@ class RenderItem(BaseModel):
     team: str | None = None
     year: int | None = None
     page: int
+    credit: SourceCredit
 
 
 class RenderOutput(BaseModel):
@@ -227,20 +210,14 @@ def search_item(result: SearchResult, public_base_url: str) -> SearchItem:
         snippet=_truncate(result.text.strip(), 500),
         score_band=result.score_band,
         evidence=_evidence(result),
+        credit=result.credit,
     )
 
 
-def search_output(
-    response: SearchResponse,
-    public_base_url: str,
-    *,
-    applied_filters: AppliedSearchFilters | None = None,
-) -> SearchOutput:
+def search_output(response: SearchResponse, public_base_url: str) -> SearchOutput:
     return SearchOutput(
+        **_grounding(response),
         results=[search_item(result, public_base_url) for result in response.results],
-        applied_filters=applied_filters or AppliedSearchFilters(),
-        coverage=response.coverage,
-        abstention_reason=response.abstention_reason,
     )
 
 
@@ -268,6 +245,7 @@ def fetch_output(
             "source_url": view.source_url,
             "mechanism_types": list(view.mechanism_types),
         },
+        credit=view.credit,
         pages=[
             FetchedPage(
                 page=page.page,
@@ -282,13 +260,10 @@ def fetch_output(
     )
 
 
-def similar_output(
-    response: SimilarPagesResponse,
-    public_base_url: str,
-    *,
-    applied_filters: AppliedSearchFilters,
-) -> SimilarOutput:
+def similar_output(response: SimilarPagesResponse, public_base_url: str) -> SimilarOutput:
+    grounding = _grounding(response)
     return SimilarOutput(
+        **grounding | {"evidence_limits": [SIMILARITY_LIMIT, *response.evidence_limits]},
         seed={
             "id": response.seed.id,
             "source_pdf": response.seed.source_pdf,
@@ -297,14 +272,11 @@ def similar_output(
         },
         results=[
             SimilarItem(
-                **search_item(result, public_base_url).model_dump(),
+                **dict(search_item(result, public_base_url)),
                 similarity_reason=result.similarity_reason or "text",
             )
             for result in response.results
         ],
-        applied_filters=applied_filters,
-        coverage=response.coverage,
-        abstention_reason=response.abstention_reason,
     )
 
 
@@ -324,6 +296,7 @@ def browse_source_output(
         source_pdf=source.source_pdf,
         team=source.team,
         year=source.year,
+        credit=source.credit,
         pages=[
             BrowsePage(
                 result_id=page.id,
@@ -387,6 +360,7 @@ def visual_candidate(
         year=view.year,
         page=view.page,
         has_image=bool(assets),
+        credit=view.credit,
         assets=assets,
     )
 
@@ -427,7 +401,22 @@ def render_item(
         team=view.team,
         year=view.year,
         page=view.page,
+        credit=view.credit,
     )
+
+
+def credit_line(credit: SourceCredit) -> str:
+    """Credit as one line of text, for tool output that a model reads as prose."""
+    if credit.team_name is None:
+        return credit.note or "Original source unknown."
+    parts = [credit.team_name, credit.binder_title]
+    parts += [f"release page {credit.release_url}"] if credit.release_url else [credit.note]
+    parts += [f"CAD ({cad.platform}) {cad.url}" for cad in credit.cad]
+    return ", ".join(part for part in parts if part)
+
+
+def _grounding(response: Grounding) -> dict:
+    return {name: getattr(response, name) for name in Grounding.model_fields}
 
 
 def result_title(view: PageView) -> str:

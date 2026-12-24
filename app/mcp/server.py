@@ -15,15 +15,14 @@ from pydantic import Field
 from starlette.middleware.cors import CORSMiddleware
 from starlette.types import ASGIApp
 
-from app.mcp.auth import ClerkTokenVerifier
+from app.mcp.auth import clerk_token_verifier
 from app.mcp.cache import TTLCache
 from app.mcp.contexts import (
     GameContextOutput,
     GameTopic,
     TeamContextOutput,
     game_context,
-    team_research_targets,
-    team_web_queries,
+    team_context,
 )
 from app.mcp.images import (
     CandidateAssetSource,
@@ -33,7 +32,6 @@ from app.mcp.images import (
 )
 from app.mcp.results import (
     MAX_NORMALIZED_SECTION_LENGTH,
-    AppliedSearchFilters,
     BrowseCursor,
     BrowseSourceOutput,
     FetchOutput,
@@ -44,6 +42,7 @@ from app.mcp.results import (
     SimilarOutput,
     SourceOutput,
     browse_source_output,
+    credit_line,
     fetch_output,
     render_item,
     search_output,
@@ -92,18 +91,27 @@ def create_mcp_server(
     token_verifier: TokenVerifier | None = None,
 ) -> MCPServer:
     retrieval = retriever or Retriever(settings)
-    verifier = token_verifier or ClerkTokenVerifier(
-        secret_key=settings.clerk_secret_key,
-        issuer_url=str(settings.clerk_oauth_issuer_url),
-    )
+    verifier = token_verifier or clerk_token_verifier(settings)
     server = MCPServer(
         name="mechbase",
         title="Mechbase FRC Mechanism Search",
         description="Search and retrieve mechanism details from FRC technical binders.",
         instructions=(
-            "For every non-empty search, find_similar, or get_team_context mechanism_search "
-            "result, complete the visual selection flow before answering, even when the user does "
-            "not explicitly ask for images. Call "
+            "Mechbase searches technical binders that FRC teams published. "
+            "Credit: whenever you describe or show a design, name the team and link "
+            "credit.release_url, and offer credit.cad links when there are any. If credit.note "
+            "says the source is unknown, say that instead of guessing a link. "
+            "Limits: read unanswered, abstention_reason, and evidence_limits before the results, "
+            "and pass on the ones that affect the answer. Binders do not show who won. Season "
+            "results describe the whole robot and drive team, so never offer them as proof that a "
+            "mechanism works. When coverage is a few binders, say how many instead of calling "
+            "anything the best of a season. If a search declines, tell the user what is indexed "
+            "and do not fill the gap from memory. "
+            "Filters: applied_filters.origins marks filters read from the question. Correct a "
+            "wrong one by passing the right value or filters_from_question=false. "
+            "Images: for every non-empty search, find_similar, or get_team_context "
+            "mechanism_search result, complete the visual selection flow before answering, even "
+            "when the user does not explicitly ask for images. Call "
             "inspect_candidates with promising result ids and judge the actual page images plus "
             "page text against the request. Never present inspection images directly or use them "
             "as final answer images. If at least one image is relevant, call "
@@ -111,15 +119,17 @@ def create_mcp_server(
             "are relevant, do not call the render tool and say that no useful image was found. "
             "Use fetch only when complete page text is needed. Use browse_source for multi-page "
             "evidence from the same binder; find_similar can return pages from other binders. Use "
-            "get_game_context to ground season terminology. Use get_team_context for exact team "
-            "coverage and browse its public targets before making performance claims. All tools "
-            "are read-only."
+            "get_game_context to ground season terminology. Use get_team_context for one team's "
+            "binders and season record. All tools are read-only."
         ),
-        version="0.6.0",
+        version="2.0.0",
         auth=AuthSettings(
             issuer_url=settings.clerk_oauth_issuer_url,
             required_scopes=settings.mcp_required_scopes,
             resource_server_url=settings.mcp_endpoint_url,
+            # The verifier always refuses a token issued for another resource. This also refuses
+            # tokens that name no resource, which Clerk issues until its audience setting is on.
+            validate_token_resource=settings.mcp_require_token_audience,
         ),
         token_verifier=verifier,
     )
@@ -185,11 +195,16 @@ def create_mcp_server(
         title="Search FRC mechanisms",
         description=(
             "Search FRC technical binders for mechanism designs. Each result is one binder page "
-            "with a short summary of what the page shows. Use team_numbers, years, and source_ids "
-            "whenever the user names exact teams, seasons, or binders. mechanism_types is an "
-            "exact filter on pages tagged with that mechanism; leave it empty for broad or "
-            "cross-cutting questions. The sort option orders relevant candidates and does not "
-            "measure design quality or competition performance. Always follow a non-empty search "
+            "with a short summary of what the page shows, credit for the team that published it, "
+            "and the CAD they shared. Use team_numbers, years, and source_ids whenever the user "
+            "names exact teams, seasons, or binders. Teams and seasons left out are read from the "
+            "query when it clearly names them; applied_filters.origins shows which. "
+            "mechanism_types is an exact filter on pages tagged with that mechanism; leave it "
+            "empty for broad or cross-cutting questions. A search for a team or season that is "
+            "not indexed returns nothing and says what is. Binders do not show who won, and "
+            "neither results nor their order rank design quality. season_results gives each "
+            "robot's season record or EPA where known: it describes the whole robot and drive "
+            "team and never proves that a mechanism works. Always follow a non-empty search "
             "with inspect_candidates on the most promising ids before answering. After visual "
             "review, display relevant pages only through render_search_results."
         ),
@@ -204,26 +219,22 @@ def create_mcp_server(
         mechanism_types: Annotated[list[MechanismType], Field(max_length=8)] | None = None,
         sort: SearchSort = "relevance",
         top_k: Annotated[int | None, Field(ge=1, le=20)] = None,
+        filters_from_question: Annotated[
+            bool,
+            Field(description="False ignores teams and seasons named in the query text."),
+        ] = True,
     ) -> SearchOutput:
-        filters = AppliedSearchFilters(
-            team_numbers=[str(team) for team in dict.fromkeys(team_numbers or [])],
-            years=list(dict.fromkeys(years or [])),
-            source_ids=list(dict.fromkeys(source_ids or [])),
-            mechanism_types=list(dict.fromkeys(mechanism_types or [])),
-            sort=sort,
-        )
-        if not query.strip():
-            return SearchOutput(
-                results=[],
-                applied_filters=filters,
-                abstention_reason="The query was empty.",
-            )
         request = SearchRequest(
             query=query.strip(),
             top_k=top_k or settings.mcp_search_top_k,
-            **filters.model_dump(),
+            team_numbers=[str(team) for team in team_numbers or []],
+            years=years or [],
+            source_ids=source_ids or [],
+            mechanism_types=mechanism_types or [],
+            sort=sort,
+            filters_from_question=filters_from_question,
         )
-        return search_output(cached_search(request), public_base_url, applied_filters=filters)
+        return search_output(cached_search(request), public_base_url)
 
     @server.tool(
         title="Inspect FRC mechanism candidate images",
@@ -310,6 +321,7 @@ def create_mcp_server(
                     text=(
                         f"Candidate id: {candidate.id}\n"
                         f"Title: {candidate.title}\n"
+                        f"Credit: {credit_line(candidate.credit)}\n"
                         f"Image available: {availability}\n"
                         f"Summary: {candidate.summary or '[none]'}\n"
                         f"Extracted page text:\n{candidate.text or '[No page text available]'}"
@@ -395,25 +407,18 @@ def create_mcp_server(
         source_ids: Annotated[list[SourceId], Field(max_length=20)] | None = None,
         top_k: Annotated[int, Field(ge=1, le=20)] = 10,
     ) -> SimilarOutput:
-        filters = AppliedSearchFilters(
-            team_numbers=[str(team) for team in dict.fromkeys(team_numbers or [])],
-            years=list(dict.fromkeys(years or [])),
-            source_ids=list(dict.fromkeys(source_ids or [])),
-        )
-        key = f"{retrieval.revision()}:{id}:{top_k}:{filters.model_dump_json()}"
+        filters = {
+            "team_numbers": [str(team) for team in dict.fromkeys(team_numbers or [])],
+            "years": list(dict.fromkeys(years or [])),
+            "source_ids": list(dict.fromkeys(source_ids or [])),
+        }
         response = similar_cache.get_or_compute(
-            key,
-            lambda: retrieval.similar(
-                id,
-                top_k,
-                team_numbers=filters.team_numbers,
-                years=filters.years,
-                source_ids=filters.source_ids,
-            ),
+            f"{retrieval.revision()}:{id}:{top_k}:{filters}",
+            lambda: retrieval.similar(id, top_k, **filters),
         )
         if response is None:
             raise ValueError(f"No result found for id {id!r}; search again for current ids.")
-        return similar_output(response, public_base_url, applied_filters=filters)
+        return similar_output(response, public_base_url)
 
     @server.tool(
         title="Display selected FRC mechanism pages",
@@ -618,12 +623,14 @@ def create_mcp_server(
     @server.tool(
         title="Get exact FRC team context",
         description=(
-            "Resolve exact indexed binder coverage for one FRC team and optional season. When a "
-            "mechanism query is supplied, search only that team's matching indexed sources. This "
-            "tool does not fetch live competition performance. If the user asks about records, "
-            "rankings, awards, matches, or performance, browse and cite the returned public FIRST "
-            "Events and The Blue Alliance targets before answering. Do not infer performance from "
-            "binder content or infer mechanism causality from event results. When mechanism_search "
+            "Resolve exact indexed binder coverage for one FRC team and optional season, with the "
+            "team's season results from local data: win-loss record, EPA, and awards where the "
+            "source has them. When a mechanism query is supplied, search only that team's matching "
+            "indexed sources. Results describe the whole robot and drive team; do not infer that a "
+            "mechanism caused them, and do not infer performance from binder content. "
+            "season_results.notes explains a season without results. Browse and cite "
+            "live_research_targets only for what performance_fields_requiring_live_research "
+            "lists, such as match results. When mechanism_search "
             "returns results, call inspect_candidates. Render only inspected assets that are "
             "relevant to the request; if none are useful, do not call render_search_results."
         ),
@@ -643,34 +650,12 @@ def create_mcp_server(
             raise ValueError("mechanism_query must contain non-whitespace text.")
 
         sources = cached_sources([team], years, [])
-        filters = AppliedSearchFilters(
-            team_numbers=[team],
-            years=years,
-            source_ids=[source.source_id for source in sources],
-        )
         mechanism_search = None
-        if query is not None and sources:
-            response = cached_search(
-                SearchRequest(query=query, top_k=top_k, team_numbers=[team], years=years)
-            )
-            mechanism_search = search_output(response, public_base_url, applied_filters=filters)
-        elif query is not None:
-            mechanism_search = SearchOutput(
-                results=[],
-                applied_filters=filters,
-                abstention_reason=(
-                    "No indexed binder matches the requested team and season, so mechanism "
-                    "search was not run."
-                ),
-            )
-        return TeamContextOutput(
-            team_number=team_number,
-            year=year,
-            indexed_sources=source_output(sources, public_base_url),
-            mechanism_search=mechanism_search,
-            visual_review_required=bool(mechanism_search is not None and mechanism_search.results),
-            live_research_targets=team_research_targets(team_number, year),
-            suggested_web_queries=team_web_queries(team_number, year),
+        if query is not None:
+            request = SearchRequest(query=query, top_k=top_k, team_numbers=[team], years=years)
+            mechanism_search = search_output(cached_search(request), public_base_url)
+        return team_context(
+            team_number, year, source_output(sources, public_base_url), mechanism_search
         )
 
     return server

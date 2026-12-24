@@ -5,6 +5,8 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 from app.mcp.results import SearchOutput, SourceOutput
+from app.rag.grounding import season_results
+from app.rag.models import SeasonResults
 
 GameTopic = Literal[
     "game_pieces",
@@ -90,23 +92,18 @@ class TeamContextOutput(BaseModel):
     indexed_sources: SourceOutput
     mechanism_search: SearchOutput | None = None
     visual_review_required: bool = False
-    performance_checked: Literal[False] = False
-    performance_fields_requiring_live_research: list[str] = Field(
-        default_factory=lambda: [
-            "event record",
-            "rankings",
-            "awards",
-            "match results",
-            "comparative performance metrics",
-        ]
+    season_results: SeasonResults
+    performance_checked: bool = Field(
+        description="True when season_results covers every season in scope."
     )
+    performance_fields_requiring_live_research: list[str]
     live_research_targets: list[LiveResearchTarget]
     suggested_web_queries: list[str]
     evidence_limits: list[str] = Field(
         default_factory=lambda: [
             "The returned binder evidence does not verify competition performance.",
             "Competition results do not prove that one mechanism caused a team's performance.",
-            "The host must browse and cite a live target before making performance claims.",
+            "Performance claims must cite season_results or a live target.",
         ]
     )
 
@@ -633,9 +630,35 @@ def team_research_targets(team_number: int, year: int | None) -> list[LiveResear
     return targets
 
 
-def team_web_queries(team_number: int, year: int | None) -> list[str]:
-    season = str(year) if year is not None else "FRC"
-    return [
-        f"Team {team_number} {season} record rankings awards",
-        f"Team {team_number} {season} match results",
-    ]
+def team_context(
+    team_number: int,
+    year: int | None,
+    sources: SourceOutput,
+    mechanism_search: SearchOutput | None,
+) -> TeamContextOutput:
+    """Join a team's binders with its local season results, and point elsewhere only for the rest."""
+    team = str(team_number)
+    seasons = [year] if year is not None else [source.year for source in sources.sources]
+    results = season_results((team, season) for season in seasons)
+    checked = bool(results.robots) and not any(note.teams_without_results for note in results.notes)
+    live_fields = ["event record", "rankings", "match results"]
+    if not checked:
+        live_fields += ["season record", "comparative performance metrics"]
+    if not checked or any(robot.awards is None for robot in results.robots):
+        live_fields.append("awards")
+    label = str(year) if year is not None else "FRC"
+    return TeamContextOutput(
+        team_number=team_number,
+        year=year,
+        indexed_sources=sources,
+        mechanism_search=mechanism_search,
+        visual_review_required=bool(mechanism_search is not None and mechanism_search.results),
+        season_results=results,
+        performance_checked=checked,
+        performance_fields_requiring_live_research=live_fields,
+        live_research_targets=team_research_targets(team_number, year),
+        suggested_web_queries=[
+            f"Team {team_number} {label} {'rankings awards' if checked else 'record rankings awards'}",
+            f"Team {team_number} {label} match results",
+        ],
+    )

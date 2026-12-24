@@ -30,6 +30,31 @@ reciprocal rank fusion, and reranks the top `RERANK_CANDIDATES` pages with `rera
 whose rerank score is below `SEARCH_MIN_SCORE` is dropped, and a search with no page left
 abstains. Team, year, source, and mechanism filters are exact.
 
+## What a search response tells you
+
+There is no built-in chat. Callers bring their own model, so each response carries what that model
+needs to answer honestly. REST and MCP return the same fields.
+
+| Field | Meaning |
+| --- | --- |
+| `unanswered` | Set when the question seems to ask how robots performed. Binders do not record that |
+| `abstention_reason` | Why there are no results, and which teams or seasons are indexed instead |
+| `evidence_limits` | What these pages cannot show, including how few binders the search covered |
+| `applied_filters` | Filters in use. `origins` says if each came from the `caller` or the `question` |
+| `coverage` | Binders, robots, teams, and seasons behind the filters, how many robots have season results, and requested teams or seasons with no binder |
+| `season_results` | One [season result](#season-results) per robot, and a note for each season without them |
+| `results[].credit` | Team name, binder title, release page, original PDF, and CAD links from the [catalog](#binder-catalog). `note` is set when the original source is unknown |
+
+- **Filters from the question.** Teams and seasons that the query clearly names become filters:
+  "254's 2023 intake" searches one binder. Counts, parts, and open ranges do not: "1 Kraken", "775
+  motor", "2024 aluminum", "since 2022". `team_numbers` and `years` replace what the question says,
+  and `"filters_from_question": false` turns the reading off. An empty list counts as not set.
+- **Not indexed.** If no binder matches, the search returns nothing. If only some of the named teams
+  or seasons are missing, it searches the rest and lists the missing ones in `coverage`.
+- **Questions about results.** The query embedding is compared with example questions about winning
+  and about designs (`app/rag/grounding.py`), so there is no word list and no extra request. It can
+  miss, so `evidence_limits` states the same limit on every search.
+
 ## Quick start
 
 ```bash
@@ -54,7 +79,7 @@ usage through Convex.
 
 | Endpoint | Purpose |
 | --- | --- |
-| `POST /search` | `query`, `top_k`, and optional `team_numbers`, `years`, `source_ids`, `mechanism_types`, `sort` |
+| `POST /search` | `query`, `top_k`, and optional `team_numbers`, `years`, `source_ids`, `mechanism_types`, `sort`, `filters_from_question` |
 | `GET /sources` | Indexed binders, filterable by `team`, `year`, `source_id` |
 | `GET /similar?result_id=` | Pages similar to a result by text, shape, or both |
 | `GET /pages/{source_pdf}/{page}` | One page with its summary, text, and image URLs |
@@ -80,7 +105,8 @@ export before updating its sha256.
 
 Ingestion takes team, season, and source URL from the catalog. A PDF with no entry, or one whose
 sha256 differs from its entry, is still indexed, with team and season read from its filename and no
-source URL.
+source URL. Credit in responses is looked up when a page is read and also requires the sha256 to
+match, so a corrected entry needs a restart but no new index.
 
 To add a binder, append an entry whose `source_id` is `<team>-<season>`, or `<team>-<part>-<season>`
 when a team published several that season. Record only what the team made public, and set
@@ -92,8 +118,8 @@ The API also serves a stateless Streamable HTTP MCP server at `/mcp`. It accepts
 tokens only. It has nine read-only tools:
 
 - `search(...)` searches mechanisms with optional team, year, source, mechanism, sort, and
-  result-count controls. Results include page ids, summaries, mechanism tags, score bands,
-  coverage, and an abstention reason when no page is relevant enough.
+  result-count controls. Results include page ids, summaries, mechanism tags, score bands, credit,
+  and [what the search can support](#what-a-search-response-tells-you).
 - `inspect_candidates(ids, include_assets)` returns labeled page previews, up to four extracted
   figures per page, stable asset ids, and page text so the model can check visual relevance before
   anything is displayed.
@@ -107,9 +133,10 @@ tokens only. It has nine read-only tools:
 - `browse_source(...)` walks one binder by page range or section, with a cursor for long scans.
 - `get_game_context(year, topics)` returns reviewed season facts for 2018-2026 games, each cited
   to the official FIRST manual.
-- `get_team_context(team_number, year, mechanism_query, top_k)` resolves a team's indexed binders,
-  can run a team-filtered search, and returns public FIRST Events and The Blue Alliance pages for
-  live performance research. It reports `performance_checked: false`.
+- `get_team_context(team_number, year, mechanism_query, top_k)` resolves a team's indexed binders
+  and local season results, and can run a team-filtered search. It links public FIRST Events and
+  The Blue Alliance pages for what the local data lacks, such as match results.
+  `performance_checked` is true when every season in scope has a local result.
 
 Every non-empty mechanism search goes `search` -> `inspect_candidates` -> `render_search_results`.
 Inspection images are model-only inputs, and the render tool is the only path for displaying
@@ -124,6 +151,7 @@ Configure the resource server with:
 ```dotenv
 MCP_PUBLIC_BASE_URL=https://api.example.com
 MCP_OAUTH_SCOPES=openid
+MCP_REQUIRE_TOKEN_AUDIENCE=false
 MCP_ALLOWED_ORIGINS=https://chatgpt.com,https://claude.ai
 CLERK_OAUTH_ISSUER_URL=https://clerk.example.com
 CLERK_SECRET_KEY=sk_live_...
@@ -132,6 +160,13 @@ CLERK_SECRET_KEY=sk_live_...
 In the same Clerk instance, enable Dynamic client registration and set its default scope to
 `openid`. Some MCP clients, including ChatGPT and Claude, omit scopes when they register. The
 protected-resource discovery document is served at `/.well-known/oauth-protected-resource/mcp`.
+
+Clerk verifies any token its instance issued, including ones meant for another service. The server
+refuses a token whose `aud` names other resources but not `MCP_PUBLIC_BASE_URL/mcp`. Clerk leaves
+`aud` out unless **Include Audience** is on in its OAuth application settings, and such tokens are
+still accepted so that existing sign-ins keep working. To close that too, turn the setting on, have
+clients sign in again, check that Claude and ChatGPT still connect, then set
+`MCP_REQUIRE_TOKEN_AUDIENCE=true`.
 
 Inspect a running endpoint with `npx @modelcontextprotocol/inspector`: select Streamable HTTP,
 enter the `/mcp` URL, and complete the Clerk login flow. In ChatGPT developer mode, refresh the
@@ -189,7 +224,7 @@ pip install -e '.[dev]'
 pytest -q
 ```
 
-`tests/test_e2e.py` builds a real index from two generated binders and drives the REST API and the
+`tests/test_e2e.py` builds a real index from three generated binders and drives the REST API and the
 MCP tools end to end. It needs `VOYAGE_API_KEY` and Anthropic credentials and skips without them.
 Model outputs are cached under `.pytest_cache/`, so reruns cost almost nothing.
 

@@ -1,6 +1,6 @@
 [project]
 name = "frc-mechanism-rag"
-version = "0.1.0"
+version = "2.0.0"
 description = "Hybrid multimodal search API and MCP server for FRC technical binders."
 requires-python = ">=3.11"
 dependencies = [

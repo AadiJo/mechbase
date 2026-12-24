@@ -58,6 +58,9 @@ class Settings(BaseSettings):
     )
     mcp_search_top_k: int = Field(default=10, ge=1, le=20, alias="MCP_SEARCH_TOP_K")
     mcp_oauth_scopes: str = Field(default="openid", alias="MCP_OAUTH_SCOPES")
+    # Refuse tokens that name no resource. Turn on once Clerk's "Include Audience" setting is on and
+    # connected clients have signed in again. Tokens for another resource are always refused.
+    mcp_require_token_audience: bool = Field(default=False, alias="MCP_REQUIRE_TOKEN_AUDIENCE")
     mcp_allowed_origins: str = Field(
         default="https://chatgpt.com,https://claude.ai",
         alias="MCP_ALLOWED_ORIGINS",
