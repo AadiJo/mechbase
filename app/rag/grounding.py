@@ -35,6 +35,9 @@ EVIDENCE_LIMITS = [
 # Listing more binders than this in a sentence stops helping. `coverage` always has every team.
 MAX_LISTED_ROBOTS = 8
 
+# A question naming more robots or seasons than this reads as a survey, not a comparison.
+MAX_COMPARED = 8
+
 # A question is about results when it is closer to one of the first list than to any of the second.
 # Comparing meanings catches "made it to Einstein" or "undefeated", which no word list would.
 RESULT_QUESTIONS = [
@@ -82,6 +85,33 @@ def matches(binder: IndexedBinder, filters: AppliedFilters) -> bool:
             not filters.mechanism_types
             or not binder.mechanism_types.isdisjoint(filters.mechanism_types)
         )
+    )
+
+
+def compared(filters: AppliedFilters, binders: Sequence[IndexedBinder]) -> dict[str, list[str]]:
+    """Source ids of each robot or season being compared, by name. Empty when it is not a comparison.
+
+    `binders` are the ones that match the filters. Naming two teams compares teams, naming two
+    seasons compares seasons, and passing two source ids compares binders.
+    """
+    by_team, by_year = len(filters.team_numbers) > 1, len(filters.years) > 1
+    by_binder = len(filters.source_ids) > 1
+    sides: dict[str, list[str]] = {}
+    for binder in binders:
+        parts = [
+            f"team {binder.team}" if by_team else "",
+            str(binder.year) if by_year else "",
+            binder.source_id if by_binder else "",
+        ]
+        sides.setdefault(" ".join(filter(None, parts)), []).append(binder.source_id)
+    return sides if 1 < len(sides) <= MAX_COMPARED else {}
+
+
+def weak_sides(names: Sequence[str]) -> str:
+    """For a comparison where some robot or season only has a page below the relevance cutoff."""
+    return (
+        f"No page was clearly relevant for {' or '.join(names)}, so the closest one is included "
+        "with score_band weak. Check that it answers the question before using it."
     )
 
 

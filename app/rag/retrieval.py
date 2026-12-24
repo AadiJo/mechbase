@@ -4,10 +4,15 @@ Search runs three retrievers in one Qdrant call (dense text, BM25, page image), 
 reciprocal rank fusion, then reranks the fused pages with a cross-encoder. Rerank scores are
 comparable across queries, so one threshold decides when to abstain.
 
+A comparison retrieves each named robot separately and returns the best page of each one first, so
+a robot with many good pages cannot hide the others. A robot whose best page is under the threshold
+still gets that page, marked weak.
+
 Teams and seasons that the question clearly names become filters, and a search for a robot that is
 not indexed declines before it costs anything. See `app.rag.query` and `app.rag.grounding`.
 """
 
+from collections.abc import Collection
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
@@ -41,6 +46,8 @@ from app.rag.voyage import Voyage
 PREFETCH_LIMIT = 50
 # The reranker reads at most this much of each page document.
 RERANK_DOCUMENT_CHARS = 6000
+# A page with less text than this keeps its specs in the image.
+IMAGE_ONLY_CHARS = 200
 SCROLL_PAGE = 256
 SimilarityReason = Literal["text", "shape", "both"]
 
@@ -128,9 +135,39 @@ class Retriever:
         image = self.pool.submit(self.voyage.embed_image_query, query)
         return QueryVectors(self.voyage.embed_texts([query], "query")[0], image.result())
 
-    def _rank(self, request: SearchRequest, vectors: QueryVectors) -> list[ScoredPage]:
+    def _rank(
+        self, request: SearchRequest, vectors: QueryVectors, sides: Collection[list[str]] = ()
+    ) -> list[ScoredPage]:
+        """`sides` are the source ids of each robot in a comparison. They share the candidates."""
         query = request.query.strip()
-        sparse = query_vector(query)
+        requests = [request.model_copy(update={"source_ids": side}) for side in sides] or [request]
+        limit = max(1, self.settings.rerank_candidates // len(requests))
+        responses = self.client.query_batch_points(
+            self.alias, [self._fusion(item, vectors, limit) for item in requests]
+        )
+        fused = [point for response in responses for point in response.points]
+        pages = [Page.model_validate(point.payload) for point in fused]
+        scores = self.voyage.rerank(
+            query, [page.document()[:RERANK_DOCUMENT_CHARS] for page in pages]
+        )
+        ranked = [
+            ScoredPage(page, score, {"fusion_rank": rank, "fusion_score": point.score})
+            for page, score, point, rank in zip(
+                pages,
+                scores,
+                fused,
+                (rank for response in responses for rank in range(1, len(response.points) + 1)),
+                strict=True,
+            )
+        ]
+        ranked.sort(key=lambda item: item.score, reverse=True)
+        return ranked[: request.top_k]
+
+    def _fusion(
+        self, request: SearchRequest, vectors: QueryVectors, limit: int
+    ) -> models.QueryRequest:
+        """One hybrid query: dense text, page image, and BM25, fused by rank."""
+        sparse = query_vector(request.query.strip())
         query_filter = _filter(request)
         prefetch = [
             models.Prefetch(
@@ -149,23 +186,12 @@ class Retriever:
                     query=sparse, using=SPARSE_VECTOR, filter=query_filter, limit=PREFETCH_LIMIT
                 )
             )
-        fused = self.client.query_points(
-            self.alias,
+        return models.QueryRequest(
             prefetch=prefetch,
             query=models.FusionQuery(fusion=models.Fusion.RRF),
-            limit=self.settings.rerank_candidates,
+            limit=limit,
             with_payload=True,
-        ).points
-        pages = [Page.model_validate(point.payload) for point in fused]
-        scores = self.voyage.rerank(
-            query, [page.document()[:RERANK_DOCUMENT_CHARS] for page in pages]
         )
-        ranked = [
-            ScoredPage(page, score, {"fusion_rank": rank + 1, "fusion_score": point.score})
-            for rank, (page, score, point) in enumerate(zip(pages, scores, fused, strict=True))
-        ]
-        ranked.sort(key=lambda item: item.score, reverse=True)
-        return ranked[: request.top_k]
 
     def search(self, request: SearchRequest) -> SearchResponse:
         binders = self.binders()
@@ -196,12 +222,28 @@ class Retriever:
                 "top_k": self.settings.rerank_candidates,
             }
         )
-        ranked = self._rank(resolved, vectors)
-        relevant = [item for item in ranked if item.score >= self.settings.search_min_score]
+        sides = grounding.compared(filters, matching)
+        ranked = self._rank(resolved, vectors, sides.values())
+        floor = self.settings.search_min_score
+        # A page about one robot answers only part of a comparison, so it can score under the cutoff
+        # even when it holds that robot's answer. The best page of each side is kept regardless.
+        leads: dict[str, ScoredPage] = {}
+        if any(item.score >= floor for item in ranked):
+            for item in ranked:
+                side = next((s for s, ids in sides.items() if item.page.source_id in ids), None)
+                if side:
+                    leads.setdefault(side, item)
+        lead_ids = {item.page.id for item in leads.values()}
+        relevant = [item for item in ranked if item.score >= floor or item.page.id in lead_ids]
+        weak = [side for side, item in leads.items() if item.score < floor]
+        if weak:
+            response.evidence_limits.append(grounding.weak_sides(weak))
         if request.sort == "newest":
             relevant.sort(key=lambda item: (item.page.year or 0, item.score), reverse=True)
         elif request.sort == "oldest":
             relevant.sort(key=lambda item: (item.page.year or 9999, -item.score))
+        else:
+            relevant.sort(key=lambda item: item.page.id not in lead_ids)
         returned = relevant[: request.top_k]
         response.results = [
             self.result(item.page, item.score, debug=item.debug if request.debug else {})
@@ -392,6 +434,11 @@ class Retriever:
             summary=description.summary if description else None,
             mechanism_types=description.mechanism_types if description else [],
             text=page.text,
+            components_in_image=(
+                description.components
+                if description and len(page.text.strip()) < IMAGE_ONLY_CHARS
+                else []
+            ),
             page_image_url=self.settings.artifact_url(page.page_image),
             figure_urls=[self.settings.artifact_url(figure.path) for figure in page.figures],
             page_context_url=context_url,
@@ -411,7 +458,8 @@ class Retriever:
         return SearchResult(
             **view.model_dump(),
             score=score,
-            score_band=self.score_band(score),
+            # Similarity scores are on another scale, so the rerank bands do not apply to them.
+            score_band="relevant" if similarity_reason else self.score_band(score),
             artifact_url=view.page_image_url,
             linked_artifact_urls=view.figure_urls,
             similarity_reason=similarity_reason,
@@ -420,6 +468,8 @@ class Retriever:
 
     def score_band(self, score: float) -> ScoreBand:
         floor = self.settings.search_min_score
+        if score < floor:
+            return "weak"
         if score >= floor + (1 - floor) * 0.5:
             return "strong"
         if score >= floor + (1 - floor) * 0.2:

@@ -30,10 +30,16 @@ reciprocal rank fusion, and reranks the top `RERANK_CANDIDATES` pages with `rera
 whose rerank score is below `SEARCH_MIN_SCORE` is dropped, and a search with no page left
 abstains. Team, year, source, and mechanism filters are exact.
 
+A search that names two to eight teams, seasons, or source ids is a comparison. Each one gets its
+own share of the candidates, and the best page of each comes first, so a robot with many good pages
+cannot hide the others. When some have relevant pages and another does not, its closest page is kept
+with `score_band` `weak`, and `evidence_limits` says so.
+
 ## What a search response tells you
 
 There is no built-in chat. Callers bring their own model, so each response carries what that model
-needs to answer honestly. REST and MCP return the same fields.
+needs to answer honestly. REST and MCP return the same fields, except that MCP lists credit once per
+binder in `credits`, by `source_id`.
 
 | Field | Meaning |
 | --- | --- |
@@ -43,6 +49,8 @@ needs to answer honestly. REST and MCP return the same fields.
 | `applied_filters` | Filters in use. `origins` says if each came from the `caller` or the `question` |
 | `coverage` | Binders, robots, teams, and seasons behind the filters, how many robots have season results, and requested teams or seasons with no binder |
 | `season_results` | One [season result](#season-results) per robot, and a note for each season without them |
+| `results[].text` | The page's own text. MCP cuts it at 2,000 characters |
+| `results[].components_in_image` | Parts and ratios that a model read from the image of a page with almost no text. Check the image before quoting a number |
 | `results[].credit` | Team name, binder title, release page, original PDF, and CAD links from the [catalog](#binder-catalog). `note` is set when the original source is unknown |
 
 - **Filters from the question.** Teams and seasons that the query clearly names become filters:
@@ -232,6 +240,20 @@ recall, hit@1, MRR, abstention rates, latency, and a threshold sweep for `SEARCH
 Grades are cached in `evals/judgments.jsonl` and shared by every run, so only pages no system has
 surfaced before cost a judge call. Rankings made elsewhere can be scored with
 `python -m app.rag.eval score --rankings file.json`.
+
+That measures which pages are found. `evals/agent.json` measures what reaches the caller's model: 18
+comparisons and 14 specs, with 58 values that are printed in the binders. A value counts only if it
+is inside the first N characters of the MCP `search` JSON. It needs the full index, and no model
+grades it.
+
+```bash
+python -m app.mcp.eval --out evals/runs/my-change.json
+```
+
+| Run | First 3,500 characters | First 7,000 | First 21,000 |
+| --- | --- | --- | --- |
+| `agent-first-500-chars`: the first 500 characters of each page, metadata first | 21.9% | 83.3% | 89.1% |
+| `agent-comparison-sides`: page text, credit once per binder, each robot first | 64.1% | 98.4% | 98.4% |
 
 ## Tests
 

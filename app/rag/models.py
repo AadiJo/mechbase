@@ -7,7 +7,8 @@ from app.catalog.models import CadLink
 from app.results.models import SeasonResult
 
 SearchSort = Literal["relevance", "newest", "oldest"]
-ScoreBand = Literal["relevant", "good", "strong"]
+# `weak` is below the relevance cutoff. Only a comparison returns it, for a robot with nothing better.
+ScoreBand = Literal["weak", "relevant", "good", "strong"]
 PageKind = Literal[
     "mechanism",
     "robot_overview",
@@ -244,6 +245,13 @@ class PageView(BaseModel):
     summary: str | None = None
     mechanism_types: list[MechanismType] = Field(default_factory=list)
     text: str
+    components_in_image: list[str] = Field(
+        default_factory=list,
+        description=(
+            "Parts and ratios a model read from the page image. Filled only when the page has "
+            "almost no text. Check the image before quoting a number."
+        ),
+    )
     page_image_url: str
     figure_urls: list[str] = Field(default_factory=list)
     page_context_url: str
@@ -271,17 +279,18 @@ class Grounding(BaseModel):
     evidence_limits: list[str] = Field(default_factory=list)
     applied_filters: AppliedFilters = Field(default_factory=AppliedFilters)
     coverage: SearchCoverage = Field(default_factory=SearchCoverage)
-    season_results: SeasonResults = Field(default_factory=SeasonResults)
 
 
 class SearchResponse(Grounding):
     query: str
     results: list[SearchResult]
+    season_results: SeasonResults = Field(default_factory=SeasonResults)
 
 
 class SimilarPagesResponse(Grounding):
     seed: PageView
     results: list[SearchResult]
+    season_results: SeasonResults = Field(default_factory=SeasonResults)
 
 
 class PageTextResponse(BaseModel):

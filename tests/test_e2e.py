@@ -22,6 +22,13 @@ Failure modes covered:
 - credit and results: a cataloged binder lacks its team name, release page, PDF, or CAD, an
   uncataloged or edited binder is credited to someone, results repeat for every page of a robot,
   a season without results is silent, team context sends models to browse for local data
+- comparisons: one robot fills the first results and hides the other, a named robot whose best page is
+  under the cutoff disappears or passes as a good match, an off-domain question naming two robots
+  returns weak pages, putting robots first overrides a requested sort or drops the best page, a
+  question about one robot is reordered, similar pages are all marked weak
+- what an agent receives: a spec printed late on a page is cut off, a spec that is only in a page
+  image is indexed but never shown, credit is missing for a returned binder, metadata comes
+  before the results
 - MCP limits: one user can run unlimited paid searches, a cached repeat is charged, a second tool
   gets around the limit, free tools are blocked too
 - MCP: search -> inspect -> render does not round-trip ids and asset ids, fetch misses
@@ -49,7 +56,7 @@ from fastapi.testclient import TestClient
 from mcp.client.session import ClientSession
 from mcp.client.streamable_http import streamable_http_client
 from mcp.server.auth.provider import AccessToken
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 from qdrant_client import QdrantClient
 
 from app.api import auth
@@ -58,6 +65,7 @@ from app.api.main import create_app
 from app.catalog import fetch
 from app.rag.config import Settings
 from app.rag.ingest import build_index
+from app.rag.models import SearchRequest
 from app.rag.retrieval import Retriever
 
 pytestmark = pytest.mark.skipif(
@@ -137,6 +145,22 @@ BINDERS = {
             ),
             None,
         ),
+        # The ratio is past the first 500 characters of the page.
+        (
+            "Note Indexer",
+            (
+                "The indexer carries a note from the intake to the shooter and holds it there until "
+                "the flywheels are at speed. We first tried a single belt on one side, but notes "
+                "turned sideways and jammed against the frame. The second version drives the note "
+                "from both sides with polyurethane belts, so it stays centered all the way up. A "
+                "beam break near the top tells the robot that a note is ready, and the driver sees "
+                "a light. Side plates are polycarbonate so students can watch for jams during a "
+                "match and clear them quickly in the pit between matches. One NEO 550 drives both "
+                "belts through a 17:43 reduction."
+            ),
+            None,
+        ),
+        ("Amp Arm Gearbox", "2x NEO Vortex\n23:1 cycloidal gearbox\n#35 chain to the arm", "scan"),
     ],
 }
 
@@ -145,6 +169,14 @@ def write_binder(path: Path, pages: list[tuple[str, str, str | None]]) -> None:
     with pymupdf.open() as pdf:
         for heading, body, figure_color in pages:
             page = pdf.new_page()
+            if figure_color == "scan":  # All of the text is inside an image.
+                picture = Image.new("RGB", (1200, 900), "white")
+                font = ImageFont.load_default(size=64)
+                ImageDraw.Draw(picture).text((60, 80), f"{heading}\n\n{body}", "black", font)
+                stream = io.BytesIO()
+                picture.save(stream, "PNG")
+                page.insert_image(pymupdf.Rect(36, 36, 576, 441), stream=stream.getvalue())
+                continue
             page.insert_text((72, 90), heading, fontsize=28)
             page.insert_textbox(pymupdf.Rect(72, 120, 540, 400), body, fontsize=13)
             if figure_color:
@@ -288,7 +320,7 @@ def test_ingestion_indexes_every_page_with_figures(env) -> None:
     response = env["http"].get("/sources", headers=HEADERS)
     sources = {source["source_id"]: source for source in response.json()["sources"]}
     assert sources["9999-2025"]["page_count"] == 4
-    assert sources["2099-2024"]["page_count"] == 2
+    assert sources["2099-2024"]["page_count"] == 4
     assert sources["9999-2025"]["figure_count"] == 2
     assert sources["2099-2024"]["game"] == "Crescendo"
     assert env["retriever"].revision() == env["first_collection"]
@@ -430,6 +462,48 @@ def test_question_about_winning_says_binders_cannot_answer_it(env) -> None:
     assert search(env, "elevator gear ratio and motor count")["unanswered"] is None
 
 
+def test_comparison_puts_each_named_robot_first(env) -> None:
+    query = "compare motor and wheel choices on 2099 and 9999"
+    ranked = env["retriever"].rank(
+        SearchRequest(query=query, team_numbers=["2099", "9999"], top_k=10)
+    )
+    # The case being fixed: one robot has the best two pages.
+    assert [item.page.team for item in ranked[:2]] == ["2099", "2099"]
+
+    body = search(env, query)
+    assert [result["team"] for result in body["results"][:2]] == ["2099", "9999"]
+    assert body["results"][0]["id"] == ranked[0].page.id
+    rest = [result["score"] for result in body["results"][2:]]
+    assert rest == sorted(rest, reverse=True)
+
+    newest = search(env, query, sort="newest")
+    assert [result["year"] for result in newest["results"]][:2] == [2025, 2024]
+
+    alone = [result["score"] for result in search(env, "team 2099 motors and gearboxes")["results"]]
+    assert len(alone) > 1 and alone == sorted(alone, reverse=True)
+
+
+def test_comparison_keeps_a_weak_page_for_each_robot_and_says_so(env) -> None:
+    body = search(env, "compare the note shooters with a hood on 2099 and 5940")
+    bands = {result["team"]: result["score_band"] for result in body["results"]}
+    assert set(bands) == {"2099", "5940"}
+    assert bands["5940"] == "weak" and bands["2099"] != "weak"
+    assert any("5940" in limit and "weak" in limit for limit in body["evidence_limits"])
+
+    both = search(env, "2099 vs 9999: which motors drive each mechanism")
+    assert "weak" not in {result["score_band"] for result in both["results"]}
+    assert not any("weak" in limit for limit in both["evidence_limits"])
+
+    # Weak pages only accompany relevant ones.
+    neither = search(env, "sourdough feeding schedules of teams 2099 and 9999")
+    assert neither["results"] == [] and neither["abstention_reason"]
+
+    page_id = both["results"][0]["id"]
+    similar = env["http"].get(f"/similar?result_id={page_id}", headers=HEADERS).json()
+    assert similar["results"]
+    assert "weak" not in {result["score_band"] for result in similar["results"]}
+
+
 @asynccontextmanager
 async def mcp_session(env, **overrides) -> AsyncIterator[ClientSession]:
     """An initialized MCP client talking to the app over its real HTTP transport."""
@@ -497,6 +571,36 @@ def test_mcp_search_inspect_render_fetch_and_browse(env) -> None:
     anyio.run(run)
 
 
+def test_mcp_search_carries_the_specs_and_credits_each_binder_once(env) -> None:
+    async def run() -> None:
+        async with mcp_session(env) as session:
+
+            async def call(query: str) -> dict:
+                result = await session.call_tool("search", {"query": query})
+                assert not result.is_error, result.content
+                return result.structured_content
+
+            late = await call("note indexer belts and reduction")
+            assert (late["results"][0]["source_id"], late["results"][0]["page"]) == ("2099-2024", 3)
+            assert "17:43" in late["results"][0]["text"]
+            assert late["results"][0]["components_in_image"] == []
+
+            scanned = await call("amp arm gearbox with cycloidal reduction")
+            assert scanned["results"][0]["page"] == 4
+            assert scanned["results"][0]["text"] == ""
+            assert any("23:1" in part for part in scanned["results"][0]["components_in_image"])
+
+            compared = await call("2099 vs 9999: which motors drive each mechanism")
+            shown = {item["source_id"] for item in compared["results"]}
+            assert set(compared["credits"]) == shown == {"2099-2024", "9999-2025"}
+            assert len(compared["results"]) > len(shown)
+            order = list(compared)
+            assert order.index("evidence_limits") < order.index("results")
+            assert order.index("results") < order.index("season_results")
+
+    anyio.run(run)
+
+
 def test_mcp_limits_paid_searches_per_user(env) -> None:
     """Every search that reaches the paid models counts, through any tool. Repeats are cached."""
 
@@ -538,15 +642,16 @@ def test_mcp_grounds_results_like_rest(env) -> None:
             found = await call("search", query="power cube intake 2018")
             assert found["applied_filters"]["years"] == [2018]
             assert found["applied_filters"]["origins"] == {"years": "question"}
-            assert {item["credit"]["release_url"] for item in found["results"]} == {CREDIT_URL}
-            assert found["results"][0]["credit"]["cad"][0]["url"] == CAD_URL
+            assert {item["source_id"] for item in found["results"]} == {"5940-2018"}
+            assert found["credits"]["5940-2018"]["release_url"] == CREDIT_URL
+            assert found["credits"]["5940-2018"]["cad"][0]["url"] == CAD_URL
             assert [robot["team"] for robot in found["season_results"]["robots"]] == ["5940"]
             assert (found["coverage"]["binders"], found["coverage"]["teams"]) == (1, ["5940"])
 
             corrected = await call("search", query="note shooter for the 2018 game", years=[2024])
             assert {item["year"] for item in corrected["results"]} == {2024}
             assert corrected["applied_filters"]["origins"] == {"years": "caller"}
-            assert "unknown" in corrected["results"][0]["credit"]["note"]
+            assert "unknown" in corrected["credits"]["2099-2024"]["note"]
             assert corrected["season_results"]["robots"] == []
             assert corrected["season_results"]["notes"][0]["season"] == 2024
 

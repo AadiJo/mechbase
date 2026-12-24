@@ -1,0 +1,354 @@
+[
+  {
+    "id": "comparison-01",
+    "type": "comparison",
+    "found": {
+      "3500": 0.0,
+      "7000": 1.0,
+      "21000": 1.0
+    },
+    "sides_first": 1.0,
+    "characters": 23515
+  },
+  {
+    "id": "comparison-02",
+    "type": "comparison",
+    "found": {
+      "3500": 0.0,
+      "7000": 0.5,
+      "21000": 0.5
+    },
+    "sides_first": 0.0,
+    "characters": 11666
+  },
+  {
+    "id": "comparison-03",
+    "type": "comparison",
+    "found": {
+      "3500": 0.0,
+      "7000": 1.0,
+      "21000": 1.0
+    },
+    "sides_first": 1.0,
+    "characters": 19769
+  },
+  {
+    "id": "comparison-04",
+    "type": "comparison",
+    "found": {
+      "3500": 0.0,
+      "7000": 0.6666666666666666,
+      "21000": 1.0
+    },
+    "sides_first": 1.0,
+    "characters": 13185
+  },
+  {
+    "id": "comparison-05",
+    "type": "comparison",
+    "found": {
+      "3500": 0.0,
+      "7000": 1.0,
+      "21000": 1.0
+    },
+    "sides_first": 1.0,
+    "characters": 19748
+  },
+  {
+    "id": "comparison-06",
+    "type": "comparison",
+    "found": {
+      "3500": 0.0,
+      "7000": 1.0,
+      "21000": 1.0
+    },
+    "sides_first": 1.0,
+    "characters": 7987
+  },
+  {
+    "id": "comparison-07",
+    "type": "comparison",
+    "found": {
+      "3500": 0.0,
+      "7000": 0.3333333333333333,
+      "21000": 1.0
+    },
+    "sides_first": 1.0,
+    "characters": 24690
+  },
+  {
+    "id": "comparison-08",
+    "type": "comparison",
+    "found": {
+      "3500": 0.0,
+      "7000": 1.0,
+      "21000": 1.0
+    },
+    "sides_first": 1.0,
+    "characters": 10763
+  },
+  {
+    "id": "comparison-09",
+    "type": "comparison",
+    "found": {
+      "3500": 0.0,
+      "7000": 1.0,
+      "21000": 1.0
+    },
+    "sides_first": 1.0,
+    "characters": 21090
+  },
+  {
+    "id": "comparison-10",
+    "type": "comparison",
+    "found": {
+      "3500": 0.0,
+      "7000": 0.6666666666666666,
+      "21000": 1.0
+    },
+    "sides_first": 0.0,
+    "characters": 15586
+  },
+  {
+    "id": "comparison-11",
+    "type": "comparison",
+    "found": {
+      "3500": 0.0,
+      "7000": 1.0,
+      "21000": 1.0
+    },
+    "sides_first": 1.0,
+    "characters": 21404
+  },
+  {
+    "id": "comparison-12",
+    "type": "comparison",
+    "found": {
+      "3500": 0.0,
+      "7000": 0.5,
+      "21000": 1.0
+    },
+    "sides_first": 0.0,
+    "characters": 23480
+  },
+  {
+    "id": "comparison-13",
+    "type": "comparison",
+    "found": {
+      "3500": 0.0,
+      "7000": 1.0,
+      "21000": 1.0
+    },
+    "sides_first": 1.0,
+    "characters": 24209
+  },
+  {
+    "id": "comparison-14",
+    "type": "comparison",
+    "found": {
+      "3500": 0.0,
+      "7000": 1.0,
+      "21000": 1.0
+    },
+    "sides_first": 1.0,
+    "characters": 23757
+  },
+  {
+    "id": "comparison-15",
+    "type": "comparison",
+    "found": {
+      "3500": 0.0,
+      "7000": 1.0,
+      "21000": 1.0
+    },
+    "sides_first": 1.0,
+    "characters": 12765
+  },
+  {
+    "id": "comparison-16",
+    "type": "comparison",
+    "found": {
+      "3500": 0.0,
+      "7000": 1.0,
+      "21000": 1.0
+    },
+    "sides_first": 1.0,
+    "characters": 6771
+  },
+  {
+    "id": "comparison-17",
+    "type": "comparison",
+    "found": {
+      "3500": 0.0,
+      "7000": 1.0,
+      "21000": 1.0
+    },
+    "sides_first": 1.0,
+    "characters": 10104
+  },
+  {
+    "id": "comparison-18",
+    "type": "comparison",
+    "found": {
+      "3500": 0.0,
+      "7000": 1.0,
+      "21000": 1.0
+    },
+    "sides_first": 1.0,
+    "characters": 21279
+  },
+  {
+    "id": "spec-01",
+    "type": "spec",
+    "found": {
+      "3500": 1.0,
+      "7000": 1.0,
+      "21000": 1.0
+    },
+    "sides_first": 1.0,
+    "characters": 5307
+  },
+  {
+    "id": "spec-02",
+    "type": "spec",
+    "found": {
+      "3500": 1.0,
+      "7000": 1.0,
+      "21000": 1.0
+    },
+    "sides_first": 1.0,
+    "characters": 15976
+  },
+  {
+    "id": "spec-03",
+    "type": "spec",
+    "found": {
+      "3500": 1.0,
+      "7000": 1.0,
+      "21000": 1.0
+    },
+    "sides_first": 1.0,
+    "characters": 3324
+  },
+  {
+    "id": "spec-04",
+    "type": "spec",
+    "found": {
+      "3500": 0.0,
+      "7000": 0.0,
+      "21000": 0.0
+    },
+    "sides_first": 1.0,
+    "characters": 3705
+  },
+  {
+    "id": "spec-05",
+    "type": "spec",
+    "found": {
+      "3500": 0.0,
+      "7000": 0.0,
+      "21000": 0.0
+    },
+    "sides_first": 1.0,
+    "characters": 8037
+  },
+  {
+    "id": "spec-06",
+    "type": "spec",
+    "found": {
+      "3500": 1.0,
+      "7000": 1.0,
+      "21000": 1.0
+    },
+    "sides_first": 1.0,
+    "characters": 5263
+  },
+  {
+    "id": "spec-07",
+    "type": "spec",
+    "found": {
+      "3500": 0.0,
+      "7000": 1.0,
+      "21000": 1.0
+    },
+    "sides_first": 1.0,
+    "characters": 19106
+  },
+  {
+    "id": "spec-08",
+    "type": "spec",
+    "found": {
+      "3500": 0.0,
+      "7000": 1.0,
+      "21000": 1.0
+    },
+    "sides_first": 1.0,
+    "characters": 9240
+  },
+  {
+    "id": "spec-09",
+    "type": "spec",
+    "found": {
+      "3500": 0.0,
+      "7000": 1.0,
+      "21000": 1.0
+    },
+    "sides_first": 1.0,
+    "characters": 7748
+  },
+  {
+    "id": "spec-10",
+    "type": "spec",
+    "found": {
+      "3500": 0.0,
+      "7000": 1.0,
+      "21000": 1.0
+    },
+    "sides_first": 1.0,
+    "characters": 22013
+  },
+  {
+    "id": "spec-11",
+    "type": "spec",
+    "found": {
+      "3500": 1.0,
+      "7000": 1.0,
+      "21000": 1.0
+    },
+    "sides_first": 1.0,
+    "characters": 8008
+  },
+  {
+    "id": "spec-12",
+    "type": "spec",
+    "found": {
+      "3500": 1.0,
+      "7000": 1.0,
+      "21000": 1.0
+    },
+    "sides_first": 1.0,
+    "characters": 5189
+  },
+  {
+    "id": "spec-13",
+    "type": "spec",
+    "found": {
+      "3500": 0.0,
+      "7000": 0.0,
+      "21000": 0.0
+    },
+    "sides_first": 1.0,
+    "characters": 4153
+  },
+  {
+    "id": "spec-14",
+    "type": "spec",
+    "found": {
+      "3500": 1.0,
+      "7000": 1.0,
+      "21000": 1.0
+    },
+    "sides_first": 1.0,
+    "characters": 10785
+  }
+]
