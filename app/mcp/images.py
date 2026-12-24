@@ -10,7 +10,7 @@ from PIL import Image, UnidentifiedImageError
 
 from app.rag.config import Settings
 from app.rag.image_cache import cached_resized_image
-from app.rag.models import ImageContextResponse
+from app.rag.models import PageView
 
 MAX_FIGURE_CANDIDATES = 16
 
@@ -33,23 +33,6 @@ class CandidateAssetSource:
     image_url: str
 
 
-def preview_image_url(context: ImageContextResponse) -> str | None:
-    return context.page_image_url or context.image_url or next(iter(context.image_urls), None)
-
-
-def load_preview_image(
-    context: ImageContextResponse,
-    settings: Settings,
-    *,
-    max_side: int = 1400,
-) -> PreviewImage | None:
-    image_url = preview_image_url(context)
-    if image_url is None:
-        return None
-
-    return load_preview_url(image_url, settings, max_side=max_side)
-
-
 def load_preview_url(
     image_url: str,
     settings: Settings,
@@ -70,7 +53,7 @@ def load_preview_url(
         cached = cached_resized_image(
             source,
             max_side,
-            settings.artifact_dir / ".embedding-cache",
+            settings.rag_state_dir / "cache" / "resized",
         )
         data = cached.read_bytes()
         with Image.open(cached) as resized:
@@ -89,7 +72,7 @@ def load_preview_url(
 
 
 def candidate_asset_sources(
-    context: ImageContextResponse,
+    context: PageView,
     *,
     include_assets: bool,
     max_figures: int = MAX_FIGURE_CANDIDATES,
@@ -109,10 +92,9 @@ def candidate_asset_sources(
         seen_urls.add(page_image_url)
         seen_asset_ids.add(assets[0].asset_id)
 
-    candidate_urls = [context.image_url, *context.image_urls]
     figures = []
-    for image_url in candidate_urls:
-        if image_url is None or image_url in seen_urls:
+    for image_url in context.figure_urls:
+        if image_url in seen_urls:
             continue
         seen_urls.add(image_url)
         asset_id = _asset_id_from_url("figure", image_url)
@@ -144,7 +126,7 @@ def _asset_id_from_url(kind: Literal["page", "figure"], image_url: str) -> str:
 
 def _artifact_path_from_url(image_url: str, settings: Settings) -> Path | None:
     url_path = unquote(urlparse(image_url).path)
-    prefixes = {settings.artifact_url_base.rstrip("/"), "/artifacts"}
+    prefixes = {settings.artifact_url_base.rstrip("/")}
     relative_path = next(
         (
             url_path.removeprefix(prefix + "/")

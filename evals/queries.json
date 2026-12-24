@@ -1,0 +1,1646 @@
+[
+ {
+  "id": "q001",
+  "query": "multi ball shooter",
+  "kind": "positive",
+  "origin": "hand",
+  "style": "keyword",
+  "seeds": [
+   {
+    "source_id": "694-2020",
+    "page": 19
+   },
+   {
+    "source_id": "254-2024",
+    "page": 14
+   }
+  ]
+ },
+ {
+  "id": "q002",
+  "query": "drum shooter",
+  "kind": "positive",
+  "origin": "hand",
+  "style": "keyword",
+  "seeds": [
+   {
+    "source_id": "254-2024",
+    "page": 14
+   },
+   {
+    "source_id": "254-2020",
+    "page": 22
+   }
+  ]
+ },
+ {
+  "id": "q003",
+  "query": "multi lane shooter",
+  "kind": "positive",
+  "origin": "hand",
+  "style": "keyword",
+  "seeds": [
+   {
+    "source_id": "254-2020",
+    "page": 22
+   },
+   {
+    "source_id": "254-2024",
+    "page": 14
+   }
+  ]
+ },
+ {
+  "id": "q004",
+  "query": "floor intake",
+  "kind": "positive",
+  "origin": "hand",
+  "style": "keyword",
+  "seeds": [
+   {
+    "source_id": "254-2023",
+    "page": 16
+   },
+   {
+    "source_id": "254-2024",
+    "page": 11
+   }
+  ]
+ },
+ {
+  "id": "q005",
+  "query": "indexer",
+  "kind": "positive",
+  "origin": "hand",
+  "style": "keyword",
+  "seeds": [
+   {
+    "source_id": "254-2020",
+    "page": 20
+   },
+   {
+    "source_id": "254-2025",
+    "page": 14
+   }
+  ]
+ },
+ {
+  "id": "q006",
+  "query": "climber",
+  "kind": "positive",
+  "origin": "hand",
+  "style": "keyword",
+  "seeds": [
+   {
+    "source_id": "254-2025",
+    "page": 17
+   },
+   {
+    "source_id": "2910-2025",
+    "page": 7
+   },
+   {
+    "source_id": "254-2024",
+    "page": 16
+   }
+  ]
+ },
+ {
+  "id": "q007",
+  "query": "coral end effector",
+  "kind": "positive",
+  "origin": "hand",
+  "style": "keyword",
+  "seeds": [
+   {
+    "source_id": "254-2025",
+    "page": 18
+   },
+   {
+    "source_id": "294-2025",
+    "page": 10
+   }
+  ]
+ },
+ {
+  "id": "q008",
+  "query": "algae intake",
+  "kind": "positive",
+  "origin": "hand",
+  "style": "keyword",
+  "seeds": [
+   {
+    "source_id": "3255-2025",
+    "page": 6
+   },
+   {
+    "source_id": "2910-2025",
+    "page": 8
+   },
+   {
+    "source_id": "1323-2025",
+    "page": 8
+   }
+  ]
+ },
+ {
+  "id": "q009",
+  "query": "swerve module gear ratio selection",
+  "kind": "positive",
+  "origin": "hand",
+  "style": "keyword",
+  "seeds": []
+ },
+ {
+  "id": "q010",
+  "query": "cascade elevator vs continuous elevator rigging",
+  "kind": "positive",
+  "origin": "hand",
+  "style": "keyword",
+  "seeds": []
+ },
+ {
+  "id": "q011",
+  "query": "coral ground intake",
+  "kind": "positive",
+  "origin": "hand",
+  "style": "keyword",
+  "seeds": []
+ },
+ {
+  "id": "q012",
+  "query": "algae removal from the reef",
+  "kind": "positive",
+  "origin": "hand",
+  "style": "keyword",
+  "seeds": []
+ },
+ {
+  "id": "q013",
+  "query": "deep cage climb mechanism",
+  "kind": "positive",
+  "origin": "hand",
+  "style": "keyword",
+  "seeds": []
+ },
+ {
+  "id": "q014",
+  "query": "turret shooter with adjustable hood",
+  "kind": "positive",
+  "origin": "hand",
+  "style": "keyword",
+  "seeds": []
+ },
+ {
+  "id": "q015",
+  "query": "beam break sensor for game piece detection",
+  "kind": "positive",
+  "origin": "hand",
+  "style": "keyword",
+  "seeds": []
+ },
+ {
+  "id": "q016",
+  "query": "over the bumper intake",
+  "kind": "positive",
+  "origin": "hand",
+  "style": "keyword",
+  "seeds": []
+ },
+ {
+  "id": "q017",
+  "query": "under the bumper intake for notes",
+  "kind": "positive",
+  "origin": "hand",
+  "style": "keyword",
+  "seeds": []
+ },
+ {
+  "id": "q018",
+  "query": "trap scoring on the stage chain",
+  "kind": "positive",
+  "origin": "hand",
+  "style": "keyword",
+  "seeds": []
+ },
+ {
+  "id": "q019",
+  "query": "AprilTag vision pose estimation",
+  "kind": "positive",
+  "origin": "hand",
+  "style": "keyword",
+  "seeds": []
+ },
+ {
+  "id": "q020",
+  "query": "belt vs chain for elevator",
+  "kind": "positive",
+  "origin": "hand",
+  "style": "keyword",
+  "seeds": []
+ },
+ {
+  "id": "q021",
+  "query": "double jointed arm",
+  "kind": "positive",
+  "origin": "hand",
+  "style": "keyword",
+  "seeds": []
+ },
+ {
+  "id": "q022",
+  "query": "telescoping arm for cones and cubes",
+  "kind": "positive",
+  "origin": "hand",
+  "style": "keyword",
+  "seeds": []
+ },
+ {
+  "id": "q023",
+  "query": "flywheel shooter compression and wheel choice",
+  "kind": "positive",
+  "origin": "hand",
+  "style": "keyword",
+  "seeds": []
+ },
+ {
+  "id": "q024",
+  "query": "scoring notes in the amp",
+  "kind": "positive",
+  "origin": "hand",
+  "style": "keyword",
+  "seeds": []
+ },
+ {
+  "id": "q025",
+  "query": "2022 cargo ball shooter",
+  "kind": "positive",
+  "origin": "hand",
+  "style": "keyword",
+  "seeds": []
+ },
+ {
+  "id": "q026",
+  "query": "2020 power cell indexer",
+  "kind": "positive",
+  "origin": "hand",
+  "style": "keyword",
+  "seeds": []
+ },
+ {
+  "id": "q027",
+  "query": "hatch panel mechanism",
+  "kind": "positive",
+  "origin": "hand",
+  "style": "keyword",
+  "seeds": []
+ },
+ {
+  "id": "q028",
+  "query": "2018 power cube intake",
+  "kind": "positive",
+  "origin": "hand",
+  "style": "keyword",
+  "seeds": []
+ },
+ {
+  "id": "q029",
+  "query": "2017 gear and fuel handling",
+  "kind": "positive",
+  "origin": "hand",
+  "style": "keyword",
+  "seeds": []
+ },
+ {
+  "id": "q030",
+  "query": "wrist pivot with absolute encoder",
+  "kind": "positive",
+  "origin": "hand",
+  "style": "keyword",
+  "seeds": []
+ },
+ {
+  "id": "q031",
+  "query": "end effector that handles both coral and algae",
+  "kind": "positive",
+  "origin": "hand",
+  "style": "keyword",
+  "seeds": []
+ },
+ {
+  "id": "q032",
+  "query": "Kraken X60 elevator",
+  "kind": "positive",
+  "origin": "hand",
+  "style": "keyword",
+  "seeds": []
+ },
+ {
+  "id": "q033",
+  "query": "pneumatic grabber",
+  "kind": "positive",
+  "origin": "hand",
+  "style": "keyword",
+  "seeds": []
+ },
+ {
+  "id": "q034",
+  "query": "autonomous path planning",
+  "kind": "positive",
+  "origin": "hand",
+  "style": "keyword",
+  "seeds": []
+ },
+ {
+  "id": "q035",
+  "query": "drivetrain bellypan electronics layout",
+  "kind": "positive",
+  "origin": "hand",
+  "style": "keyword",
+  "seeds": []
+ },
+ {
+  "id": "q036",
+  "query": "robot weight reduction pocketing",
+  "kind": "positive",
+  "origin": "hand",
+  "style": "keyword",
+  "seeds": []
+ },
+ {
+  "id": "q037",
+  "query": "single camera AprilTag auto align",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "keyword",
+  "seeds": [
+   {
+    "source_id": "1156-2025",
+    "page": 21
+   }
+  ]
+ },
+ {
+  "id": "q038",
+  "query": "How should we prioritize ranking points in qualification matches, like getting the coral RP with the coopertition bonus and securing the barge RP with a deep climb plus a park?",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "question",
+  "seeds": [
+   {
+    "source_id": "1156-2025",
+    "page": 4
+   }
+  ]
+ },
+ {
+  "id": "q039",
+  "query": "robot using several cameras on different sides to see field tags and fuse their position estimates together to correct wheel odometry drift",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "visual",
+  "seeds": [
+   {
+    "source_id": "1156-2025",
+    "page": 19
+   }
+  ]
+ },
+ {
+  "id": "q040",
+  "query": "multi-stage continuous elevator with belts routed inside that pivots from horizontal to vertical, with a differential gearbox on the carriage driving the wrist and rollers",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "component",
+  "seeds": [
+   {
+    "source_id": "1323-2025",
+    "page": 3
+   }
+  ]
+ },
+ {
+  "id": "q041",
+  "query": "Team 1323 2025 elevator pivot arm gearbox gear ratio and motor, how is the tilting elevator mounted to the drivetrain",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "scoped",
+  "seeds": [
+   {
+    "source_id": "1323-2025",
+    "page": 6
+   }
+  ]
+ },
+ {
+  "id": "q042",
+  "query": "pivoting roller intake arm grip tape",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "keyword",
+  "seeds": [
+   {
+    "source_id": "1323-2025",
+    "page": 8
+   }
+  ]
+ },
+ {
+  "id": "q043",
+  "query": "What gear reduction should I use for a pivoting shooter arm that also climbs, and how do I set up PID and soft limits for preset shooting angles?",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "question",
+  "seeds": [
+   {
+    "source_id": "166-2024",
+    "page": 10
+   }
+  ]
+ },
+ {
+  "id": "q044",
+  "query": "square swerve chassis with blue triangular covers over each corner module to keep debris out, plus a printed ramp leading into an under-bumper intake and metal handle plates for carrying",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "visual",
+  "seeds": [
+   {
+    "source_id": "166-2024",
+    "page": 6
+   }
+  ]
+ },
+ {
+  "id": "q045",
+  "query": "labeled overview of a 2024 note robot with under-bumper intake, flywheel shooter on a pivoting arm, and feeder rollers",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "component",
+  "seeds": [
+   {
+    "source_id": "166-2024",
+    "page": 5
+   }
+  ]
+ },
+ {
+  "id": "q046",
+  "query": "team 2009 2010 comparison of intake and shooter designs across past FRC games, over-bumper roller intakes vs claw pick-and-place",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "scoped",
+  "seeds": [
+   {
+    "source_id": "2009-2010",
+    "page": 4
+   }
+  ]
+ },
+ {
+  "id": "q047",
+  "query": "past game intake designs comparison",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "keyword",
+  "seeds": [
+   {
+    "source_id": "2009-2010",
+    "page": 3
+   }
+  ]
+ },
+ {
+  "id": "q048",
+  "query": "What intake and shooter designs did teams commonly use in past FRC games for frisbees, foam balls, and large exercise balls?",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "question",
+  "seeds": [
+   {
+    "source_id": "2009-2010",
+    "page": 2
+   }
+  ]
+ },
+ {
+  "id": "q049",
+  "query": "gamepad button mapping for a two-joint arm robot with joysticks driving each joint manually, buttons to return joints to home position, and bumpers to open/close the claw",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "visual",
+  "seeds": [
+   {
+    "source_id": "2056-2023",
+    "page": 21
+   }
+  ]
+ },
+ {
+  "id": "q050",
+  "query": "arm pivot tower built from pocketed 2x1 aluminum tube with riveted joints and a dead axle at the top",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "component",
+  "seeds": [
+   {
+    "source_id": "2056-2023",
+    "page": 7
+   }
+  ]
+ },
+ {
+  "id": "q051",
+  "query": "robot subsystem overview layout",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "keyword",
+  "seeds": [
+   {
+    "source_id": "2056-2024",
+    "page": 2
+   }
+  ]
+ },
+ {
+  "id": "q052",
+  "query": "arm pivot gearbox with very low backlash so you can use only the motor's built-in encoder, gears glued onto shafts with retaining compound and a chain final stage, around 100:1 total reduction, enclosed in a printed cover",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "visual",
+  "seeds": [
+   {
+    "source_id": "2056-2024",
+    "page": 11
+   }
+  ]
+ },
+ {
+  "id": "q053",
+  "query": "deep cage climber winch using rope spool with Kraken X44 and ratchet to hold position after match, deployed with surgical tubing",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "component",
+  "seeds": [
+   {
+    "source_id": "2056-2025",
+    "page": 17
+   }
+  ]
+ },
+ {
+  "id": "q054",
+  "query": "Team 2056 2025 arm with roller intake for algae and coral: what gear reduction, motor choice, and chain tensioning did they use on the pivot?",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "scoped",
+  "seeds": [
+   {
+    "source_id": "2056-2025",
+    "page": 13
+   }
+  ]
+ },
+ {
+  "id": "q055",
+  "query": "What are the tradeoffs between using a spinning slotted plate that catches rope knots versus hook-and-loop fastener on a spinning drum to grab and climb a rope?",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "question",
+  "seeds": [
+   {
+    "source_id": "254-2017",
+    "page": 22
+   }
+  ]
+ },
+ {
+  "id": "q056",
+  "query": "welded tube frame drivetrain with six small wheels in a row on each side, middle wheel dropped slightly, two-speed shifting gearboxes with two motors each mounted at the back to leave room for a ball storage area, chain-driven with no tensioner",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "visual",
+  "seeds": [
+   {
+    "source_id": "254-2017",
+    "page": 13
+   }
+  ]
+ },
+ {
+  "id": "q057",
+  "query": "six wheel west coast drive with dropped center wheel, comparing omni wheels vs custom treaded hubs vs Colson wheels for traction and pushing defense",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "component",
+  "seeds": [
+   {
+    "source_id": "254-2017",
+    "page": 12
+   }
+  ]
+ },
+ {
+  "id": "q058",
+  "query": "How did team 254 in 2018 translate their strategic design goals for driving, cube intake, scoring, and climbing into specific robot subsystem requirements?",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "scoped",
+  "seeds": [
+   {
+    "source_id": "254-2018",
+    "page": 7
+   }
+  ]
+ },
+ {
+  "id": "q059",
+  "query": "strategy priority table ranking must-have vs nice-to-have robot features for hatch panel and cargo game, like floor pickup for balls, scoring on every rocket level, and scoring from both sides of the robot",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "visual",
+  "seeds": [
+   {
+    "source_id": "254-2019",
+    "page": 9
+   }
+  ]
+ },
+ {
+  "id": "q060",
+  "query": "Team 254 2019 combined cargo and hatch panel intake design with compliant wheels, roller, and motor gear reductions",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "scoped",
+  "seeds": [
+   {
+    "source_id": "254-2019",
+    "page": 25
+   }
+  ]
+ },
+ {
+  "id": "q061",
+  "query": "field relative turret control",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "keyword",
+  "seeds": [
+   {
+    "source_id": "254-2020",
+    "page": 27
+   }
+  ]
+ },
+ {
+  "id": "q062",
+  "query": "Why would a team choose a square west coast drive with 6 pneumatic wheels and a center drop for a field with bumps and a low trench?",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "question",
+  "seeds": [
+   {
+    "source_id": "254-2020",
+    "page": 17
+   }
+  ]
+ },
+ {
+  "id": "q063",
+  "query": "robot with a wide front intake made of several stacked horizontal rollers covered in rubber star-shaped wheels that pull yellow foam balls into a hopper, plus a wooden test rig used to prototype roller spacing, and the robot hanging from a bar by a telescoping climber",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "visual",
+  "seeds": [
+   {
+    "source_id": "254-2020",
+    "page": 29
+   }
+  ]
+ },
+ {
+  "id": "q064",
+  "query": "What different intake designs should I prototype for grabbing cones and cubes, like roller claws versus pneumatic grippers versus floor rollers?",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "question",
+  "seeds": [
+   {
+    "source_id": "254-2023",
+    "page": 14
+   }
+  ]
+ },
+ {
+  "id": "q065",
+  "query": "horizontal telescoping elevator angled slightly upward that slides the intake out over the front of the robot, multi-stage cascade belt-driven with carbon fiber tubes and plastic rollers instead of bearings",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "visual",
+  "seeds": [
+   {
+    "source_id": "254-2023",
+    "page": 13
+   }
+  ]
+ },
+ {
+  "id": "q066",
+  "query": "How did team 254 design their 2024 under-bumper ground intake to center notes and avoid jamming, and what rollers and motor did they use?",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "scoped",
+  "seeds": [
+   {
+    "source_id": "254-2024",
+    "page": 11
+   }
+  ]
+ },
+ {
+  "id": "q067",
+  "query": "subsystem design requirements turret shooter",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "keyword",
+  "seeds": [
+   {
+    "source_id": "254-2024",
+    "page": 8
+   }
+  ]
+ },
+ {
+  "id": "q068",
+  "query": "How can I make my robot shoot accurately while it's still driving, accounting for robot velocity and gravity on the game piece?",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "question",
+  "seeds": [
+   {
+    "source_id": "254-2024",
+    "page": 18
+   }
+  ]
+ },
+ {
+  "id": "q069",
+  "query": "full robot overview with a tall blue two-stage elevator, a large tinted polycarbonate hopper funnel on top for loading coral from the human player station, a floor roller intake that folds out in front, an indexer feeding the scoring arm, and a deep climb arm with a cage grabber",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "visual",
+  "seeds": [
+   {
+    "source_id": "254-2025",
+    "page": 11
+   }
+  ]
+ },
+ {
+  "id": "q070",
+  "query": "thin bent polycarbonate hopper for catching game pieces from human player station, braced with carbon fiber tubes clamped to elevator frame",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "component",
+  "seeds": [
+   {
+    "source_id": "254-2025",
+    "page": 15
+   }
+  ]
+ },
+ {
+  "id": "q071",
+  "query": "Team 254 2025 game analysis: how did ranking point strategy drive robot requirements like L3/L4 coral scoring, 3-piece auto, and deep climb?",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "scoped",
+  "seeds": [
+   {
+    "source_id": "254-2025",
+    "page": 7
+   }
+  ]
+ },
+ {
+  "id": "q072",
+  "query": "cage climber with powered wheel grabber",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "keyword",
+  "seeds": [
+   {
+    "source_id": "2910-2025",
+    "page": 7
+   }
+  ]
+ },
+ {
+  "id": "q073",
+  "query": "What gear ratio and how many motors should I use for a pivoting telescoping arm, and should the arm rotate on a dead axle?",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "question",
+  "seeds": [
+   {
+    "source_id": "2910-2025",
+    "page": 6
+   }
+  ]
+ },
+ {
+  "id": "q074",
+  "query": "how to prioritize robot features into must have, nice to have, and won't do, then set measurable requirements per subsystem like cycle times, center of gravity height limit, and success rates for intake, scorer, and climber",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "visual",
+  "seeds": [
+   {
+    "source_id": "2910-2025",
+    "page": 3
+   }
+  ]
+ },
+ {
+  "id": "q075",
+  "query": "what shop machines does an FRC team use to make robot parts in-house, like a CNC router for plates and tubes and a lathe for hex shaft",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "component",
+  "seeds": [
+   {
+    "source_id": "294-2025",
+    "page": 13
+   }
+  ]
+ },
+ {
+  "id": "q076",
+  "query": "How did team 294 design their 2025 cage climber, including the gear reduction, the ratchet that locks it in place, and how they measured arm position?",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "scoped",
+  "seeds": [
+   {
+    "source_id": "294-2025",
+    "page": 7
+   }
+  ]
+ },
+ {
+  "id": "q077",
+  "query": "prototype practice robot wood",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "keyword",
+  "seeds": [
+   {
+    "source_id": "294-2025",
+    "page": 17
+   }
+  ]
+ },
+ {
+  "id": "q078",
+  "query": "team that turns its own hex shafts and spacers on an old manual lathe, rebuilt with new bearings and chuck, making 2D part drawings with dimensions to follow while cutting to a few thousandths tolerance",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "visual",
+  "seeds": [
+   {
+    "source_id": "323-2024",
+    "page": 19
+   }
+  ]
+ },
+ {
+  "id": "q079",
+  "query": "hobby CNC router setup for cutting aluminum plates with mist coolant, dust collection, and screwless workholding clamps",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "component",
+  "seeds": [
+   {
+    "source_id": "323-2024",
+    "page": 16
+   }
+  ]
+ },
+ {
+  "id": "q080",
+  "query": "What swerve modules and gear ratio did team 3255 use on their 2025 drivetrain, and what were their wheels made of?",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "scoped",
+  "seeds": [
+   {
+    "source_id": "3255-2025",
+    "page": 9
+   }
+  ]
+ },
+ {
+  "id": "q081",
+  "query": "state machine invalid transitions enum",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "keyword",
+  "seeds": [
+   {
+    "source_id": "3255-2025",
+    "page": 17
+   }
+  ]
+ },
+ {
+  "id": "q082",
+  "query": "How do I design a funnel that takes game pieces from the human player station without precise alignment, and has a fold-up flap so it doesn't block the climber?",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "question",
+  "seeds": [
+   {
+    "source_id": "3255-2025",
+    "page": 5
+   }
+  ]
+ },
+ {
+  "id": "q083",
+  "query": "prototype wood plate C-shaped arm with roller wheels top and bottom to grab a large ball, powered by a drill",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "visual",
+  "seeds": [
+   {
+    "source_id": "3847-2025",
+    "page": 58
+   }
+  ]
+ },
+ {
+  "id": "q084",
+  "query": "algae intake with motor-driven rollers powered by side pulleys and belts that could also pick up coral off the ground",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "component",
+  "seeds": [
+   {
+    "source_id": "3847-2025",
+    "page": 156
+   }
+  ]
+ },
+ {
+  "id": "q085",
+  "query": "Team 3847 2025 separate ground algae intake on drivetrain to hold algae while scoring coral",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "scoped",
+  "seeds": [
+   {
+    "source_id": "3847-2025",
+    "page": 61
+   }
+  ]
+ },
+ {
+  "id": "q086",
+  "query": "belly pan ground clearance soft wheels",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "keyword",
+  "seeds": [
+   {
+    "source_id": "3847-2025",
+    "page": 92
+   }
+  ]
+ },
+ {
+  "id": "q087",
+  "query": "robot that keeps the ball stored low in the floor intake while the arm carries only the pipe piece to score, so the arm doesn't carry extra weight",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "visual",
+  "seeds": [
+   {
+    "source_id": "3847-2025",
+    "page": 143
+   }
+  ]
+ },
+ {
+  "id": "q088",
+  "query": "arm shoulder pivot driven by Kraken X60 with planetary gearbox and HTD belt packaged inside the tube",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "component",
+  "seeds": [
+   {
+    "source_id": "4607-1-2024",
+    "page": 6
+   }
+  ]
+ },
+ {
+  "id": "q089",
+  "query": "How did team 4607 design their under-bumper roller intake in 2024, including motor, gearing, compression, and game piece sensing?",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "scoped",
+  "seeds": [
+   {
+    "source_id": "4607-1-2024",
+    "page": 9
+   }
+  ]
+ },
+ {
+  "id": "q090",
+  "query": "full robot CAD overview",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "keyword",
+  "seeds": [
+   {
+    "source_id": "4607-1-2024",
+    "page": 2
+   }
+  ]
+ },
+ {
+  "id": "q091",
+  "query": "What swerve gear ratio and motor combo gives around 19-20 ft/s top speed, and how do teams fit a square drivebase inside a longer rectangular frame?",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "question",
+  "seeds": [
+   {
+    "source_id": "4607-2-2024",
+    "page": 5
+   }
+  ]
+ },
+ {
+  "id": "q092",
+  "query": "arm pivot driven by a motor and planetary gearbox mounted inside the hollow rectangular tube, with a timing belt running through the tube to the shoulder joint",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "visual",
+  "seeds": [
+   {
+    "source_id": "4607-2-2024",
+    "page": 8
+   }
+  ]
+ },
+ {
+  "id": "q093",
+  "query": "robot that scores in speaker, amp, and trap with floor and human player station intake, climbing hooks, swerve drive, and shooting while driving",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "component",
+  "seeds": [
+   {
+    "source_id": "4607-2-2024",
+    "page": 4
+   }
+  ]
+ },
+ {
+  "id": "q094",
+  "query": "Team 4738 2025 algae intake on back of coral end effector compliant wheels grip and gear ratio iterations",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "scoped",
+  "seeds": [
+   {
+    "source_id": "4738-2025",
+    "page": 35
+   }
+  ]
+ },
+ {
+  "id": "q095",
+  "query": "software requirements teleop control",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "keyword",
+  "seeds": [
+   {
+    "source_id": "4738-2025",
+    "page": 24
+   }
+  ]
+ },
+ {
+  "id": "q096",
+  "query": "What preset elevator heights should my robot's control system have for scoring coral on each reef level and knocking off algae?",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "question",
+  "seeds": [
+   {
+    "source_id": "4738-2025",
+    "page": 27
+   }
+  ]
+ },
+ {
+  "id": "q097",
+  "query": "machined aluminum gearbox plate with pockets, and an intake with gray compliant wheels on carbon fiber tube shafts driven by belts, polycarbonate side plates and a pivoting aluminum arm",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "visual",
+  "seeds": [
+   {
+    "source_id": "4788-2025",
+    "page": 10
+   }
+  ]
+ },
+ {
+  "id": "q098",
+  "query": "design requirements for each subsystem like elevator speed targets, intake acquisition width, and low center of gravity goals for a coral scoring robot",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "component",
+  "seeds": [
+   {
+    "source_id": "4788-2025",
+    "page": 4
+   }
+  ]
+ },
+ {
+  "id": "q099",
+  "query": "Team 4788 2025 elevator gearbox ratio and motors used for both fast lifting and endgame climbing with a ratchet lock",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "scoped",
+  "seeds": [
+   {
+    "source_id": "4788-2025",
+    "page": 7
+   }
+  ]
+ },
+ {
+  "id": "q100",
+  "query": "qualification ranking point strategy",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "keyword",
+  "seeds": [
+   {
+    "source_id": "5419-2025",
+    "page": 3
+   }
+  ]
+ },
+ {
+  "id": "q101",
+  "query": "How should I power and brace a three-stage cascade elevator driven by chain, like what motors and gear ratio to use and how to support the tower?",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "question",
+  "seeds": [
+   {
+    "source_id": "5419-2025",
+    "page": 10
+   }
+  ]
+ },
+ {
+  "id": "q102",
+  "query": "match strategy for each subsystem: lightweight intake for fast loading from the coral station and switching stations under defense, filling reef levels top-down in quals vs nearest high-value spots in playoffs, and leaving about 20 seconds for a deep cage climb",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "visual",
+  "seeds": [
+   {
+    "source_id": "5419-2025",
+    "page": 4
+   }
+  ]
+ },
+ {
+  "id": "q103",
+  "query": "state machine teleop control that only allows one mechanism mode at a time with automated elevator and arm scoring sequence on button press",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "component",
+  "seeds": [
+   {
+    "source_id": "5460-2025",
+    "page": 13
+   }
+  ]
+ },
+ {
+  "id": "q104",
+  "query": "team 5460 2025 bumper construction materials instead of plywood backing and pool noodles",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "scoped",
+  "seeds": [
+   {
+    "source_id": "5460-2025",
+    "page": 6
+   }
+  ]
+ },
+ {
+  "id": "q105",
+  "query": "game strategy robot requirements priorities",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "keyword",
+  "seeds": [
+   {
+    "source_id": "5460-2025",
+    "page": 3
+   }
+  ]
+ },
+ {
+  "id": "q106",
+  "query": "How can I build a lightweight two-stage cascade elevator out of thin-wall 2x1 aluminum tubing to lift an intake?",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "question",
+  "seeds": [
+   {
+    "source_id": "5772-2022",
+    "page": 12
+   }
+  ]
+ },
+ {
+  "id": "q107",
+  "query": "very skinny, long robot that parks on top of the opponent's human player loading station and blocks it entirely, using the frame perimeter limit plus bumpers to cover the whole zone as a defensive strategy",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "visual",
+  "seeds": [
+   {
+    "source_id": "5772-2022",
+    "page": 17
+   }
+  ]
+ },
+ {
+  "id": "q108",
+  "query": "Team 5940 2024 robot CAN bus device ID assignments and wire labeling scheme for power and CAN wiring",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "scoped",
+  "seeds": [
+   {
+    "source_id": "5940-2024",
+    "page": 2
+   }
+  ]
+ },
+ {
+  "id": "q109",
+  "query": "CAN bus wiring layout",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "keyword",
+  "seeds": [
+   {
+    "source_id": "5940-2024",
+    "page": 3
+   }
+  ]
+ },
+ {
+  "id": "q110",
+  "query": "How should I route power wiring from the Power Distribution Hub to swerve, shooter, intake, and elevator motors, and what breaker sizes and channel assignments should each motor get?",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "question",
+  "seeds": [
+   {
+    "source_id": "5940-2024",
+    "page": 5
+   }
+  ]
+ },
+ {
+  "id": "q111",
+  "query": "comparing a turret shooter vs multi-joint arm vs multi-stage elevator for reaching all rocket levels and scoring front and back, pros and cons like center of gravity and control difficulty",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "visual",
+  "seeds": [
+   {
+    "source_id": "5987-2019",
+    "page": 6
+   }
+  ]
+ },
+ {
+  "id": "q112",
+  "query": "lead screw linear actuator vs winch and rope for lifting the robot to climb, does a trapezoidal screw hold position when power is cut",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "component",
+  "seeds": [
+   {
+    "source_id": "5987-2019",
+    "page": 16
+   }
+  ]
+ },
+ {
+  "id": "q113",
+  "query": "Team 5987 2019 robot bellypan material choice aluminum vs composite and multi-level polycarbonate electrical panel layout",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "scoped",
+  "seeds": [
+   {
+    "source_id": "5987-2019",
+    "page": 5
+   }
+  ]
+ },
+ {
+  "id": "q114",
+  "query": "cage climber arm iteration",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "keyword",
+  "seeds": [
+   {
+    "source_id": "6418-2025",
+    "page": 21
+   }
+  ]
+ },
+ {
+  "id": "q115",
+  "query": "Why would you pick a four-bar linkage arm on top of a single-stage elevator instead of a multi-stage elevator for scoring coral at different reef levels?",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "question",
+  "seeds": [
+   {
+    "source_id": "6418-2025",
+    "page": 9
+   }
+  ]
+ },
+ {
+  "id": "q116",
+  "query": "angled polycarbonate chute on tall tube frame that catches game pieces dropped from the human player station, with a hinged extension that flips out at match start and is held open by magnets, plus offset funnel walls so pieces don't jam sideways",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "visual",
+  "seeds": [
+   {
+    "source_id": "6418-2025",
+    "page": 24
+   }
+  ]
+ },
+ {
+  "id": "q117",
+  "query": "robot photos showing electronics layout with CTRE CANivore and orange Wago lever connectors on a fuse panel, belly pan wiring, and an elevator arm with coral intake",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "component",
+  "seeds": [
+   {
+    "source_id": "6459-2025",
+    "page": 16
+   }
+  ]
+ },
+ {
+  "id": "q118",
+  "query": "What gear ratio did team 6459 use to drive their arm pivot in 2025, and how did they keep the chain tight?",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "scoped",
+  "seeds": [
+   {
+    "source_id": "6459-2025",
+    "page": 12
+   }
+  ]
+ },
+ {
+  "id": "q119",
+  "query": "intake pivot gearbox ratio",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "keyword",
+  "seeds": [
+   {
+    "source_id": "6459-2025",
+    "page": 8
+   }
+  ]
+ },
+ {
+  "id": "q120",
+  "query": "What wheel combination works well on a 6-wheel tank drive so it turns easily, and what high and low gear speeds should I target with a two-speed shifting gearbox using three brushless motors per side?",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "question",
+  "seeds": [
+   {
+    "source_id": "694-2020",
+    "page": 16
+   }
+  ]
+ },
+ {
+  "id": "q121",
+  "query": "ball indexer prototype where balls are pushed along by belts on one side against a fixed smooth wooden wall on the other side, instead of rollers on both sides, to reduce jamming",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "visual",
+  "seeds": [
+   {
+    "source_id": "694-2020",
+    "page": 41
+   }
+  ]
+ },
+ {
+  "id": "q122",
+  "query": "how to automatically tune PID gains for a flywheel shooter by using a bang-bang controller to induce oscillations and measuring period and amplitude",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "component",
+  "seeds": [
+   {
+    "source_id": "694-2020",
+    "page": 58
+   }
+  ]
+ },
+ {
+  "id": "q123",
+  "query": "driver controller button mapping",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "keyword",
+  "seeds": [
+   {
+    "source_id": "9450-2025",
+    "page": 23
+   }
+  ]
+ },
+ {
+  "id": "q124",
+  "query": "How can one end effector with a single motor intake both coral and algae, and what gear ratio and compliant wheel hardness give enough grip on algae?",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "question",
+  "seeds": [
+   {
+    "source_id": "9450-2025",
+    "page": 19
+   }
+  ]
+ },
+ {
+  "id": "q125",
+  "query": "tall elevator robot with a pivoting wrist at the top holding a white pipe between rows of green compliant wheels on both sides",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "visual",
+  "seeds": [
+   {
+    "source_id": "9450-2025",
+    "page": 3
+   }
+  ]
+ },
+ {
+  "id": "q126",
+  "query": "scouting web app that pulls match data from The Blue Alliance API, computes OPR, and builds a sortable pick list with team pages",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "component",
+  "seeds": [
+   {
+    "source_id": "972-2023",
+    "page": 23
+   }
+  ]
+ },
+ {
+  "id": "q127",
+  "query": "Team 972 2023 two game piece autonomous: score preloaded cone, leave community, pick up cube and score it, from either side of the field",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "scoped",
+  "seeds": [
+   {
+    "source_id": "972-2023",
+    "page": 19
+   }
+  ]
+ },
+ {
+  "id": "q128",
+  "query": "elevator feedforward limit switch control",
+  "kind": "positive",
+  "origin": "generated",
+  "style": "keyword",
+  "seeds": [
+   {
+    "source_id": "972-2023",
+    "page": 21
+   }
+  ]
+ },
+ {
+  "id": "q129",
+  "query": "how do I temper chocolate for a mirror glaze",
+  "kind": "negative",
+  "origin": "hand",
+  "style": "off-domain",
+  "seeds": []
+ },
+ {
+  "id": "q130",
+  "query": "compare Roman trireme hull construction methods",
+  "kind": "negative",
+  "origin": "hand",
+  "style": "off-domain",
+  "seeds": []
+ },
+ {
+  "id": "q131",
+  "query": "how to file a quarterly estimated tax payment",
+  "kind": "negative",
+  "origin": "hand",
+  "style": "off-domain",
+  "seeds": []
+ },
+ {
+  "id": "q132",
+  "query": "beginner knitting pattern for a scarf",
+  "kind": "negative",
+  "origin": "hand",
+  "style": "off-domain",
+  "seeds": []
+ },
+ {
+  "id": "q133",
+  "query": "sourdough starter feeding schedule",
+  "kind": "negative",
+  "origin": "hand",
+  "style": "off-domain",
+  "seeds": []
+ },
+ {
+  "id": "q134",
+  "query": "causes of the French Revolution",
+  "kind": "negative",
+  "origin": "hand",
+  "style": "off-domain",
+  "seeds": []
+ },
+ {
+  "id": "q135",
+  "query": "best houseplants for low light apartments",
+  "kind": "negative",
+  "origin": "hand",
+  "style": "off-domain",
+  "seeds": []
+ },
+ {
+  "id": "q136",
+  "query": "how to change a car's brake pads",
+  "kind": "negative",
+  "origin": "hand",
+  "style": "off-domain",
+  "seeds": []
+ },
+ {
+  "id": "q137",
+  "query": "python asyncio deadlock debugging",
+  "kind": "negative",
+  "origin": "hand",
+  "style": "off-domain",
+  "seeds": []
+ },
+ {
+  "id": "q138",
+  "query": "symptoms of vitamin D deficiency",
+  "kind": "negative",
+  "origin": "hand",
+  "style": "off-domain",
+  "seeds": []
+ }
+]

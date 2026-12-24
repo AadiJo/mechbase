@@ -1,32 +1,47 @@
 # FRC Mechanism RAG
 
-Retrieval-only multimodal RAG API for FRC technical binders. It indexes PDF text, OCR text,
-rendered pages, extracted images, and image-linked context into Qdrant using Voyage embeddings.
+Search API and MCP server for FRC technical binders. Each binder page is one search result. Every
+page is indexed by its PDF text, a description written by Claude from the page image, and the
+page image itself.
 
-## Stack
+## How it works
 
-- Python/FastAPI API
-- PyMuPDF + Tesseract OCR ingestion
-- Voyage `voyage-4` text embeddings
-- Voyage `voyage-multimodal-3.5` page/image embeddings
-- Qdrant vector database
-- Docker Compose deployment
-- Static image/page artifact serving at `/images/...` (legacy `/artifacts/...` also works)
+**Ingestion** (`python -m app.rag.ingest`) runs over every PDF in `DATA_DIR`:
 
-## Quick Start
+1. Render each page to PNG and pull out its text layer and embedded figures. Output goes to
+   `ARTIFACT_DIR/<source_id>/<content hash>/`, so a changed binder never overwrites files that an
+   older index points at.
+2. Describe each page with Claude (`DESCRIBE_MODEL`). The description holds a title, page kind,
+   mechanism tags, a summary, components (motors, gear ratios, materials), game pieces, and extra
+   search terms. Binder pages are mostly CAD renders and photos, so this captures what the text
+   layer misses.
+3. Build one search document per page: a header with team, season, and game name, then the
+   description, then the PDF text. Embed it with `voyage-4`, index it with BM25, and embed the
+   page image alone with `voyage-multimodal-3.5`.
+4. Write all pages to a new Qdrant collection `<COLLECTION_ALIAS>_<timestamp>`, check the point
+   count, and move the alias to it in one call. The previous collection stays so in-flight reads
+   finish. Older collections and their artifacts are deleted.
+
+Page descriptions and embeddings are cached in `RAG_STATE_DIR` by content hash, so a rebuild only
+pays for pages that changed.
+
+**Search** runs dense, BM25, and image retrieval in one Qdrant query, fuses the three lists with
+reciprocal rank fusion, and reranks the top `RERANK_CANDIDATES` pages with `rerank-2.5`. A page
+whose rerank score is below `SEARCH_MIN_SCORE` is dropped, and a search with no page left
+abstains. Team, year, source, and mechanism filters are exact.
+
+## Quick start
 
 ```bash
 cp .env.example .env
-# set VOYAGE_API_KEY in .env; ingestion/search intentionally stop without it
+# set VOYAGE_API_KEY and ANTHROPIC_API_KEY
 docker compose up -d qdrant
-docker compose run --rm ingest python -m app.rag.ingest --data-dir /app/data --limit 3
+docker compose run --rm ingest
 docker compose up api
 ```
 
-Optionally add `data/sources.json` as a filename-to-URL map so ingestion can preserve original
-HTTP or HTTPS source URLs.
-
-Search:
+Optionally add `data/sources.json` as a filename-to-URL map so results keep each binder's original
+URL.
 
 ```bash
 curl -X POST http://localhost:8000/search \
@@ -35,61 +50,51 @@ curl -X POST http://localhost:8000/search \
   -d '{"query":"multi ball shooter","top_k":10}'
 ```
 
-All retrieval endpoints except `/health` require a Mechbase API key with the
-`search:read` permission. Set `CONVEX_HTTP_URL` and `CONVEX_RECORDING_SECRET`
-so the service can validate keys and record usage through Convex.
+All endpoints except `/health` need a Mechbase API key with the `search:read` permission. Set
+`CONVEX_HTTP_URL` and `CONVEX_RECORDING_SECRET` so the service can validate keys and record
+usage through Convex.
 
-Search results include `artifact_url`, `linked_artifact_urls`, `page_context_url`, and
-`page_text_url`. Use them when the agent needs to display images or fetch more page context.
+| Endpoint | Purpose |
+| --- | --- |
+| `POST /search` | `query`, `top_k`, and optional `team_numbers`, `years`, `source_ids`, `mechanism_types`, `sort` |
+| `GET /sources` | Indexed binders, filterable by `team`, `year`, `source_id` |
+| `GET /similar?result_id=` | Pages similar to a result by text, shape, or both |
+| `GET /pages/{source_pdf}/{page}` | One page with its summary, text, and image URLs |
+| `GET /pages/{source_pdf}/{page}/text` | Page text only |
+| `GET /images/...` | Page renders and figures |
 
 ## Hosted MCP
 
-The API also exposes a stateless Streamable HTTP MCP server at `/mcp`. It is additive: the
-frontend and all existing REST endpoints continue to use Mechbase API keys without changes.
-The MCP endpoint accepts Clerk OAuth access tokens only.
-
-The server provides nine read-only tools:
+The API also serves a stateless Streamable HTTP MCP server at `/mcp`. It accepts Clerk OAuth access
+tokens only. It has nine read-only tools:
 
 - `search(...)` searches mechanisms with optional team, year, source, mechanism, sort, and
-  result-count controls. Results include stable source IDs, evidence classification, calibrated
-  score bands, coverage, and an abstention reason when no page is relevant enough.
-- `inspect_candidates(ids, include_assets)` returns labeled MCP page previews, up to four
-  extracted figures per page, stable asset IDs, dimensions, and page text so the model can check
-  visual relevance before anything is displayed.
-- `fetch(id, adjacent_pages)` returns full page text, source metadata, and absolute citation URLs,
-  optionally including one neighboring page on each side.
-- `find_similar(id, ...)` finds related mechanism pages by text and shape, supports exact team,
-  year, and source filters, and explains which form of similarity matched each result.
-- `render_search_results(ids, selections)` displays only model-selected pages or extracted figures
-  in an inline image rail on MCP hosts that support MCP Apps. `ids` remains the legacy full-page
-  alias and cannot detect a source refresh; current clients use `selections` with the inspected
-  asset ID for every page or figure. Other clients receive structured output.
-- `list_sources(...)` lists indexed technical binders with exact metadata filters, source-name
-  search, stable logical IDs plus content versions, provenance when known, and complete text and
-  image coverage counts.
-- `browse_source(...)` navigates one exact binder by page range or section and returns page-scoped
-  text, immutable preview citations, and primary result IDs without leaving that source. Long
-  section scans return a generation-pinned `next_cursor` so follow-up calls stay bounded and
-  cannot silently cross a source refresh.
-- `get_game_context(year, topics)` returns reviewed, mechanism-relevant season facts and aliases
-  for standard 2018-2026 games, with a citation to the official FIRST manual for every fact. The
-  nonstandard 2021 at-home season and missing coverage are reported explicitly.
-- `get_team_context(team_number, year, mechanism_query, top_k)` resolves exact indexed coverage
-  and can run a team- and season-filtered mechanism search. It returns public FIRST Events and The
-  Blue Alliance pages for live performance research; the server does not scrape them and needs no
-  TBA API key.
+  result-count controls. Results include page ids, summaries, mechanism tags, score bands,
+  coverage, and an abstention reason when no page is relevant enough.
+- `inspect_candidates(ids, include_assets)` returns labeled page previews, up to four extracted
+  figures per page, stable asset ids, and page text so the model can check visual relevance before
+  anything is displayed.
+- `fetch(id, adjacent_pages)` returns full page text, summary, source metadata, and citation URLs,
+  optionally with one neighboring page on each side.
+- `find_similar(id, ...)` finds related pages by text and shape, with exact team, year, and source
+  filters, and says which kind of similarity matched.
+- `render_search_results(selections)` displays only model-selected pages or figures in an inline
+  image rail on MCP hosts that support MCP Apps. Other clients receive structured output.
+- `list_sources(...)` lists indexed binders with exact filters and source-name search.
+- `browse_source(...)` walks one binder by page range or section, with a cursor for long scans.
+- `get_game_context(year, topics)` returns reviewed season facts for 2018-2026 games, each cited
+  to the official FIRST manual.
+- `get_team_context(team_number, year, mechanism_query, top_k)` resolves a team's indexed binders,
+  can run a team-filtered search, and returns public FIRST Events and The Blue Alliance pages for
+  live performance research. It reports `performance_checked: false`.
 
-Every non-empty mechanism search, including one nested in `get_team_context`, uses `search` ->
-`inspect_candidates`, even when the user does not explicitly ask to inspect or display images.
-Only visually relevant inspected assets continue to `render_search_results`; if none are useful,
-the host renders nothing.
-Inspection images are model-only inputs. The render tool is the only path for displaying images,
-so irrelevant RAG results do not appear just because they ranked highly.
+Every non-empty mechanism search goes `search` -> `inspect_candidates` -> `render_search_results`.
+Inspection images are model-only inputs, and the render tool is the only path for displaying
+images, so irrelevant results never appear just because they ranked highly.
 
-`get_team_context` deliberately reports `performance_checked: false`. When the user asks about
-records, rankings, awards, matches, or performance, the MCP host should browse and cite one of the
-returned public targets before answering. Binder evidence and competition results remain separate:
-neither proves that a particular mechanism caused a team's performance.
+Result ids look like `<source_id>:<content hash>:p<page>`. When a binder is re-indexed with new
+content, its old ids stop resolving, and `fetch`, `render_search_results`, and browse cursors
+reject them instead of returning a different page.
 
 Configure the resource server with:
 
@@ -99,73 +104,41 @@ MCP_OAUTH_SCOPES=openid
 MCP_ALLOWED_ORIGINS=https://chatgpt.com,https://claude.ai
 CLERK_OAUTH_ISSUER_URL=https://clerk.example.com
 CLERK_SECRET_KEY=sk_live_...
-SEARCH_MIN_SCORE=0.35
-RAG_STATE_DIR=/private/mechbase-rag-state
 ```
-
-`RAG_STATE_DIR` stores ingestion locks, manifests, and active-generation pointers outside the
-public artifact directory. When omitted, it defaults to a hidden sibling of `ARTIFACT_DIR`.
 
 In the same Clerk instance, enable Dynamic client registration and set its default scope to
 `openid`. Some MCP clients, including ChatGPT and Claude, omit scopes when they register. The
-protected-resource discovery document is served at
-`/.well-known/oauth-protected-resource/mcp`.
+protected-resource discovery document is served at `/.well-known/oauth-protected-resource/mcp`.
 
-Inspect a running endpoint with the official MCP Inspector:
+Inspect a running endpoint with `npx @modelcontextprotocol/inspector`: select Streamable HTTP,
+enter the `/mcp` URL, and complete the Clerk login flow. In ChatGPT developer mode, refresh the
+connection after changing tool names, descriptions, schemas, or UI resources, then start a new
+chat.
+
+## Evaluating retrieval
+
+`evals/queries.json` holds 138 queries: 36 written by hand, 92 generated by Claude from sampled
+binder pages in five styles (keyword, question, visual description, component, team-scoped), and
+10 off-domain queries that must abstain.
 
 ```bash
-npx @modelcontextprotocol/inspector
+python -m app.rag.eval run --name my-change
 ```
 
-Select Streamable HTTP, enter the `/mcp` URL, and complete the Clerk login flow. Verify
-initialization, tool schemas, authorization failures, representative calls, and invalid inputs.
+This ranks every query against the live index, has Claude grade each pooled page 0-2 from the
+rendered PDF page, and writes `evals/runs/my-change.json` with per-query hits, grades, nDCG@10,
+recall, hit@1, MRR, abstention rates, latency, and a threshold sweep for `SEARCH_MIN_SCORE`.
+Grades are cached in `evals/judgments.jsonl` and shared by every run, so only pages no system has
+surfaced before cost a judge call. Rankings made elsewhere can be scored with
+`python -m app.rag.eval score --rankings file.json`.
 
-In ChatGPT developer mode, refresh the plugin connection after changing tool names,
-descriptions, schemas, annotations, authentication, or UI resources. Then start a new chat.
-Backend-only changes that preserve the advertised MCP metadata do not require a refresh.
-
-Fetch a page image through the API/VPS using an `artifact_url` returned by `search` or a
-`sample_image_url` returned by `list_sources`:
-
-```bash
-curl -I "$ARTIFACT_URL"
-```
-
-Fetch all known context for a page:
+## Tests
 
 ```bash
-curl http://localhost:8000/pages/694-2020.pdf/19
-```
-
-Fetch only text for a page:
-
-```bash
-curl http://localhost:8000/pages/694-2020.pdf/19/text
-```
-
-Run a tiny local smoke test without Qdrant/Voyage:
-
-```bash
-python -m venv .venv
-. .venv/bin/activate
-python -m ensurepip --upgrade --default-pip
 pip install -e '.[dev]'
-pytest -q -s
+pytest -q
 ```
 
-If you want to initialize Qdrant before ingestion:
-
-```bash
-curl -X POST http://localhost:8000/collections/init
-```
-
-Run the starter retrieval eval:
-
-```bash
-docker compose run --rm ingest python -m app.rag.eval \
-  --eval-file /app/evals/frc_mechanism_eval.json --top-k 5
-```
-
-The eval includes positive recall cases and unrelated-query abstention cases. Tune
-`SEARCH_MIN_SCORE` against the indexed corpus; the floor applies to the raw vector score before
-the lexical ranking bonus.
+`tests/test_e2e.py` builds a real index from two generated binders and drives the REST API and the
+MCP tools end to end. It needs `VOYAGE_API_KEY` and Anthropic credentials and skips without them.
+Model outputs are cached under `.pytest_cache/`, so reruns cost almost nothing.
