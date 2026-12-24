@@ -1,0 +1,21 @@
+[Unit]
+Description=Qdrant for mechbase
+RequiresMountsFor=/mnt/block-volume
+After=network-online.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/mnt/block-volume/mechbase/qdrant
+Environment=QDRANT__SERVICE__HOST=127.0.0.1
+Environment=QDRANT__SERVICE__HTTP_PORT=6343
+Environment=QDRANT__SERVICE__GRPC_PORT=6344
+Environment=QDRANT__STORAGE__STORAGE_PATH=/mnt/block-volume/mechbase/qdrant/storage
+Environment=QDRANT__STORAGE__SNAPSHOTS_PATH=/mnt/block-volume/mechbase/qdrant/snapshots
+Environment=QDRANT__TELEMETRY_DISABLED=true
+ExecStart=/mnt/block-volume/mechbase/qdrant/qdrant
+Restart=always
+RestartSec=2
+MemoryMax=2G
+
+[Install]
+WantedBy=multi-user.target

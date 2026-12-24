@@ -1,0 +1,4 @@
+# Add to /etc/caddy/Caddyfile. Caddy gets the certificate once DNS points at the server.
+api-frcrag-v2.johari-dev.com {
+	reverse_proxy 127.0.0.1:8642
+}

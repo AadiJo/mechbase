@@ -173,6 +173,22 @@ enter the `/mcp` URL, and complete the Clerk login flow. In ChatGPT developer mo
 connection after changing tool names, descriptions, schemas, or UI resources, then start a new
 chat.
 
+Each signed-in user gets `RATE_LIMIT_MAX_REQUESTS` new searches per `RATE_LIMIT_WINDOW_SECONDS` and
+`MCP_DAILY_SEARCHES` per day. Repeating a recent search is free. Counts live in the process, so run
+one worker.
+
+## Hosting
+
+`deploy/` holds the systemd units, the Caddy site, and `update.sh`, which moves the server to a
+branch and goes back if the new version does not come up. Merging to `main` runs it through GitHub
+Actions with an SSH key that can run nothing else. A deploy does not rebuild the index. After adding
+binders, run on the server:
+
+```bash
+python -m app.catalog.fetch
+python -m app.rag.ingest
+```
+
 ## Season results
 
 `season_result(team, season)` in `app/results/lookup.py` says how a team's robot did: win-loss

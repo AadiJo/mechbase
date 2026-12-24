@@ -36,46 +36,20 @@ jobs:
       cancel-in-progress: false
 
     steps:
+      # The key can only run deploy/update.sh on the server, whatever command is sent.
       - name: Deploy over SSH
-        uses: appleboy/ssh-action@v1.2.0
-        with:
-          host: ${{ secrets.VPS_HOST }}
-          username: ${{ secrets.VPS_USER }}
-          port: ${{ secrets.VPS_SSH_PORT }}
-          key: ${{ secrets.VPS_SSH_KEY }}
-          script_stop: true
-          script: |
-            set -euo pipefail
+        env:
+          HOST: ${{ secrets.VPS_HOST }}
+          USER: ${{ secrets.VPS_USER }}
+          SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          ssh -i ~/.ssh/deploy -o IdentitiesOnly=yes "$USER@$HOST" deploy
 
-            BACKEND_PATH="/mnt/block-volume/mechbase-rag-8642/repo"
-            SERVICE_NAME="mechbase-rag-8642.service"
-            ARTIFACT_SOURCE="$BACKEND_PATH/artifacts"
-            REPO_URL="https://github.com/AadiJo/mechbase.git"
-
-            cd "$BACKEND_PATH"
-
-            git remote set-url origin "$REPO_URL"
-            git fetch origin main
-            git reset --hard origin/main
-
-            sudo mkdir -p /app
-            sudo ln -sfn "$ARTIFACT_SOURCE" /app/artifacts
-
-            . .venv/bin/activate
-            pip install -e .
-
-            sudo systemctl restart "$SERVICE_NAME"
-            systemctl is-active --quiet "$SERVICE_NAME"
-
-            for attempt in $(seq 1 20); do
-              if curl -fsS http://127.0.0.1:8642/health; then
-                break
-              fi
-              if [ "$attempt" -eq 20 ]; then
-                sudo journalctl -u "$SERVICE_NAME" -n 80 --no-pager
-                exit 1
-              fi
-              sleep 1
-            done
-
-            curl -fsS https://api-frcrag-v2.johari-dev.com/health
+      - name: Check the public address
+        run: |
+          curl -fsS --retry 5 --retry-all-errors https://api-frcrag-v2.johari-dev.com/health ||
+            echo "::warning::The server is healthy but its public address did not answer."
