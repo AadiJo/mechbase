@@ -34,6 +34,8 @@ class Settings(BaseSettings):
     multimodal_model: str = Field(default="voyage-multimodal-3.5", alias="MULTIMODAL_MODEL")
     rerank_model: str = Field(default="rerank-2.5", alias="RERANK_MODEL")
     describe_model: str = Field(default="claude-opus-5-5", alias="DESCRIBE_MODEL")
+    # When set, read precomputed descriptions only. Never fill gaps with paid requests.
+    page_descriptions_path: Path | None = Field(default=None, alias="PAGE_DESCRIPTIONS_PATH")
     embedding_dim: int = Field(default=1024, alias="EMBEDDING_DIM")
     render_dpi: int = Field(default=144, alias="RENDER_DPI")
     ocr_min_chars_per_page: int = Field(default=200, alias="OCR_MIN_CHARS_PER_PAGE")

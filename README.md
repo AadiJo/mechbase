@@ -35,6 +35,26 @@ own share of the candidates, and the best page of each comes first, so a robot w
 cannot hide the others. When some have relevant pages and another does not, its closest page is kept
 with `score_band` `weak`, and `evidence_limits` says so.
 
+## Prepare descriptions with Claude Code
+
+Run this locally with a signed-in Claude Code CLI and the binder PDFs in `DATA_DIR`.
+Check the CLI's account and overage settings first. A custom launcher controls its own billing.
+
+```bash
+export PAGE_DESCRIPTIONS_PATH="$PWD/rag_state/page-descriptions.json"
+python -m app.rag.offline
+```
+
+Use `--claude /path/to/launcher` to select a configured CLI. The command sends page images
+and text to Opus 5.6 with tools disabled. It saves batches of four and skips completed pages
+on reruns. Each entry records the model and the structured description.
+
+Keep `PAGE_DESCRIPTIONS_PATH` set during ingestion. For Docker, set it in `.env` to
+`/app/rag-state/page-descriptions.json` for the mounted file above. Ingestion checks the
+rendered image, text, team, season, page number, page count and prompt version against each
+saved input key. Missing or invalid entries stop ingestion before embedding or publishing.
+With this file, ingestion makes no Anthropic calls. Voyage still handles uncached embeddings.
+
 ## What a search response tells you
 
 There is no built-in chat. Callers bring their own model, so each response carries what that model

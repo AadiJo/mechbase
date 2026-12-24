@@ -51,5 +51,5 @@ jobs:
 
       - name: Check the public address
         run: |
-          curl -fsS --retry 5 --retry-all-errors https://api-frcrag-v2.johari-dev.com/health ||
+          curl -fsS --connect-timeout 5 --max-time 10 --retry 3 --retry-all-errors https://api-frcrag-v2.johari-dev.com/health ||
             echo "::warning::The server is healthy but its public address did not answer."
