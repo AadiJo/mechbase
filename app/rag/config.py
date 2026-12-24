@@ -19,6 +19,8 @@ class Settings(BaseSettings):
     # Readers always query this alias. Ingestion builds `<alias>_<timestamp>` and swaps it in.
     collection_alias: str = Field(default="frc_pages", alias="COLLECTION_ALIAS")
     data_dir: Path = Field(default=Path("data"), alias="DATA_DIR")
+    # Credit, season, and download URL for each binder. See app/catalog/models.py.
+    catalog_path: Path = Field(default=Path("catalog/binders.json"), alias="CATALOG_PATH")
     # Public, content-addressed page renders and figures served at ARTIFACT_URL_BASE.
     artifact_dir: Path = Field(default=Path("artifacts"), alias="ARTIFACT_DIR")
     artifact_url_base: str = Field(default="/images", alias="ARTIFACT_URL_BASE")
